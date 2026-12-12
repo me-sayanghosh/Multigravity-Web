@@ -5,6 +5,7 @@ import { DownloadPage } from '@/pages/DownloadPage';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ProductPage } from '@/pages/ProductPage';
+import { UseCasesPage } from '@/pages/UseCasesPage';
 
 // Dev-only preview pages. The import.meta.env.DEV guard lets Vite drop these
 // chunks from production builds entirely.
@@ -22,6 +23,7 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="/product" element={<ProductPage />} />
         <Route path="/download" element={<DownloadPage />} />
+        <Route path="/use-cases" element={<UseCasesPage />} />
         {TokensPage && (
           <Route
             path="/_tokens"
