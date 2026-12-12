@@ -40,6 +40,15 @@
   --palette-spectrum-orange: #f59e0b;
   --palette-spectrum-green: #10b981;
 
+  /* Brand: the four orbs of the MultiGravity mark (from the desktop app icon) */
+  --palette-brand-sky: #38bdf8;
+  --palette-brand-indigo: #818cf8;
+  --palette-brand-mint: #34d399;
+  --palette-brand-amber: #fbbf24;
+  --palette-brand-rose: #f472b6;
+  --palette-brand-navy: #0f172a;
+  --palette-brand-slate: #1e293b;
+
   /* Status */
   --palette-green-600: #188038;
   --palette-red-600: #d93025;

@@ -27,6 +27,13 @@ export const paletteTokens = [
   'spectrum-pink',
   'spectrum-orange',
   'spectrum-green',
+  'brand-sky',
+  'brand-indigo',
+  'brand-mint',
+  'brand-amber',
+  'brand-rose',
+  'brand-navy',
+  'brand-slate',
 ].map((name) => `--palette-${name}`);
 
 export const semanticTokens = [
