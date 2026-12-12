@@ -6,6 +6,7 @@ import { Intro } from './Intro';
 import { SecurityBand } from './SecurityBand';
 import { Shortcuts } from './Shortcuts';
 import { Showcase } from './Showcase';
+import { StayInSync } from './StayInSync';
 import { UseCases } from './UseCases';
 
 /**
@@ -26,6 +27,7 @@ export function HomePage() {
       <Shortcuts />
       <Audience />
       <Faq />
+      <StayInSync />
     </div>
   );
 }
