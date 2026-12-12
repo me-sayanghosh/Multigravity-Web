@@ -1,10 +1,12 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { isExternal, isNavGroup, mainNav, type NavLink as NavLinkItem } from '@/config/navigation';
 import { site } from '@/config/site';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { useScrollLock } from '@/hooks/useScrollLock';
 import styles from './NavBar.module.css';
 import { MobileNav } from './MobileNav';
 import { NavDropdown } from './NavDropdown';
@@ -17,6 +19,12 @@ export function NavBar() {
   const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
   const menuOpen = menuOpenOn === pathname;
   const drawerId = `mobile-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // While the drawer is open, keep keyboard focus in the header + drawer and
+  // stop the page behind it from scrolling.
+  useFocusTrap(rootRef, menuOpen);
+  useScrollLock(menuOpen);
 
   // Esc closes the mobile menu.
   useEffect(() => {
@@ -29,7 +37,7 @@ export function NavBar() {
   }, [menuOpen]);
 
   return (
-    <div className={styles.bar} data-menu-open={menuOpen || undefined}>
+    <div ref={rootRef} className={styles.bar} data-menu-open={menuOpen || undefined}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.brand} aria-label={`${site.name} home`}>
           <Logo label="" size={22} />
