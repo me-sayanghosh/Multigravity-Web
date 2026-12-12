@@ -1,7 +1,8 @@
 .loading {
   display: grid;
   place-items: center;
-  min-height: 70vh;
+  /* A full screen keeps the footer below the fold, so the page arriving does not shift it. */
+  min-height: 100svh;
 }
 
 .spinner {

@@ -14,6 +14,7 @@ export const paletteTokens = [
   'grey-300',
   'grey-400',
   'grey-600',
+  'grey-700',
   'grey-800',
   'grey-900',
   'grey-1000',
