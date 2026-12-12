@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# MultiGravity Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The marketing and download site for the **MultiGravity** desktop app: a parallel multi-account command center for the Antigravity CLI. The site presents the app and offers installers for macOS, Windows and Linux.
 
-Currently, two official plugins are available:
+The step-by-step build plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- [Vite](https://vite.dev) + React 19 + TypeScript 5.9 (strict)
+- React Router 7
+- Plain CSS with design tokens (CSS custom properties)
+- Vitest + Testing Library (unit tests), Playwright (E2E, added later)
+- ESLint 9 (typescript-eslint, react-hooks, jsx-a11y) + Prettier
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the Oxlint configuration
+You need Node 22 or later (see `.nvmrc`).
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The dev server runs at http://localhost:5173.
+
+## Scripts
+
+| Script                 | What it does                               |
+| ---------------------- | ------------------------------------------ |
+| `npm run dev`          | Start the Vite dev server                  |
+| `npm run build`        | Type-check and build to `dist/`            |
+| `npm run preview`      | Serve the production build locally         |
+| `npm run typecheck`    | Run the TypeScript compiler without output |
+| `npm run lint`         | Lint with ESLint                           |
+| `npm run format`       | Format all files with Prettier             |
+| `npm run format:check` | Check formatting without writing           |
+| `npm test`             | Run unit tests once                        |
+| `npm run test:watch`   | Run unit tests in watch mode               |
+
+## Project structure
+
+```text
+src/
+├── app/         App shell: root component and routes
+├── pages/       Route-level pages (Home, Download, 404...)
+├── sections/    Page sections (Hero, FeatureCards, DownloadBlock...)
+├── components/  Reusable UI primitives (Button, Tabs, CodeBlock...)
+├── hooks/       React hooks (usePlatform, useInView...)
+├── lib/         Framework-free helpers (platform detection...)
+├── config/      Site, navigation and download-matrix config
+├── styles/      Design tokens and global styles
+├── assets/      Images and media
+├── test/        Test setup
+└── main.tsx     Entry point
+```
+
+The `@/` import alias points to `src/`.
+
+## Conventions
+
+- One commit per plan step, using [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `style:`, `chore:`, `test:`, `docs:`).
+- `npm run build`, `npm run lint` and `npm test` must pass before every commit.
