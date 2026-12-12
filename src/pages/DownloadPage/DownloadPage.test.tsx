@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { downloadsFor, formatLabels } from '@/config/downloads';
 import { latestRelease } from '@/config/releases';
 import { resetPlatformCache } from '@/hooks/usePlatform';
 import { prerequisites } from '@/content/prerequisites';
@@ -47,5 +48,16 @@ describe('DownloadPage', () => {
       screen.getByRole('heading', { level: 2, name: 'On your phone, nothing to install' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Pair Mobile Device/)).toBeInTheDocument();
+  });
+
+  it('shows a thank-you after a download starts', () => {
+    renderDownload('/download#linux');
+    const deb = downloadsFor('linux').find((d) => d.format === 'deb')!;
+    fireEvent.click(
+      screen.getByRole('link', { name: `${deb.label}, ${formatLabels[deb.format]}` }),
+    );
+    expect(screen.getByText(/Thanks for downloading/).closest('[role="status"]')).toHaveTextContent(
+      'Linux, x64',
+    );
   });
 });
