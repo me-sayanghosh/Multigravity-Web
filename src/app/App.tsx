@@ -6,6 +6,7 @@ import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ProductPage } from '@/pages/ProductPage';
 import { ReleasesPage } from '@/pages/ReleasesPage';
+import { SecurityPage } from '@/pages/SecurityPage';
 import { UseCaseDetailPage } from '@/pages/UseCaseDetailPage';
 import { UseCasesPage } from '@/pages/UseCasesPage';
 
@@ -25,6 +26,7 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="/product" element={<ProductPage />} />
         <Route path="/download" element={<DownloadPage />} />
+        <Route path="/security" element={<SecurityPage />} />
         <Route path="/releases" element={<ReleasesPage />} />
         <Route path="/use-cases" element={<UseCasesPage />} />
         <Route path="/use-cases/:slug" element={<UseCaseDetailPage />} />
