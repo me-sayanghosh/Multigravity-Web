@@ -1,0 +1,55 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  border: 1px solid transparent;
+  border-radius: var(--shape-corner-rounded);
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--cta-size);
+  line-height: var(--cta-line-height);
+  letter-spacing: var(--cta-letter-spacing);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.label {
+  display: inline-block;
+}
+
+/* Sizes */
+.sm {
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: var(--sm-size);
+}
+
+.md {
+  min-height: 44px;
+  padding: 10px 24px;
+}
+
+.lg {
+  min-height: 52px;
+  padding: 14px 32px;
+  font-size: var(--base-size);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* Variants */
+.primary {
+  background-color: var(--theme-inverse-surface);
+  color: var(--theme-inverse-on-surface);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
