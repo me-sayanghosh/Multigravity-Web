@@ -7,7 +7,7 @@ import { FeatureRow } from './FeatureRow';
 import styles from './Features.module.css';
 
 /** Features shown so far; the rest are added one at a time. */
-const shown = features.slice(0, 2);
+const shown = features.slice(0, 3);
 
 function FeatureMedia({ feature }: { feature: Feature }) {
   if (!isScreenshotKey(feature.media)) return null;
