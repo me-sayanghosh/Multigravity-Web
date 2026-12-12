@@ -1,4 +1,6 @@
+import { Link } from 'react-router';
 import { Badge } from '@/components/Badge';
+import { Icon } from '@/components/Icon';
 import { formatReleaseDate, latestRelease } from '@/config/releases';
 import styles from './DownloadPage.module.css';
 
@@ -17,6 +19,10 @@ export function DownloadPage() {
         <p className={`t-xl ${styles.lead}`}>
           One desktop app for every account you own, on macOS, Windows and Linux.
         </p>
+        <Link to="/releases" className={styles.previous}>
+          View previous releases
+          <Icon name="arrow-right" size={16} />
+        </Link>
       </header>
     </div>
   );

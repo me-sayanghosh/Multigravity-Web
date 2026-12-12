@@ -14,3 +14,20 @@
   max-width: 36rem;
   color: var(--theme-on-surface-variant);
 }
+
+.previous {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--theme-on-surface);
+  font-size: var(--sm-size);
+  text-underline-offset: 3px;
+}
+
+.previous svg {
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.previous:hover svg {
+  transform: translateX(3px);
+}

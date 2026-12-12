@@ -5,7 +5,7 @@ import { latestRelease } from '@/config/releases';
 import { resetPlatformCache } from '@/hooks/usePlatform';
 import { DownloadPage } from './DownloadPage';
 
-export function renderDownload(path = '/download') {
+function renderDownload(path = '/download') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <DownloadPage />
@@ -23,5 +23,13 @@ describe('DownloadPage', () => {
     renderDownload();
     expect(screen.getByRole('heading', { level: 1, name: 'Download MultiGravity' })).toBeVisible();
     expect(screen.getByText(new RegExp(`Version ${latestRelease.version}`))).toBeInTheDocument();
+  });
+
+  it('links to previous releases', () => {
+    renderDownload();
+    expect(screen.getByRole('link', { name: 'View previous releases' })).toHaveAttribute(
+      'href',
+      '/releases',
+    );
   });
 });
