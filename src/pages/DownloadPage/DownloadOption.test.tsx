@@ -42,4 +42,11 @@ describe('DownloadOption', () => {
     );
     expect(onDownload).toHaveBeenCalledWith(asset, expect.anything());
   });
+
+  it('names each link by its build and package, with clean punctuation', () => {
+    renderOption();
+    expect(
+      screen.getByRole('link', { name: `${asset.label}, ${formatLabels[asset.format]}` }),
+    ).toHaveAccessibleName(`Download for Apple Silicon, Disk image (.dmg)`);
+  });
 });

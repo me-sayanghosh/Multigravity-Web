@@ -64,14 +64,14 @@ export function DownloadOption({
         href={asset.url}
         download={asset.fileName}
         newTab={false}
+        // Two x64 Linux builds share a label; the package type tells them apart.
+        aria-label={`${asset.label}, ${formatLabels[asset.format]}`}
         variant={recommended ? 'primary' : 'secondary'}
         iconEnd={<Icon name="download" />}
         onClick={(event: MouseEvent<HTMLAnchorElement>) => onDownload?.(asset, event)}
         className={styles.button}
       >
         {asset.label}
-        {/* Two x64 Linux builds share a label; the package type tells them apart. */}
-        <span className="visually-hidden">, {formatLabels[asset.format]}</span>
       </Button>
       <Checksum asset={asset} />
     </article>
