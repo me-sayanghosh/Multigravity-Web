@@ -48,6 +48,17 @@
   color: var(--theme-inverse-on-surface);
 }
 
+.secondary {
+  background-color: var(--theme-surface-container-high);
+  color: var(--theme-on-surface);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--theme-on-surface);
+  border-color: var(--theme-outline);
+}
+
 .button:disabled,
 .button[aria-disabled='true'] {
   opacity: 0.4;

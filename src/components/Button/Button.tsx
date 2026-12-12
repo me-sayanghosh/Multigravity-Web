@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './Button.module.css';
 
-export type ButtonVariant = 'primary';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -11,7 +11,12 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
 };
 
-/** Pill-shaped button. Primary is ink on white, the site's main call to action. */
+/**
+ * Pill-shaped button.
+ *   primary   ink fill, the main call to action
+ *   secondary soft grey fill, for the second action next to a primary
+ *   ghost     no fill, for low-emphasis actions
+ */
 export function Button({
   variant = 'primary',
   size = 'md',
