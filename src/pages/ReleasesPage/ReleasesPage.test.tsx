@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { buildDownloads } from '@/config/downloads';
 import { latestRelease, releases } from '@/config/releases';
+import { changelog } from '@/content/changelog';
 import { ReleasesPage } from './ReleasesPage';
 
 const renderPage = (showcase: boolean) =>
@@ -39,5 +40,15 @@ describe('ReleasesPage', () => {
     expect(screen.getByText(/not published on GitHub yet/)).toBeInTheDocument();
     const [asset] = buildDownloads(latestRelease);
     expect(screen.getByText(asset!.fileName).closest('a')).toBeNull();
+  });
+
+  it('has release notes for every release', () => {
+    renderPage(false);
+    for (const release of releases) {
+      const entry = changelog.find((e) => e.version === release.version);
+      expect(entry, `changelog for ${release.version}`).toBeDefined();
+      const article = screen.getByRole('article', { name: release.version });
+      expect(within(article).getByText(entry!.highlights)).toBeInTheDocument();
+    }
   });
 });

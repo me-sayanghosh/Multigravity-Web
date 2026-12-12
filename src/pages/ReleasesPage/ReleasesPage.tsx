@@ -9,8 +9,15 @@ import {
   releaseUrl,
 } from '@/config/releases';
 import { site } from '@/config/site';
+import { changelogFor } from '@/content/changelog';
+import { ChangelogEntry } from './ChangelogEntry';
 import { ReleaseDownloads } from './ReleaseDownloads';
 import styles from './ReleasesPage.module.css';
+
+function ReleaseNotes({ version }: { version: string }) {
+  const entry = changelogFor(version);
+  return entry ? <ChangelogEntry entry={entry} /> : null;
+}
 
 export type ReleasesPageProps = {
   /** Release files are not published yet; defaults to IS_SHOWCASE. */
@@ -55,6 +62,7 @@ export function ReleasesPage({ showcase = IS_SHOWCASE }: ReleasesPageProps) {
               {release.version === latestRelease.version && <Badge tone="accent">Latest</Badge>}
             </div>
             <div className={styles.body}>
+              <ReleaseNotes version={release.version} />
               <ReleaseDownloads release={release} showcase={showcase} />
               {!showcase && (
                 <ExternalLink href={releaseUrl(release)} className={styles.notes}>
