@@ -18,7 +18,7 @@ import styles from './UiPage.module.css';
 /** Dev-only gallery of every UI primitive. Route: /_ui */
 export function UiPage() {
   return (
-    <main>
+    <div>
       <Section>
         <SectionHeading
           as="h1"
@@ -177,6 +177,6 @@ export function UiPage() {
           }
         />
       </Section>
-    </main>
+    </div>
   );
 }

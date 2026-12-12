@@ -1,0 +1,26 @@
+/* Sticky footer: the main area grows so short pages still push the footer down. */
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.header {
+  min-height: var(--nav-height);
+  display: flex;
+  align-items: center;
+}
+
+.main {
+  flex: 1;
+}
+
+/* The skip link moves focus here; no ring is needed on the whole page. */
+.main:focus {
+  outline: none;
+}
+
+.footer {
+  padding-block: var(--space-2xl);
+}

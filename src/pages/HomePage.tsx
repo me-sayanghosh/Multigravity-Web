@@ -1,7 +1,7 @@
 export function HomePage() {
   return (
-    <main>
+    <div>
       <h1>MultiGravity</h1>
-    </main>
+    </div>
   );
 }

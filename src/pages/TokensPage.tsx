@@ -12,7 +12,7 @@ import styles from './TokensPage.module.css';
 /** Dev-only page that previews every design token. Route: /_tokens */
 export function TokensPage() {
   return (
-    <main className={`container ${styles.page}`}>
+    <div className={`container ${styles.page}`}>
       <header className="stack">
         <p className="t-sm t-muted">Dev only</p>
         <h1 className="t-5xl">Design tokens</h1>
@@ -81,7 +81,7 @@ export function TokensPage() {
         <p className="t-muted">Any element with data-theme=&quot;inverse&quot; renders dark.</p>
         <SwatchGrid tokens={semanticTokens.slice(0, 8)} />
       </section>
-    </main>
+    </div>
   );
 }
 

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
+import { AppLayout } from '@/layout';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -15,28 +16,30 @@ const UiPage = import.meta.env.DEV
 function App() {
   return (
     <Routes>
-      <Route index element={<HomePage />} />
-      {TokensPage && (
-        <Route
-          path="/_tokens"
-          element={
-            <Suspense fallback={null}>
-              <TokensPage />
-            </Suspense>
-          }
-        />
-      )}
-      {UiPage && (
-        <Route
-          path="/_ui"
-          element={
-            <Suspense fallback={null}>
-              <UiPage />
-            </Suspense>
-          }
-        />
-      )}
-      <Route path="*" element={<NotFoundPage />} />
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+        {TokensPage && (
+          <Route
+            path="/_tokens"
+            element={
+              <Suspense fallback={null}>
+                <TokensPage />
+              </Suspense>
+            }
+          />
+        )}
+        {UiPage && (
+          <Route
+            path="/_ui"
+            element={
+              <Suspense fallback={null}>
+                <UiPage />
+              </Suspense>
+            }
+          />
+        )}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
     </Routes>
   );
 }
