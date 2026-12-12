@@ -1,4 +1,11 @@
-import { downloadsFor, osLabels, type DownloadAsset, type OS } from '@/config/downloads';
+import {
+  downloadsFor,
+  formatLabels,
+  osLabels,
+  type DownloadAsset,
+  type Format,
+  type OS,
+} from '@/config/downloads';
 import { DownloadOption } from './DownloadOption';
 import styles from './OsPanel.module.css';
 
@@ -7,6 +14,14 @@ const guidance: Partial<Record<OS, string>> = {
   mac: 'Choose Apple Silicon for Macs with an M-series chip, and Intel for older Macs. Not sure? Apple menu → About This Mac shows the chip.',
   windows:
     'Most Windows PCs need x64. Choose ARM64 for Snapdragon and other ARM laptops. Settings → System → About shows the system type.',
+  linux:
+    'The AppImage runs on almost any distribution. On Ubuntu, Debian and Mint, the .deb installs system-wide and pulls in its dependencies. Run uname -m to see your architecture: x86_64 means x64, aarch64 means ARM64.',
+};
+
+/** Packages that need a word of explanation when an OS offers more than one. */
+const formatNotes: Partial<Record<Format, string>> = {
+  AppImage: 'Portable: make it executable and run it. No installation needed.',
+  deb: 'For Ubuntu, Debian, Linux Mint and other Debian-based systems.',
 };
 
 export type OsPanelProps = {
@@ -20,6 +35,7 @@ export type OsPanelProps = {
 export function OsPanel({ os, recommendedId = null, onDownload }: OsPanelProps) {
   const assets = downloadsFor(os);
   const headingId = `panel-title-${os}`;
+  const formats = [...new Set(assets.map((asset) => asset.format))];
 
   return (
     <div className={styles.panel} aria-labelledby={headingId} role="group">
@@ -29,16 +45,42 @@ export function OsPanel({ os, recommendedId = null, onDownload }: OsPanelProps) 
         </h2>
         {guidance[os] && <p className={styles.guidance}>{guidance[os]}</p>}
       </div>
-      <div className={styles.options}>
-        {assets.map((asset) => (
-          <DownloadOption
-            key={asset.id}
-            asset={asset}
-            recommended={asset.id === recommendedId}
-            onDownload={onDownload}
-          />
-        ))}
-      </div>
+      {formats.length === 1 ? (
+        <div className={styles.options}>
+          {assets.map((asset) => (
+            <DownloadOption
+              key={asset.id}
+              asset={asset}
+              recommended={asset.id === recommendedId}
+              onDownload={onDownload}
+            />
+          ))}
+        </div>
+      ) : (
+        formats.map((format) => (
+          <section key={format} className={styles.group} aria-labelledby={`group-${os}-${format}`}>
+            <div className={styles.groupHead}>
+              <h3 id={`group-${os}-${format}`} className="t-2xl">
+                {formatLabels[format]}
+              </h3>
+              {formatNotes[format] && <p className={styles.guidance}>{formatNotes[format]}</p>}
+            </div>
+            <div className={styles.options}>
+              {assets
+                .filter((asset) => asset.format === format)
+                .map((asset) => (
+                  <DownloadOption
+                    key={asset.id}
+                    asset={asset}
+                    headingLevel={4}
+                    recommended={asset.id === recommendedId}
+                    onDownload={onDownload}
+                  />
+                ))}
+            </div>
+          </section>
+        ))
+      )}
     </div>
   );
 }

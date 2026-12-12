@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
-import { downloads } from '@/config/downloads';
+import { downloads, formatLabels } from '@/config/downloads';
 import { DownloadOption } from './DownloadOption';
 
 const asset = downloads[0]!;
@@ -18,7 +18,9 @@ describe('DownloadOption', () => {
     renderOption();
     expect(screen.getByRole('heading', { name: asset.archLabel })).toBeInTheDocument();
     expect(screen.getByText(asset.fileName)).toBeInTheDocument();
-    const link = screen.getByRole('link', { name: asset.label });
+    const link = screen.getByRole('link', {
+      name: `${asset.label}, ${formatLabels[asset.format]}`,
+    });
     expect(link).toHaveAttribute('href', asset.url);
     expect(link).toHaveAttribute('download', asset.fileName);
   });
@@ -35,7 +37,9 @@ describe('DownloadOption', () => {
   it('reports the download', () => {
     const onDownload = vi.fn();
     renderOption({ onDownload });
-    fireEvent.click(screen.getByRole('link', { name: asset.label }));
+    fireEvent.click(
+      screen.getByRole('link', { name: `${asset.label}, ${formatLabels[asset.format]}` }),
+    );
     expect(onDownload).toHaveBeenCalledWith(asset);
   });
 });

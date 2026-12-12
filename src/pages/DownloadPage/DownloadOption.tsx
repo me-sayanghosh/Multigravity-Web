@@ -11,11 +11,19 @@ export type DownloadOptionProps = {
   recommended?: boolean;
   /** Called when the download link is followed. */
   onDownload?: (asset: DownloadAsset) => void;
+  /** h3 by default; h4 when the option sits under a group heading. */
+  headingLevel?: 3 | 4;
 };
 
 /** One downloadable build: architecture, package type, file and size. */
-export function DownloadOption({ asset, recommended = false, onDownload }: DownloadOptionProps) {
+export function DownloadOption({
+  asset,
+  recommended = false,
+  onDownload,
+  headingLevel = 3,
+}: DownloadOptionProps) {
   const titleId = `download-${asset.id}`;
+  const Heading = headingLevel === 4 ? 'h4' : 'h3';
 
   return (
     <article
@@ -24,9 +32,9 @@ export function DownloadOption({ asset, recommended = false, onDownload }: Downl
       aria-labelledby={titleId}
     >
       <div className={styles.head}>
-        <h3 id={titleId} className={`t-xl ${styles.title}`}>
+        <Heading id={titleId} className={`t-xl ${styles.title}`}>
           {asset.archLabel}
-        </h3>
+        </Heading>
         {recommended && <Badge tone="accent">Recommended for your device</Badge>}
       </div>
       <dl className={styles.meta}>
@@ -53,6 +61,8 @@ export function DownloadOption({ asset, recommended = false, onDownload }: Downl
         className={styles.button}
       >
         {asset.label}
+        {/* Two x64 Linux builds share a label; the package type tells them apart. */}
+        <span className="visually-hidden">, {formatLabels[asset.format]}</span>
       </Button>
     </article>
   );
