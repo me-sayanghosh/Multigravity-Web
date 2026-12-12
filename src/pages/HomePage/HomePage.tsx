@@ -9,6 +9,7 @@ import { Shortcuts } from './Shortcuts';
 import { Showcase } from './Showcase';
 import { StayInSync } from './StayInSync';
 import { UseCases } from './UseCases';
+import { Seo } from '@/components/Seo';
 
 /**
  * Home page. Sections, top to bottom:
@@ -19,6 +20,7 @@ import { UseCases } from './UseCases';
 export function HomePage() {
   return (
     <div>
+      <Seo path="/" />
       <Hero />
       <Showcase />
       <Intro />

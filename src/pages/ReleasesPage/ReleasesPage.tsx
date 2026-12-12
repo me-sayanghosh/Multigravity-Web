@@ -10,6 +10,7 @@ import {
 } from '@/config/releases';
 import { site } from '@/config/site';
 import { changelogFor } from '@/content/changelog';
+import { Seo } from '@/components/Seo';
 import { ChangelogEntry } from './ChangelogEntry';
 import { ReleaseDownloads } from './ReleaseDownloads';
 import styles from './ReleasesPage.module.css';
@@ -28,6 +29,11 @@ export type ReleasesPageProps = {
 export function ReleasesPage({ showcase = IS_SHOWCASE }: ReleasesPageProps) {
   return (
     <div className={styles.page}>
+      <Seo
+        title="Releases"
+        description="Every MultiGravity release with its changelog and downloads for macOS, Windows and Linux."
+        path="/releases"
+      />
       <PageHeader
         eyebrow="Releases"
         title="What’s new in MultiGravity"

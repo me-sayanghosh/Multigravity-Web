@@ -2,6 +2,7 @@ import { ExternalLink } from '@/components/ExternalLink';
 import { PageHeader } from '@/components/PageHeader';
 import type { LegalDocument } from '@/content/legal';
 import { antigravityTermsUrl } from '@/content/security';
+import { Seo } from '@/components/Seo';
 import styles from './LegalPage.module.css';
 
 function formatDate(iso: string): string {
@@ -17,6 +18,7 @@ function formatDate(iso: string): string {
 export function LegalPage({ document }: { document: LegalDocument }) {
   return (
     <div className={styles.page}>
+      <Seo title={document.title} description={document.lead} path={document.path} />
       <PageHeader
         eyebrow={
           <>

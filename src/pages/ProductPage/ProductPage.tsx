@@ -8,6 +8,7 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { capabilities } from '@/content/capabilities';
 import { features } from '@/content/features';
 import { usePlatform } from '@/hooks/usePlatform';
+import { Seo } from '@/components/Seo';
 import styles from './ProductPage.module.css';
 
 /** /product: what MultiGravity does, feature by feature. */
@@ -16,6 +17,11 @@ export function ProductPage() {
 
   return (
     <div className={styles.page}>
+      <Seo
+        title="Product"
+        description="Run Antigravity agents for each of your Google accounts side by side, with a git worktree per task, diff review, task queues and an encrypted phone companion."
+        path="/product"
+      />
       <PageHeader
         eyebrow="Product overview"
         title="A command center for every account you own"
