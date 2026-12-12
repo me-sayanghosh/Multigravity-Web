@@ -1,0 +1,15 @@
+import { Hero } from './Hero';
+
+/**
+ * Home page. Sections, top to bottom:
+ *   hero · showcase · intro · features · security · use cases ·
+ *   shortcuts · audience · faq · newsletter · closing download
+ * Each section lives in its own file in this folder.
+ */
+export function HomePage() {
+  return (
+    <div>
+      <Hero />
+    </div>
+  );
+}
