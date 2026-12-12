@@ -1,5 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ScrollToTop } from './ScrollToTop';
@@ -70,5 +71,35 @@ describe('ScrollToTop', () => {
     await act(async () => {});
     expect(scrollTo).not.toHaveBeenCalled();
     expect(scrollIntoView).not.toHaveBeenCalled();
+  });
+
+  it('waits for a #hash target that renders late', async () => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 1;
+    });
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    function LatePage() {
+      const [ready, setReady] = useState(false);
+      return ready ? <p id="late">Here</p> : <button onClick={() => setReady(true)}>Load</button>;
+    }
+    render(
+      <MemoryRouter initialEntries={['/a']}>
+        <ScrollToTop />
+        <Link to="/c#late">Go late</Link>
+        <Routes>
+          <Route path="/a" element={<p>Page A</p>} />
+          <Route path="/c" element={<LatePage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('link', { name: 'Go late' }));
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Load' }));
+    await act(async () => {});
+    expect(scrollIntoView).toHaveBeenCalled();
   });
 });
