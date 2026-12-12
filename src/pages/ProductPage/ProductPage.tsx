@@ -1,3 +1,4 @@
+import { ArchitectureDiagram } from '@/components/ArchitectureDiagram';
 import { Button } from '@/components/Button';
 import { DownloadCta } from '@/components/DownloadCta';
 import { FeatureMedia, FeatureRow } from '@/components/FeatureRow';
@@ -37,6 +38,20 @@ export function ProductPage() {
           />
         ))}
       </div>
+
+      <section
+        id="architecture"
+        className={`container ${styles.more}`}
+        aria-labelledby="architecture-heading"
+      >
+        <SectionHeading
+          id="architecture-heading"
+          eyebrow="How it fits together"
+          title="Your accounts stay on your machine"
+          size="md"
+        />
+        <ArchitectureDiagram />
+      </section>
 
       <section className={`container ${styles.more}`} aria-labelledby="capabilities-title">
         <SectionHeading
