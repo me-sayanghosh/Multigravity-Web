@@ -140,3 +140,32 @@
   outline: 2px solid var(--theme-focus-ring);
   outline-offset: 2px;
 }
+
+/* Tablet: brand on top, columns underneath. */
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3xl);
+  }
+}
+
+/* Phone: two link columns, and the bottom row stacks. */
+@media (max-width: 767px) {
+  .footer {
+    padding-block: var(--space-3xl) var(--space-lg);
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-2xl);
+  }
+
+  .bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .socials {
+    margin-inline-start: -8px;
+  }
+}
