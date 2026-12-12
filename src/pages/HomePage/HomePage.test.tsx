@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { site } from '@/config/site';
+import { features } from '@/content/features';
 import { HomePage } from './HomePage';
 
 function renderHome() {
@@ -42,5 +43,13 @@ describe('HomePage', () => {
     ]) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', `/download#${hash}`);
     }
+  });
+
+  it('describes each feature with its own heading', () => {
+    renderHome();
+    const section = screen.getByRole('region', { name: /many agents at once/ });
+    const shown = within(section).getAllByRole('heading', { level: 3 });
+    expect(shown.length).toBeGreaterThan(0);
+    shown.forEach((heading, i) => expect(heading).toHaveTextContent(features[i]!.title));
   });
 });
