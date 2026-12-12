@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { latestRelease } from '@/config/releases';
 import { resetPlatformCache } from '@/hooks/usePlatform';
+import { prerequisites } from '@/content/prerequisites';
 import { DownloadPage } from './DownloadPage';
 
 function renderDownload(path = '/download') {
@@ -31,5 +32,12 @@ describe('DownloadPage', () => {
       'href',
       '/releases',
     );
+  });
+
+  it('lists the prerequisites for every OS', () => {
+    renderDownload();
+    for (const item of prerequisites) {
+      expect(screen.getByRole('heading', { level: 3, name: item.title })).toBeInTheDocument();
+    }
   });
 });
