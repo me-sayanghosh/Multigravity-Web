@@ -1,0 +1,51 @@
+/* Sticky footer: the main area grows so short pages still push the footer down. */
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Sticky, translucent header. The page shows through a light blur. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  isolation: isolate;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--duration-normal) var(--ease-standard);
+}
+
+/*
+ * The blur lives on a pseudo-element, not on the header itself: backdrop-filter
+ * makes an element the containing block for position:fixed descendants, which
+ * would trap the full-screen mobile drawer inside the 52px header.
+ */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--theme-overlay-high);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  transition: background-color var(--duration-normal) var(--ease-standard);
+}
+
+/* Once the page scrolls, the header firms up and gains a hairline. */
+.header[data-scrolled] {
+  border-bottom-color: var(--theme-outline-variant);
+}
+
+.header[data-scrolled]::before {
+  background-color: var(--theme-overlay);
+}
+
+.main {
+  flex: 1;
+}
+
+/* The skip link moves focus here; no ring is needed on the whole page. */
+.main:focus {
+  outline: none;
+}

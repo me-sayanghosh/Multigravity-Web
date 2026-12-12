@@ -1,0 +1,218 @@
+.bar {
+  width: 100%;
+  height: var(--nav-height);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding-inline: var(--space-xs);
+  margin-inline-start: calc(var(--space-xs) * -1);
+  border-radius: var(--shape-corner-sm);
+  color: var(--theme-on-surface);
+  text-decoration: none;
+}
+
+.nav {
+  flex: 1;
+  min-width: 0;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--cta-size);
+  font-weight: var(--font-weight-regular);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.link :where(svg) {
+  transition: transform var(--duration-normal) var(--ease-out-cubic);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--theme-on-surface);
+    background-color: var(--theme-surface-container-high);
+  }
+}
+
+/* Current page (NavLink sets aria-current) and an open dropdown trigger */
+.link[aria-current='page'],
+.link[aria-expanded='true'] {
+  color: var(--theme-on-surface);
+}
+
+.link[aria-expanded='true'] {
+  background-color: var(--theme-surface-container-high);
+}
+
+.link[aria-expanded='true'] :where(svg) {
+  transform: rotate(180deg);
+}
+
+.link:focus-visible,
+.brand:focus-visible,
+.iconLink:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-inline-start: auto;
+}
+
+.iconLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface-variant);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .iconLink:hover {
+    color: var(--theme-on-surface);
+    background-color: var(--theme-surface-container-high);
+  }
+}
+
+/* Mobile menu button: only on narrow screens, where it replaces the links. */
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-end: -8px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface);
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 0;
+}
+
+@media (max-width: 1024px) {
+  .nav,
+  .iconLink {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -8px;
+  z-index: 10;
+  min-width: 300px;
+  padding: var(--space-sm);
+  border: 1px solid var(--theme-outline-variant);
+  border-radius: var(--shape-corner-lg);
+  background-color: var(--theme-surface);
+  box-shadow:
+    0 1px 2px rgba(var(--palette-grey-1200-rgb), 0.04),
+    0 12px 32px -8px rgba(var(--palette-grey-1200-rgb), 0.16);
+  transform-origin: top left;
+  animation: panel-in var(--duration-normal) var(--ease-out-expo);
+}
+
+/* Invisible bridge over the gap, so moving the mouse down does not close the menu. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0 auto;
+  height: 12px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+.panelList {
+  display: flex;
+  flex-direction: column;
+}
+
+.panelLink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--shape-corner-md);
+  color: var(--theme-on-surface);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.panelLink:hover,
+.panelLink:focus-visible {
+  background-color: var(--theme-surface-container-high);
+}
+
+.panelLink:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: -2px;
+}
+
+.panelLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--cta-size);
+  font-weight: var(--font-weight-medium);
+}
+
+.panelDescription {
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+}

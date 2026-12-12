@@ -5,3 +5,7 @@ import { afterEach } from 'vitest';
 afterEach(() => {
   cleanup();
 });
+
+// jsdom does not implement scrolling; layout code calls these on navigation.
+window.scrollTo = () => {};
+Element.prototype.scrollIntoView = () => {};
