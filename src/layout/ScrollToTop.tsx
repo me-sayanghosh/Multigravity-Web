@@ -18,13 +18,33 @@ export function ScrollToTop() {
     if (navigationType === 'POP' || preserveScroll) return;
 
     if (hash) {
-      // Wait a frame so the new page has rendered the target.
+      // The target may not exist yet: pages load on demand. Look on the next
+      // frame, then watch the DOM for it for a few seconds.
+      const id = decodeURIComponent(hash.slice(1));
+      const find = () => document.getElementById(id);
+      let observer: MutationObserver | undefined;
+      let timeout: number | undefined;
       const frame = requestAnimationFrame(() => {
-        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-        if (target) target.scrollIntoView();
-        else window.scrollTo(0, 0);
+        const target = find();
+        if (target) {
+          target.scrollIntoView();
+          return;
+        }
+        window.scrollTo(0, 0);
+        observer = new MutationObserver(() => {
+          const late = find();
+          if (!late) return;
+          late.scrollIntoView();
+          observer?.disconnect();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        timeout = window.setTimeout(() => observer?.disconnect(), 5000);
       });
-      return () => cancelAnimationFrame(frame);
+      return () => {
+        cancelAnimationFrame(frame);
+        observer?.disconnect();
+        window.clearTimeout(timeout);
+      };
     }
 
     window.scrollTo(0, 0);

@@ -1,0 +1,53 @@
+.entry {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.highlights {
+  color: var(--theme-on-surface);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+/* Small pill per group, tinted by kind. */
+.label {
+  justify-self: start;
+  align-self: start;
+  padding: 2px 10px;
+  border-radius: var(--shape-corner-rounded);
+  font-size: var(--xs-size);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.label[data-kind='added'] {
+  background: color-mix(in srgb, var(--palette-brand-mint) 22%, transparent);
+}
+
+.label[data-kind='changed'] {
+  background: color-mix(in srgb, var(--palette-brand-sky) 22%, transparent);
+}
+
+.label[data-kind='fixed'] {
+  background: color-mix(in srgb, var(--palette-brand-amber) 26%, transparent);
+}
+
+.items {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--theme-on-surface-variant);
+}
+
+@media (max-width: 599px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+  }
+}

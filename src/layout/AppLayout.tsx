@@ -1,8 +1,10 @@
-import { Outlet } from 'react-router';
+import { Suspense } from 'react';
+import { Outlet, useLocation } from 'react-router';
 import { useScrolled } from '@/hooks/useScrolled';
 import { AnnouncementBar } from './AnnouncementBar';
 import { Footer } from './Footer';
 import { NavBar } from './NavBar';
+import { PageLoading } from './PageLoading';
 import { ScrollToTop } from './ScrollToTop';
 import styles from './AppLayout.module.css';
 
@@ -12,6 +14,7 @@ import styles from './AppLayout.module.css';
  */
 export function AppLayout() {
   const scrolled = useScrolled();
+  const { pathname } = useLocation();
 
   return (
     <div className={styles.shell}>
@@ -24,7 +27,13 @@ export function AppLayout() {
       </header>
       <AnnouncementBar />
       <main id="main" tabIndex={-1} className={styles.main}>
-        <Outlet />
+        {/* Pages load on demand; the header and footer stay put meanwhile. */}
+        <Suspense fallback={<PageLoading />}>
+          {/* Keyed by path: each new page fades in; #hash changes do not. */}
+          <div key={pathname} className={styles.page}>
+            <Outlet />
+          </div>
+        </Suspense>
       </main>
       <Footer />
     </div>

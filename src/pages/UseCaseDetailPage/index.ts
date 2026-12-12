@@ -1,0 +1,1 @@
+export { UseCaseDetailPage } from './UseCaseDetailPage';

@@ -18,9 +18,11 @@ describe('App routes', () => {
     expect(screen.getByRole('heading', { level: 1, name: site.tagline })).toBeInTheDocument();
   });
 
-  it('renders the not-found page for unknown routes', () => {
+  it('renders the not-found page for unknown routes', async () => {
     renderAt('/does-not-exist');
-    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Page not found' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
   });
 
@@ -31,5 +33,19 @@ describe('App routes', () => {
     expect(screen.getByRole('main')).toContainElement(
       screen.getByRole('heading', { level: 1, name: site.tagline }),
     );
+  });
+
+  it.each([
+    ['/product', 'A command center for every account you own'],
+    ['/download', 'Download MultiGravity'],
+    ['/use-cases', 'However you work, every agent keeps moving'],
+    ['/use-cases/team-lead', 'Team lead'],
+    ['/releases', 'What’s new in MultiGravity'],
+    ['/security', 'Your accounts stay yours'],
+    ['/privacy', 'Privacy'],
+    ['/terms', 'Terms'],
+  ])('loads %s on demand', async (path, title) => {
+    renderAt(path);
+    expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
   });
 });

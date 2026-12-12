@@ -1,0 +1,66 @@
+.page {
+  padding-bottom: var(--section-gap);
+}
+
+.screenshot {
+  object-position: top left;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3xl);
+  margin-top: var(--section-gap);
+}
+
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  border-radius: var(--shape-corner-lg);
+  background: var(--theme-surface-container);
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step, decimal-leading-zero);
+  margin-bottom: var(--space-lg);
+  color: var(--theme-on-surface-muted);
+  font-family: var(--font-mono);
+  font-size: var(--sm-size);
+}
+
+.description {
+  color: var(--theme-on-surface-variant);
+}
+
+/* Two other use cases: keep them at the size of a three-column grid. */
+.others {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .workflow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .others {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .others {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -49,3 +49,21 @@
 .main:focus {
   outline: none;
 }
+
+/* Page transition: a short fade and lift when the path changes. */
+.page {
+  animation: page-in var(--duration-slow) var(--ease-out-cubic);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}

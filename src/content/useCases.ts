@@ -1,3 +1,5 @@
+import type { ScreenshotKey } from '@/assets/screenshots';
+
 export type UseCase = {
   slug: string;
   /** Short persona name, used as the card title. */
@@ -6,7 +8,8 @@ export type UseCase = {
   /** Longer intro for the detail page. */
   intro: string;
   workflow: { title: string; description: string }[];
-  media: string;
+  /** Screenshot that illustrates it. */
+  media: ScreenshotKey;
 };
 
 export const useCases: UseCase[] = [
@@ -31,7 +34,7 @@ export const useCases: UseCase[] = [
         description: 'Read the diff, apply what you like, and send the rest back with notes.',
       },
     ],
-    media: 'use-case-solo',
+    media: 'workspace',
   },
   {
     slug: 'team-lead',
@@ -53,7 +56,7 @@ export const useCases: UseCase[] = [
         description: 'Get a push notification and approve risky commands from your phone.',
       },
     ],
-    media: 'use-case-lead',
+    media: 'overview',
   },
   {
     slug: 'security-conscious',
@@ -76,7 +79,7 @@ export const useCases: UseCase[] = [
           'Save transcripts and diffs as Markdown or JSON with tokens and keys scrubbed.',
       },
     ],
-    media: 'use-case-security',
+    media: 'diff-review',
   },
 ];
 

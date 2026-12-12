@@ -1,0 +1,35 @@
+.page {
+  padding-bottom: var(--section-gap);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3xl);
+}
+
+/* A comfortable reading column, aligned with the header. */
+.body > * {
+  max-width: 44rem;
+}
+
+.draft {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--shape-corner-md);
+  background: color-mix(in srgb, var(--palette-brand-amber) 14%, transparent);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+}
+
+.draft strong {
+  color: var(--theme-on-surface);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.section p,
+.related {
+  color: var(--theme-on-surface-variant);
+}

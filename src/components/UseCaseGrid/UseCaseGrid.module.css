@@ -1,0 +1,107 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--shape-corner-lg);
+  background: var(--theme-surface-container);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--palette-grey-1200);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.title {
+  color: var(--theme-on-surface);
+}
+
+.summary {
+  color: var(--theme-on-surface-variant);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-md);
+  font-size: var(--sm-size);
+  color: var(--theme-on-surface);
+}
+
+/* Three columns hold down to tablet width; 2 + 1 would orphan a card. */
+@media (max-width: 1024px) {
+  .grid {
+    gap: var(--space-md);
+  }
+
+  .body {
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Hover and keyboard focus: the screenshot zooms slightly, the arrow nudges. */
+.image,
+.arrow {
+  transition: transform var(--duration-slow) var(--ease-out-cubic);
+}
+
+.card {
+  transition: background-color var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover,
+.card:focus-visible {
+  background: var(--theme-surface-container-high);
+}
+
+.card:hover .image,
+.card:focus-visible .image {
+  transform: scale(1.04);
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 3px;
+}
