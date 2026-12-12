@@ -1,6 +1,6 @@
-import { Link, Outlet } from 'react-router';
-import { Logo } from '@/components/Logo';
+import { Outlet } from 'react-router';
 import { site } from '@/config/site';
+import { NavBar } from './NavBar';
 import styles from './AppLayout.module.css';
 
 /**
@@ -14,11 +14,7 @@ export function AppLayout() {
         Skip to content
       </a>
       <header className={styles.header}>
-        <div className="container">
-          <Link to="/" aria-label={`${site.name} home`}>
-            <Logo label="" />
-          </Link>
-        </div>
+        <NavBar />
       </header>
       <main id="main" tabIndex={-1} className={styles.main}>
         <Outlet />
