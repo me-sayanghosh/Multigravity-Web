@@ -81,7 +81,7 @@ export function ParticleField({ className }: ParticleFieldProps) {
     };
 
     let frame = 0;
-    let last = performance.now();
+    let last = 0;
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, MAX_DT);
       last = now;
@@ -90,15 +90,37 @@ export function ParticleField({ className }: ParticleFieldProps) {
       frame = requestAnimationFrame(tick);
     };
 
+    // Animate only while the canvas is on screen and the tab is visible.
+    let onScreen = true;
+    const update = () => {
+      const shouldRun = onScreen && !document.hidden;
+      if (shouldRun && !frame) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      } else if (!shouldRun && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry?.isIntersecting ?? true;
+      update();
+    });
+
     resize();
-    frame = requestAnimationFrame(tick);
+    update();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    visibility.observe(canvas);
+    document.addEventListener('visibilitychange', update);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange', update);
       window.removeEventListener('pointermove', onPointerMove);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
     };
