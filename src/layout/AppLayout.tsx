@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import { site } from '@/config/site';
+import { useScrolled } from '@/hooks/useScrolled';
 import { NavBar } from './NavBar';
 import styles from './AppLayout.module.css';
 
@@ -8,12 +9,14 @@ import styles from './AppLayout.module.css';
  * Pages render inside <main id="main"> through the router <Outlet>.
  */
 export function AppLayout() {
+  const scrolled = useScrolled();
+
   return (
     <div className={styles.shell}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className={styles.header}>
+      <header className={styles.header} data-scrolled={scrolled || undefined}>
         <NavBar />
       </header>
       <main id="main" tabIndex={-1} className={styles.main}>

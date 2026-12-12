@@ -20,6 +20,12 @@
     border-color var(--duration-normal) var(--ease-standard);
 }
 
+/* Once the page scrolls, the header firms up and gains a hairline. */
+.header[data-scrolled] {
+  background-color: var(--theme-overlay);
+  border-bottom-color: var(--theme-outline-variant);
+}
+
 .main {
   flex: 1;
 }
