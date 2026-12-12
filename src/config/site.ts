@@ -21,6 +21,7 @@ export const site = {
     docs: 'https://github.com/multigravity/multigravity/tree/main/docs',
     userGuide: 'https://github.com/multigravity/multigravity/blob/main/docs/USER_GUIDE.md',
     security: 'https://github.com/multigravity/multigravity/blob/main/docs/SECURITY.md',
+    relayHosting: 'https://github.com/multigravity/multigravity/blob/main/docs/RELAY_HOSTING.md',
     issues: 'https://github.com/multigravity/multigravity/issues',
     releases: 'https://github.com/multigravity/multigravity/releases',
     antigravityCli: 'https://antigravity.google/download',
