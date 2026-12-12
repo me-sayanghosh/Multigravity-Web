@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import { formatReleaseDate, latestRelease } from '@/config/releases';
+import { usePlatform } from '@/hooks/usePlatform';
+import { recommendDownload } from '@/lib/recommendDownload';
 import { OsPanel } from './OsPanel';
 import { PlatformTabs } from './PlatformTabs';
 import styles from './DownloadPage.module.css';
@@ -11,6 +13,8 @@ import styles from './DownloadPage.module.css';
  * recommended for the visitor's device highlighted.
  */
 export function DownloadPage() {
+  const recommendation = recommendDownload(usePlatform());
+
   return (
     <div className={styles.page}>
       <header className={`container ${styles.header}`}>
@@ -28,7 +32,15 @@ export function DownloadPage() {
       </header>
 
       <section className="container" aria-label="Downloads">
-        <PlatformTabs renderPanel={(os) => <OsPanel os={os} />} />
+        <PlatformTabs
+          renderPanel={(os) => (
+            <OsPanel
+              os={os}
+              recommendedId={recommendation?.primary.id ?? null}
+              certain={recommendation?.certain ?? false}
+            />
+          )}
+        />
       </section>
     </div>
   );

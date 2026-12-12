@@ -9,6 +9,8 @@ export type DownloadOptionProps = {
   asset: DownloadAsset;
   /** Marks the build we recommend for this device. */
   recommended?: boolean;
+  /** False when the recommendation rests on a guessed architecture. */
+  certain?: boolean;
   /** Called when the download link is followed. */
   onDownload?: (asset: DownloadAsset) => void;
   /** h3 by default; h4 when the option sits under a group heading. */
@@ -19,6 +21,7 @@ export type DownloadOptionProps = {
 export function DownloadOption({
   asset,
   recommended = false,
+  certain = true,
   onDownload,
   headingLevel = 3,
 }: DownloadOptionProps) {
@@ -35,7 +38,11 @@ export function DownloadOption({
         <Heading id={titleId} className={`t-xl ${styles.title}`}>
           {asset.archLabel}
         </Heading>
-        {recommended && <Badge tone="accent">Recommended for your device</Badge>}
+        {recommended && (
+          <Badge tone="accent">
+            {certain ? 'Recommended for your device' : 'Most likely for your device'}
+          </Badge>
+        )}
       </div>
       <dl className={styles.meta}>
         <div>
