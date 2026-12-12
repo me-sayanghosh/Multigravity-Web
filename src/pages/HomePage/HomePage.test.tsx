@@ -49,7 +49,8 @@ describe('HomePage', () => {
     renderHome();
     const section = screen.getByRole('region', { name: /many agents at once/ });
     const shown = within(section).getAllByRole('heading', { level: 3 });
-    expect(shown.length).toBeGreaterThan(0);
+    expect(shown).toHaveLength(features.length);
+    expect(within(section).getByRole('img', { name: /Illustration: a phone/ })).toBeInTheDocument();
     shown.forEach((heading, i) => expect(heading).toHaveTextContent(features[i]!.title));
   });
 });

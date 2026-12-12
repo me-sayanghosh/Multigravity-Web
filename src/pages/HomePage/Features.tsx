@@ -4,12 +4,11 @@ import { Screenshot } from '@/components/Screenshot';
 import { SectionHeading } from '@/components/SectionHeading';
 import { features, type Feature } from '@/content/features';
 import { FeatureRow } from './FeatureRow';
+import { PhoneIllustration } from './PhoneIllustration';
 import styles from './Features.module.css';
 
-/** Features shown so far; the rest are added one at a time. */
-const shown = features.slice(0, 3);
-
 function FeatureMedia({ feature }: { feature: Feature }) {
+  if (feature.media === 'mobile') return <PhoneIllustration />;
   if (!isScreenshotKey(feature.media)) return null;
   return (
     <MediaFrame aspectRatio="16 / 10" tone="inverse">
@@ -33,7 +32,7 @@ export function Features() {
           size="lg"
         />
         <div className={styles.list}>
-          {shown.map((feature) => (
+          {features.map((feature) => (
             <FeatureRow
               key={feature.id}
               feature={feature}
