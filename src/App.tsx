@@ -1,8 +1,13 @@
+import { Route, Routes } from 'react-router';
+import { HomePage } from '@/pages/HomePage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+
 function App() {
   return (
-    <main>
-      <h1>MultiGravity</h1>
-    </main>
+    <Routes>
+      <Route index element={<HomePage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 
