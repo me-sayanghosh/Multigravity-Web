@@ -118,6 +118,42 @@ export async function archFromClientHints(nav: NavigatorLike): Promise<ArchDetec
 }
 
 /**
+ * Apple Silicon heuristic from a WebGL renderer string.
+ *   "Apple M1", "Apple M3 Pro", "ANGLE (Apple, Apple M2 …)"  → arm64
+ *   "Intel Iris …", "AMD Radeon Pro …", "NVIDIA …"          → x64
+ *   "Apple GPU" (Safari masks the real name on every Mac)    → unknown
+ * Unknown means the download page shows both Mac builds side by side.
+ */
+export function archFromWebGLRenderer(renderer: string | null | undefined): ArchDetection {
+  if (!renderer) return UNKNOWN_ARCH;
+  if (/apple m\d/i.test(renderer)) return { arch: 'arm64', confident: true, source: 'webgl' };
+  if (/intel|amd|radeon|nvidia|geforce/i.test(renderer)) {
+    return { arch: 'x64', confident: true, source: 'webgl' };
+  }
+  return UNKNOWN_ARCH;
+}
+
+/** Reads the GPU renderer name from a throwaway WebGL context, or null if unavailable. */
+export function readWebGLRenderer(): string | null {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') ?? canvas.getContext('experimental-webgl');
+    if (!gl || !(gl instanceof WebGLRenderingContext)) return null;
+    const debug = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = gl.getParameter(debug ? debug.UNMASKED_RENDERER_WEBGL : gl.RENDERER);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return typeof renderer === 'string' ? renderer : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The Mac heuristic used in the browser: WebGL renderer → architecture. */
+export function archFromMac(): ArchDetection {
+  return archFromWebGLRenderer(readWebGLRenderer());
+}
+
+/**
  * Detects the CPU architecture, strongest evidence first:
  *   1. Client Hints (Chromium)
  *   2. platform-specific heuristics (see archFromMac)
