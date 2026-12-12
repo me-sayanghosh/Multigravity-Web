@@ -6,6 +6,7 @@ import { Logo } from '@/components/Logo';
 import { isExternal, isNavGroup, mainNav, type NavLink as NavLinkItem } from '@/config/navigation';
 import { site } from '@/config/site';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { usePlatform } from '@/hooks/usePlatform';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import styles from './NavBar.module.css';
 import { MobileNav } from './MobileNav';
@@ -20,6 +21,7 @@ export function NavBar() {
   const menuOpen = menuOpenOn === pathname;
   const drawerId = `mobile-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const { os } = usePlatform();
 
   // While the drawer is open, keep keyboard focus in the header + drawer and
   // stop the page behind it from scrolling.
@@ -67,8 +69,7 @@ export function NavBar() {
             <Icon name="github" size={20} />
             <span className="visually-hidden">GitHub (opens in a new tab)</span>
           </a>
-          {/* The visitor's OS is passed in once platform detection exists (Phase 6). */}
-          <DownloadCta size="sm" compact />
+          <DownloadCta os={os} size="sm" compact />
           <button
             type="button"
             className={styles.menuButton}
