@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { Button } from '@/components/Button';
+import { DownloadCta } from '@/components/DownloadCta';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { isExternal, isNavGroup, mainNav, type NavLink as NavLinkItem } from '@/config/navigation';
@@ -67,9 +67,8 @@ export function NavBar() {
             <Icon name="github" size={20} />
             <span className="visually-hidden">GitHub (opens in a new tab)</span>
           </a>
-          <Button href="/download" size="sm" iconEnd={<Icon name="download" />}>
-            Download
-          </Button>
+          {/* The visitor's OS is passed in once platform detection exists (Phase 6). */}
+          <DownloadCta size="sm" compact />
           <button
             type="button"
             className={styles.menuButton}
