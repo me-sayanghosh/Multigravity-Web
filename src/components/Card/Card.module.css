@@ -1,0 +1,60 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--shape-corner-lg);
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.padding-none {
+  padding: 0;
+}
+
+.padding-md {
+  padding: var(--space-lg);
+}
+
+.padding-lg {
+  padding: var(--space-xl);
+}
+
+@media (max-width: 767px) {
+  .padding-lg {
+    padding: var(--space-lg);
+  }
+}
+
+.surface {
+  background-color: var(--theme-surface-container);
+}
+
+.outline {
+  background-color: var(--theme-surface);
+  border-color: var(--theme-outline);
+}
+
+.interactive {
+  transition:
+    transform var(--duration-normal) var(--ease-out-cubic),
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .interactive:hover {
+    transform: translateY(-2px);
+  }
+
+  .interactive.surface:hover {
+    background-color: var(--theme-surface-container-high);
+  }
+
+  .interactive.outline:hover {
+    border-color: var(--theme-outline-strong);
+  }
+}
+
+.interactive:focus-within {
+  border-color: var(--theme-outline-strong);
+}
