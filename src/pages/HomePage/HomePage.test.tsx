@@ -32,4 +32,15 @@ describe('HomePage', () => {
       site.links.github,
     );
   });
+
+  it('links each supported OS to its download tab', () => {
+    renderHome();
+    for (const [name, hash] of [
+      ['macOS', 'mac'],
+      ['Windows', 'windows'],
+      ['Linux', 'linux'],
+    ]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', `/download#${hash}`);
+    }
+  });
 });

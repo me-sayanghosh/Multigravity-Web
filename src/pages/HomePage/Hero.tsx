@@ -1,10 +1,15 @@
+import { Link } from 'react-router';
 import { Button } from '@/components/Button';
-import { DownloadCta } from '@/components/DownloadCta';
+import { DownloadCta, osIcons } from '@/components/DownloadCta';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
+import { osLabels, type OS } from '@/config/downloads';
+import { latestRelease } from '@/config/releases';
 import { site } from '@/config/site';
 import { usePlatform } from '@/hooks/usePlatform';
 import styles from './Hero.module.css';
+
+const platforms: OS[] = ['mac', 'windows', 'linux'];
 
 export function Hero() {
   const { os } = usePlatform();
@@ -34,6 +39,17 @@ export function Hero() {
             View on GitHub
           </Button>
         </div>
+        <p className={styles.platforms}>
+          <span>Version {latestRelease.version} for</span>
+          <span className={styles.platformList}>
+            {platforms.map((platform) => (
+              <Link key={platform} to={`/download#${platform}`} className={styles.platform}>
+                <Icon name={osIcons[platform]} />
+                {osLabels[platform]}
+              </Link>
+            ))}
+          </span>
+        </p>
       </div>
     </section>
   );

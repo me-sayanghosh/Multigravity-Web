@@ -1,9 +1,8 @@
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
-import { Icon, type IconName } from '@/components/Icon';
+import { Icon } from '@/components/Icon';
 import { osLabels, type OS } from '@/config/downloads';
+import { osIcons } from './osIcons';
 import styles from './DownloadCta.module.css';
-
-const osIcons: Record<OS, IconName> = { mac: 'apple', windows: 'windows', linux: 'linux' };
 
 export type DownloadCtaProps = {
   /** Visitor's OS, if known. Unknown shows a plain "Download". */
