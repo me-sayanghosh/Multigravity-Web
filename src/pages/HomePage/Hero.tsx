@@ -3,6 +3,7 @@ import { Button } from '@/components/Button';
 import { DownloadCta, osIcons } from '@/components/DownloadCta';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
+import { ParticleField } from '@/components/ParticleField';
 import { osLabels, type OS } from '@/config/downloads';
 import { latestRelease } from '@/config/releases';
 import { site } from '@/config/site';
@@ -16,6 +17,7 @@ export function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
+      <ParticleField />
       <div className={`container ${styles.inner}`}>
         <p className={styles.lockup}>
           <Logo variant="mark" size={28} label="" />

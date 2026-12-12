@@ -9,3 +9,7 @@ afterEach(() => {
 // jsdom does not implement scrolling; layout code calls these on navigation.
 window.scrollTo = () => {};
 Element.prototype.scrollIntoView = () => {};
+
+// jsdom has no canvas; components that draw treat a null context as "skip".
+HTMLCanvasElement.prototype.getContext = (() =>
+  null) as typeof HTMLCanvasElement.prototype.getContext;
