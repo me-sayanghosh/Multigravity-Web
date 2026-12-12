@@ -47,3 +47,26 @@
 .media {
   min-width: 0;
 }
+
+/* Alternate sides on desktop so the page reads as a zig-zag. */
+@media (min-width: 1025px) {
+  .row:nth-child(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .row:nth-child(even) .media {
+    order: -1;
+  }
+}
+
+/* Tablet and phone: copy first, media full width below it. */
+@media (max-width: 1024px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+
+  .copy {
+    max-width: 40rem;
+  }
+}
