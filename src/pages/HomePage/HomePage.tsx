@@ -2,6 +2,7 @@ import { Features } from './Features';
 import { Hero } from './Hero';
 import { Intro } from './Intro';
 import { SecurityBand } from './SecurityBand';
+import { Shortcuts } from './Shortcuts';
 import { Showcase } from './Showcase';
 import { UseCases } from './UseCases';
 
@@ -20,6 +21,7 @@ export function HomePage() {
       <Features />
       <SecurityBand />
       <UseCases />
+      <Shortcuts />
     </div>
   );
 }
