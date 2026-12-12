@@ -9,7 +9,7 @@ import { Shortcuts } from './Shortcuts';
 import { Showcase } from './Showcase';
 import { StayInSync } from './StayInSync';
 import { UseCases } from './UseCases';
-import { Seo } from '@/components/Seo';
+import { JsonLd, Seo, softwareApplication } from '@/components/Seo';
 
 /**
  * Home page. Sections, top to bottom:
@@ -21,6 +21,7 @@ export function HomePage() {
   return (
     <div>
       <Seo path="/" />
+      <JsonLd data={softwareApplication()} />
       <Hero />
       <Showcase />
       <Intro />

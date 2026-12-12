@@ -6,7 +6,7 @@ import type { DownloadAsset } from '@/config/downloads';
 import { formatReleaseDate, IS_SHOWCASE, latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
 import { recommendDownload } from '@/lib/recommendDownload';
-import { Seo } from '@/components/Seo';
+import { JsonLd, Seo, softwareApplication } from '@/components/Seo';
 import { OsPanel } from './OsPanel';
 import { DownloadToast } from './DownloadToast';
 import { MobileCompanion } from './MobileCompanion';
@@ -40,6 +40,7 @@ export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
         description={`Download MultiGravity ${latestRelease.version} for macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (AppImage and .deb).`}
         path="/download"
       />
+      <JsonLd data={softwareApplication()} />
       <header className={`container ${styles.header}`}>
         <Badge tone="outline">
           Version {latestRelease.version} · {formatReleaseDate(latestRelease)}
