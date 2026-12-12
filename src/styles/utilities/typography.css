@@ -1,0 +1,109 @@
+/*
+ * Typography utilities: one class per step of the type scale.
+ * Display steps (landing → 3xl) use the display font at book weight.
+ */
+.t-landing,
+.t-6xl,
+.t-5xl,
+.t-4xl,
+.t-3xl,
+.t-2xl {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-book);
+}
+
+.t-landing {
+  font-size: var(--landing-size);
+  line-height: var(--landing-line-height);
+  letter-spacing: var(--landing-letter-spacing);
+}
+
+.t-6xl {
+  font-size: var(--6xl-size);
+  line-height: var(--6xl-line-height);
+  letter-spacing: var(--6xl-letter-spacing);
+}
+
+.t-5xl {
+  font-size: var(--5xl-size);
+  line-height: var(--5xl-line-height);
+  letter-spacing: var(--5xl-letter-spacing);
+}
+
+.t-4xl {
+  font-size: var(--4xl-size);
+  line-height: var(--4xl-line-height);
+  letter-spacing: var(--4xl-letter-spacing);
+}
+
+.t-3xl {
+  font-size: var(--3xl-size);
+  line-height: var(--3xl-line-height);
+  letter-spacing: var(--3xl-letter-spacing);
+}
+
+.t-2xl {
+  font-size: var(--2xl-size);
+  line-height: var(--2xl-line-height);
+  letter-spacing: var(--2xl-letter-spacing);
+}
+
+.t-xl {
+  font-size: var(--xl-size);
+  line-height: var(--xl-line-height);
+  letter-spacing: var(--xl-letter-spacing);
+}
+
+.t-lg {
+  font-size: var(--lg-size);
+  line-height: var(--lg-line-height);
+  letter-spacing: var(--lg-letter-spacing);
+}
+
+.t-md {
+  font-size: var(--md-size);
+  line-height: var(--md-line-height);
+  letter-spacing: var(--md-letter-spacing);
+}
+
+.t-base {
+  font-size: var(--base-size);
+  line-height: var(--base-line-height);
+  letter-spacing: var(--base-letter-spacing);
+}
+
+.t-sm {
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+  letter-spacing: var(--sm-letter-spacing);
+}
+
+.t-xs {
+  font-size: var(--xs-size);
+  line-height: var(--xs-line-height);
+  letter-spacing: var(--xs-letter-spacing);
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+}
+
+.t-regular {
+  font-weight: var(--font-weight-regular);
+}
+
+.t-medium {
+  font-weight: var(--font-weight-medium);
+}
+
+.t-muted {
+  color: var(--theme-on-surface-variant);
+}
+
+.t-center {
+  text-align: center;
+}
+
+.t-balance {
+  text-wrap: balance;
+}
