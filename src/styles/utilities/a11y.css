@@ -1,0 +1,32 @@
+/* Hide content visually but keep it available to screen readers. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* "Skip to content" link: hidden until it receives keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 1000;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--shape-corner-rounded);
+  background-color: var(--theme-inverse-surface);
+  color: var(--theme-inverse-on-surface);
+  font-size: var(--sm-size);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out-cubic);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
