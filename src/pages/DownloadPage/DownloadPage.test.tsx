@@ -40,4 +40,12 @@ describe('DownloadPage', () => {
       expect(screen.getByRole('heading', { level: 3, name: item.title })).toBeInTheDocument();
     }
   });
+
+  it('explains that the phone companion is paired, not downloaded', () => {
+    renderDownload();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'On your phone, nothing to install' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Pair Mobile Device/)).toBeInTheDocument();
+  });
 });

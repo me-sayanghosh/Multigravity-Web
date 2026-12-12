@@ -5,6 +5,7 @@ import { formatReleaseDate, latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
 import { recommendDownload } from '@/lib/recommendDownload';
 import { OsPanel } from './OsPanel';
+import { MobileCompanion } from './MobileCompanion';
 import { PlatformTabs } from './PlatformTabs';
 import { Prerequisites } from './Prerequisites';
 import styles from './DownloadPage.module.css';
@@ -45,6 +46,8 @@ export function DownloadPage() {
       </section>
 
       <Prerequisites />
+
+      <MobileCompanion />
     </div>
   );
 }
