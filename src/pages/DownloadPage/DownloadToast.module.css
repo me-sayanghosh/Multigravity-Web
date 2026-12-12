@@ -11,7 +11,10 @@
   border-radius: var(--shape-corner-lg);
   background: var(--theme-surface);
   color: var(--theme-on-surface);
-  box-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.45);
+  /* Faint outline keeps the dark toast visible over dark bands. */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 16px 48px -12px rgba(0, 0, 0, 0.45);
   transform: translateX(-50%);
   animation: toast-in var(--duration-slow) var(--ease-out-expo);
 }

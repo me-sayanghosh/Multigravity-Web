@@ -5,3 +5,16 @@
 .panel {
   outline: none;
 }
+
+/* On phones the three tabs share the full width instead of scrolling. */
+@media (max-width: 599px) {
+  .list {
+    display: flex;
+  }
+
+  .list > [role='tab'] {
+    flex: 1;
+    justify-content: center;
+    padding-inline: var(--space-sm);
+  }
+}

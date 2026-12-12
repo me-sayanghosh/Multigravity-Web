@@ -43,3 +43,9 @@
   padding-left: 1.2em;
   color: var(--theme-on-surface-variant);
 }
+
+@media (max-width: 767px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
