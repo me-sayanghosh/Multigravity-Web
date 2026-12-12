@@ -26,6 +26,7 @@ describe('UseCaseDetailPage', () => {
       expect(screen.getByRole('link', { name: new RegExp(`^${other.title}`) })).toBeInTheDocument();
     }
     expect(screen.queryByRole('link', { name: new RegExp(`^${useCase.title}`) })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Use cases' })).toHaveAttribute('href', '/use-cases');
   });
 
   it('shows the not-found page for an unknown slug', () => {

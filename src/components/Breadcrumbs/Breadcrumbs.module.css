@@ -1,0 +1,30 @@
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sm-size);
+}
+
+.breadcrumbs a {
+  color: var(--theme-on-surface-variant);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--theme-on-surface);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs [aria-current='page'] {
+  color: var(--theme-on-surface);
+}
+
+.separator {
+  display: inline-flex;
+  color: var(--theme-on-surface-muted);
+}

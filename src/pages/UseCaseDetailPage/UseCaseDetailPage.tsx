@@ -1,5 +1,6 @@
 import { useParams } from 'react-router';
 import { screenshots } from '@/assets/screenshots';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DownloadCta } from '@/components/DownloadCta';
 import { MediaFrame } from '@/components/MediaFrame';
 import { PageHeader } from '@/components/PageHeader';
@@ -23,7 +24,15 @@ export function UseCaseDetailPage() {
 
   return (
     <div className={styles.page}>
-      <PageHeader eyebrow="Use case" title={useCase.title} lead={useCase.intro}>
+      <PageHeader
+        before={
+          <Breadcrumbs
+            items={[{ label: 'Use cases', href: '/use-cases' }, { label: useCase.title }]}
+          />
+        }
+        title={useCase.title}
+        lead={useCase.intro}
+      >
         <DownloadCta os={os} size="lg" />
       </PageHeader>
 
