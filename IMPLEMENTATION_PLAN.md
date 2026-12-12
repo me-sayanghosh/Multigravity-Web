@@ -9,7 +9,9 @@ Marketing and download site for the **MultiGravity** desktop app (`../Multigravi
 ## 0. Ground rules
 
 ### What "same styling" means here
+
 We match the reference's **design system and layout**:
+
 - Light, airy canvas (`#FFFFFF` surface, `#121317` ink, `#F8F9FC` / `#EFF2F7` containers).
 - Near-black pill buttons (`border-radius: 9999px`), ghost secondary pills.
 - Large, tight display type (107px hero, negative letter-spacing, weight ~450).
@@ -20,15 +22,17 @@ We match the reference's **design system and layout**:
 We **do not** copy Google's logo, the "Antigravity" wordmark, the Google Sans fonts (those are Google's), their images, or their copy text. MultiGravity gets its own logo (built from the existing `apps/desktop/assets/icon.png`), its own copy, and an open-licence font with the same feel (Inter Tight or Manrope for display, Inter for body, JetBrains Mono for code). This keeps the site safe to publish.
 
 ### Real download formats (from `apps/desktop/electron-builder.yml`, v0.1.0)
-| OS | Architectures | Format | File name |
-|---|---|---|---|
-| macOS | Apple Silicon (arm64), Intel (x64) | `.dmg` | `MultiGravity-0.1.0-arm64.dmg` / `-x64.dmg` |
-| Windows | x64, ARM64 | NSIS `.exe` | `MultiGravity-Setup-0.1.0-x64.exe` / `-arm64.exe` |
-| Linux | x64, ARM64 | `.AppImage` and `.deb` | `MultiGravity-0.1.0-x86_64.AppImage`, `multi-gravity_0.1.0_amd64.deb`, plus the arm64 versions |
+
+| OS      | Architectures                      | Format                 | File name                                                                                      |
+| ------- | ---------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------- |
+| macOS   | Apple Silicon (arm64), Intel (x64) | `.dmg`                 | `MultiGravity-0.1.0-arm64.dmg` / `-x64.dmg`                                                    |
+| Windows | x64, ARM64                         | NSIS `.exe`            | `MultiGravity-Setup-0.1.0-x64.exe` / `-arm64.exe`                                              |
+| Linux   | x64, ARM64                         | `.AppImage` and `.deb` | `MultiGravity-0.1.0-x86_64.AppImage`, `multi-gravity_0.1.0_amd64.deb`, plus the arm64 versions |
 
 Downloads point to GitHub Releases (`publish.provider: github`). Because this is a showcase, every URL lives in **one config file**, so swapping to real links later is a one-line change.
 
 ### Tech stack
+
 - **Vite + React 19 + TypeScript**, the same stack as the desktop app's renderer.
 - **React Router** for `/`, `/download`, `/product`, `/use-cases`, `/releases`, `/security`, and a 404 page.
 - **Plain CSS with design tokens** (CSS custom properties and CSS Modules). No Tailwind, so the token system mirrors the reference 1:1.
@@ -36,6 +40,7 @@ Downloads point to GitHub Releases (`publish.provider: github`). Because this is
 - Static build output, deployable to Vercel, Netlify or GitHub Pages.
 
 ### Commit discipline
+
 - Every step below is **one commit** and leaves the site building (`npm run build` passes).
 - Commit format: Conventional Commits (`feat:`, `style:`, `chore:`, `test:`, `docs:`).
 - Work on branch `feature/website-v1`. Merge to `main` at the end of each phase.
@@ -161,25 +166,25 @@ Downloads point to GitHub Releases (`publish.provider: github`). Because this is
 97. Pointer interaction: particles repel and attract around the cursor (the "gravity" theme). — `feat(fx): cursor gravity interaction`
 98. Pause when off-screen (IntersectionObserver) or when the tab is hidden. — `perf(fx): pause offscreen`
 99. Static fallback for reduced motion. — `a11y(fx): reduced motion fallback`
-100. Headline entrance animation (staggered words). — `style(home): hero entrance animation`
-101. Product video / screenshot showcase under the hero, with a play intro button. — `feat(home): hero media showcase`
-102. Capture real app screenshots from the desktop app and optimise them to AVIF/WebP. — `chore(assets): app screenshots`
-103. Intro statement section (large single paragraph). — `feat(home): intro statement`
-104. Scroll-reveal hook (`useInView`) for fade-up effects. — `feat(hooks): useInView reveal`
-105. Feature card 1: parallel multi-account workspace. — `feat(home): feature multi-account`
-106. Feature card 2: git worktree isolation and diff review. — `feat(home): feature worktrees`
-107. Feature card 3: task queues and workspace presets. — `feat(home): feature queues`
-108. Feature card 4: zero-knowledge mobile companion (PWA). — `feat(home): feature mobile companion`
-109. Sticky or alternating layout for the feature cards on desktop. — `style(home): feature layout`
-110. Security highlight band (E2EE, no token sharing, outbound-only), on an inverse theme. — `feat(home): security band`
-111. "Built for developers" use-case grid (3 cards). — `feat(home): use case grid`
-112. Use-case card hover (image zoom, arrow nudge). — `style(home): use case hover`
-113. Keyboard shortcuts / power-user strip. — `feat(home): shortcuts strip`
-114. "Free & open" vs "For teams" split block. — `feat(home): audience split`
-115. FAQ section using the Accordion. — `feat(home): faq`
-116. Newsletter / "Stay in sync" block (client-side only, with a success state). — `feat(home): newsletter block`
-117. Closing download block with OS-specific primary buttons. — `feat(home): closing download block`
-118. Home page responsive pass (≤1024, ≤767, ≤425). — `style(home): responsive pass`
+100.  Headline entrance animation (staggered words). — `style(home): hero entrance animation`
+101.  Product video / screenshot showcase under the hero, with a play intro button. — `feat(home): hero media showcase`
+102.  Capture real app screenshots from the desktop app and optimise them to AVIF/WebP. — `chore(assets): app screenshots`
+103.  Intro statement section (large single paragraph). — `feat(home): intro statement`
+104.  Scroll-reveal hook (`useInView`) for fade-up effects. — `feat(hooks): useInView reveal`
+105.  Feature card 1: parallel multi-account workspace. — `feat(home): feature multi-account`
+106.  Feature card 2: git worktree isolation and diff review. — `feat(home): feature worktrees`
+107.  Feature card 3: task queues and workspace presets. — `feat(home): feature queues`
+108.  Feature card 4: zero-knowledge mobile companion (PWA). — `feat(home): feature mobile companion`
+109.  Sticky or alternating layout for the feature cards on desktop. — `style(home): feature layout`
+110.  Security highlight band (E2EE, no token sharing, outbound-only), on an inverse theme. — `feat(home): security band`
+111.  "Built for developers" use-case grid (3 cards). — `feat(home): use case grid`
+112.  Use-case card hover (image zoom, arrow nudge). — `style(home): use case hover`
+113.  Keyboard shortcuts / power-user strip. — `feat(home): shortcuts strip`
+114.  "Free & open" vs "For teams" split block. — `feat(home): audience split`
+115.  FAQ section using the Accordion. — `feat(home): faq`
+116.  Newsletter / "Stay in sync" block (client-side only, with a success state). — `feat(home): newsletter block`
+117.  Closing download block with OS-specific primary buttons. — `feat(home): closing download block`
+118.  Home page responsive pass (≤1024, ≤767, ≤425). — `style(home): responsive pass`
 
 ## Phase 8 — Download page (steps 119–138)
 
@@ -261,11 +266,13 @@ Downloads point to GitHub Releases (`publish.provider: github`). Because this is
 ---
 
 ## Deliverables at the end
+
 - Pages: Home, Download, Product, Use cases (index and detail), Releases, Security, Privacy, Terms, 404.
 - Download coverage: macOS (dmg ×2), Windows (exe ×2), Linux (AppImage ×2, deb ×2) with checksums and requirements.
 - Full test suite (unit and E2E) and CI. A static build ready to deploy.
 
 ## Open questions for you
+
 1. Do you want the **light theme** exactly like the reference, or a dark variant as well?
 2. Where will downloads be hosted: GitHub Releases (`multigravity/multigravity`), or should they stay placeholder links for now?
 3. Which deploy target do you want: Vercel, Netlify, or GitHub Pages?
