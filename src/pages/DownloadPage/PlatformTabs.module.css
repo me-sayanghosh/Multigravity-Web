@@ -1,0 +1,7 @@
+.list {
+  margin-bottom: var(--space-2xl);
+}
+
+.panel {
+  outline: none;
+}
