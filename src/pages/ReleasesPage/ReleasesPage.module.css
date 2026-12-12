@@ -1,0 +1,124 @@
+.page {
+  padding-bottom: var(--section-gap);
+}
+
+.feed {
+  font-size: var(--sm-size);
+}
+
+.list {
+  display: grid;
+}
+
+.showcase {
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--shape-corner-md);
+  background: color-mix(in srgb, var(--palette-brand-amber) 14%, transparent);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+}
+
+.showcase strong {
+  color: var(--theme-on-surface);
+}
+
+/* Version and date on the left, notes on the right; stacks on small screens. */
+.release {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding-block: var(--space-3xl);
+  border-top: 1px solid var(--theme-outline-variant);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.date {
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.notes {
+  justify-self: start;
+  font-size: var(--sm-size);
+}
+
+.downloads {
+  border-radius: var(--shape-corner-lg);
+  background: var(--theme-surface-container);
+}
+
+.downloads summary {
+  padding: var(--space-md) var(--space-lg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.downloadGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.osTitle {
+  margin-bottom: var(--space-sm);
+  color: var(--theme-on-surface-muted);
+  font-size: var(--sm-size);
+  font-weight: var(--font-weight-medium);
+}
+
+.files {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files li {
+  display: grid;
+}
+
+.file {
+  font-family: var(--font-mono);
+  font-size: var(--xs-size);
+  overflow-wrap: anywhere;
+}
+
+.fileMeta {
+  color: var(--theme-on-surface-variant);
+  font-size: var(--xs-size);
+}
+
+@media (max-width: 1024px) {
+  .release {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 767px) {
+  .downloadGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
