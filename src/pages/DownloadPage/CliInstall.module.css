@@ -1,0 +1,25 @@
+.cli {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.lead {
+  color: var(--theme-on-surface-variant);
+}
+
+.snippets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) {
+  .snippets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

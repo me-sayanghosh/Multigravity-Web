@@ -1,0 +1,108 @@
+.toast {
+  position: fixed;
+  z-index: 50;
+  bottom: var(--space-xl);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: min(560px, calc(100vw - 2 * var(--space-lg)));
+  padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+  border-radius: var(--shape-corner-lg);
+  background: var(--theme-surface);
+  color: var(--theme-on-surface);
+  /* Faint outline keeps the dark toast visible over dark bands. */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 16px 48px -12px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  animation: toast-in var(--duration-slow) var(--ease-out-expo);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--palette-brand-mint);
+  color: #fff;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--font-weight-medium);
+}
+
+.detail {
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+}
+
+.action,
+.close {
+  flex: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.action {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--shape-corner-rounded);
+  background: var(--theme-surface-container-high);
+  font-size: var(--sm-size);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--theme-on-surface-variant);
+}
+
+.action:hover,
+.close:hover {
+  background: var(--theme-surface-container-highest);
+}
+
+@media (max-width: 599px) {
+  .toast {
+    flex-wrap: wrap;
+    bottom: var(--space-md);
+  }
+
+  .text {
+    flex-basis: calc(100% - 48px - var(--space-md));
+  }
+
+  .action {
+    margin-left: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+.icon[data-preview] {
+  background: var(--palette-brand-amber);
+}

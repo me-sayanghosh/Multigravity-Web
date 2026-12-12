@@ -4,7 +4,7 @@ import { Screenshot } from '@/components/Screenshot';
 import { SectionHeading } from '@/components/SectionHeading';
 import { features, type Feature } from '@/content/features';
 import { FeatureRow } from './FeatureRow';
-import { PhoneIllustration } from './PhoneIllustration';
+import { PhoneIllustration } from '@/components/PhoneIllustration';
 import styles from './Features.module.css';
 
 function FeatureMedia({ feature }: { feature: Feature }) {
