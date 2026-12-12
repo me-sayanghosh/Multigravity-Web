@@ -17,8 +17,8 @@ export type DownloadCtaProps = {
 
 /**
  * "Download for macOS"-style call to action that links to the download page.
- * The OS comes from platform detection (Phase 6); without it the label is
- * just "Download".
+ * The OS comes from usePlatform(); when it is unknown (phones, ChromeOS,
+ * unrecognised browsers) the label is just "Download".
  */
 export function DownloadCta({
   os = null,
