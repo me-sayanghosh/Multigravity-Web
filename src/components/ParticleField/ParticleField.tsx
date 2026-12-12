@@ -39,11 +39,12 @@ export function ParticleField({ className }: ParticleFieldProps) {
     );
     let particles: Particle[] = [];
     let pointer: Pointer = null;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // The canvas ignores pointer events (content sits on top of it), so track
     // the pointer on the window and convert to canvas coordinates.
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || reducedMotion.matches) return;
       const rect = canvas.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -66,6 +67,8 @@ export function ParticleField({ className }: ParticleFieldProps) {
       context.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
       // Reseed on resize so density stays even; cheap at these counts.
       particles = createParticles(size, colors.length);
+      // A still field is redrawn here; a moving one redraws on its next frame.
+      if (reducedMotion.matches) draw(0);
     };
 
     const draw = (time: number) => {
@@ -90,16 +93,21 @@ export function ParticleField({ className }: ParticleFieldProps) {
       frame = requestAnimationFrame(tick);
     };
 
-    // Animate only while the canvas is on screen and the tab is visible.
+    // Animate only while the canvas is on screen, the tab is visible and the
+    // visitor has not asked for reduced motion (then the field is a still image).
     let onScreen = true;
     const update = () => {
-      const shouldRun = onScreen && !document.hidden;
+      const shouldRun = onScreen && !document.hidden && !reducedMotion.matches;
       if (shouldRun && !frame) {
         last = performance.now();
         frame = requestAnimationFrame(tick);
       } else if (!shouldRun && frame) {
         cancelAnimationFrame(frame);
         frame = 0;
+      }
+      if (reducedMotion.matches) {
+        pointer = null;
+        draw(0);
       }
     };
 
@@ -114,6 +122,7 @@ export function ParticleField({ className }: ParticleFieldProps) {
     observer.observe(canvas);
     visibility.observe(canvas);
     document.addEventListener('visibilitychange', update);
+    reducedMotion.addEventListener('change', update);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     return () => {
@@ -121,6 +130,7 @@ export function ParticleField({ className }: ParticleFieldProps) {
       observer.disconnect();
       visibility.disconnect();
       document.removeEventListener('visibilitychange', update);
+      reducedMotion.removeEventListener('change', update);
       window.removeEventListener('pointermove', onPointerMove);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
     };
