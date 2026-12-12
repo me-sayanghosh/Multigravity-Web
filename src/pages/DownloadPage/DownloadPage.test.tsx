@@ -1,0 +1,27 @@
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { latestRelease } from '@/config/releases';
+import { resetPlatformCache } from '@/hooks/usePlatform';
+import { DownloadPage } from './DownloadPage';
+
+export function renderDownload(path = '/download') {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <DownloadPage />
+    </MemoryRouter>,
+  );
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  resetPlatformCache();
+});
+
+describe('DownloadPage', () => {
+  it('names the page and the current version', () => {
+    renderDownload();
+    expect(screen.getByRole('heading', { level: 1, name: 'Download MultiGravity' })).toBeVisible();
+    expect(screen.getByText(new RegExp(`Version ${latestRelease.version}`))).toBeInTheDocument();
+  });
+});

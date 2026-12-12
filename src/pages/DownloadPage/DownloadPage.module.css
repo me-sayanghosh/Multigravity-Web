@@ -1,0 +1,16 @@
+.page {
+  padding-bottom: var(--section-gap);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-block: var(--space-5xl) var(--space-3xl);
+}
+
+.lead {
+  max-width: 36rem;
+  color: var(--theme-on-surface-variant);
+}
