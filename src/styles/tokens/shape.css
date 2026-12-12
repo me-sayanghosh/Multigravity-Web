@@ -1,0 +1,11 @@
+/* Corner radius scale. Buttons use --shape-corner-rounded (the pill shape). */
+:root {
+  --shape-corner-none: 0px;
+  --shape-corner-xs: 4px;
+  --shape-corner-sm: 8px;
+  --shape-corner-md: 16px;
+  --shape-corner-lg: 24px;
+  --shape-corner-xl: 36px;
+  --shape-corner-2xl: 48px;
+  --shape-corner-rounded: 9999px;
+}
