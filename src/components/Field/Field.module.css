@@ -1,0 +1,120 @@
+/* Text field */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.label {
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+  font-weight: var(--font-weight-medium);
+  color: var(--theme-on-surface);
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid var(--theme-outline);
+  border-radius: var(--shape-corner-rounded);
+  background-color: var(--theme-surface);
+  color: var(--theme-on-surface);
+  font-size: var(--base-size);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.input::placeholder {
+  color: var(--theme-on-surface-muted);
+}
+
+@media (hover: hover) {
+  .input:hover:not(:focus) {
+    border-color: var(--theme-outline-strong);
+  }
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 3px rgba(var(--palette-blue-600-rgb), 0.18);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--theme-danger);
+}
+
+.hint,
+.error {
+  padding-inline: var(--space-md);
+  font-size: var(--xs-size);
+  line-height: var(--xs-line-height);
+}
+
+.hint {
+  color: var(--theme-on-surface-variant);
+}
+
+.error {
+  color: var(--theme-danger);
+}
+
+/* Checkbox */
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+}
+
+/* The real input covers the drawn box so clicks and focus work natively. */
+.checkboxInput {
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.checkboxBox {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--theme-outline-strong);
+  border-radius: var(--shape-corner-xs);
+  background-color: var(--theme-surface);
+  color: transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.checkboxInput:checked + .checkboxBox {
+  background-color: var(--theme-inverse-surface);
+  border-color: var(--theme-inverse-surface);
+  color: var(--theme-inverse-on-surface);
+}
+
+.checkboxInput:focus-visible + .checkboxBox {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 2px;
+}
+
+.checkboxInput:disabled + .checkboxBox,
+.checkboxInput:disabled ~ .checkboxLabel {
+  opacity: 0.4;
+}
+
+.checkboxLabel {
+  color: var(--theme-on-surface);
+}
