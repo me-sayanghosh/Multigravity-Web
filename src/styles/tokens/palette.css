@@ -1,0 +1,46 @@
+/*
+ * Palette tokens: the raw colour values.
+ * Components never use these directly; they use the semantic tokens in semantic.css.
+ * Grey scale runs from 0 (white) to 1200 (near-black ink).
+ */
+:root {
+  /* Grey scale */
+  --palette-grey-0: #ffffff;
+  --palette-grey-10: #f8f9fc;
+  --palette-grey-15: #f0f1f5;
+  --palette-grey-20: #eff2f7;
+  --palette-grey-50: #e6eaf0;
+  --palette-grey-100: #e1e6ec;
+  --palette-grey-200: #cdd4dc;
+  --palette-grey-300: #b2bbc5;
+  --palette-grey-400: #b7bfd9;
+  --palette-grey-600: #8a91a8;
+  --palette-grey-800: #45474d;
+  --palette-grey-900: #2f3034;
+  --palette-grey-1000: #212226;
+  --palette-grey-1100: #18191d;
+  --palette-grey-1200: #121317;
+
+  /* RGB channels, for rgba() overlays */
+  --palette-grey-0-rgb: 255, 255, 255;
+  --palette-grey-50-rgb: 230, 234, 240;
+  --palette-grey-1000-rgb: 33, 34, 38;
+  --palette-grey-1200-rgb: 18, 19, 23;
+
+  /* Accent */
+  --palette-blue-500: #4c8dff;
+  --palette-blue-600: #3279f9;
+  --palette-blue-700: #1f5fd6;
+  --palette-blue-600-rgb: 50, 121, 249;
+
+  /* Gravity spectrum: used by the particle field and brand gradients */
+  --palette-spectrum-blue: #3279f9;
+  --palette-spectrum-violet: #8b5cf6;
+  --palette-spectrum-pink: #ec4899;
+  --palette-spectrum-orange: #f59e0b;
+  --palette-spectrum-green: #10b981;
+
+  /* Status */
+  --palette-green-600: #188038;
+  --palette-red-600: #d93025;
+}
