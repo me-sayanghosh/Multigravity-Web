@@ -1,4 +1,5 @@
 import { Hero } from './Hero';
+import { Intro } from './Intro';
 import { Showcase } from './Showcase';
 
 /**
@@ -12,6 +13,7 @@ export function HomePage() {
     <div>
       <Hero />
       <Showcase />
+      <Intro />
     </div>
   );
 }
