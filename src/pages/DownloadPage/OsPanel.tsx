@@ -5,6 +5,8 @@ import styles from './OsPanel.module.css';
 /** How to choose between this OS's builds. */
 const guidance: Partial<Record<OS, string>> = {
   mac: 'Choose Apple Silicon for Macs with an M-series chip, and Intel for older Macs. Not sure? Apple menu → About This Mac shows the chip.',
+  windows:
+    'Most Windows PCs need x64. Choose ARM64 for Snapdragon and other ARM laptops. Settings → System → About shows the system type.',
 };
 
 export type OsPanelProps = {
