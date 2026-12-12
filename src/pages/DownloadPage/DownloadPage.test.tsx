@@ -7,10 +7,10 @@ import { resetPlatformCache } from '@/hooks/usePlatform';
 import { prerequisites } from '@/content/prerequisites';
 import { DownloadPage } from './DownloadPage';
 
-function renderDownload(path = '/download') {
+function renderDownload(path = '/download', showcase = false) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <DownloadPage />
+      <DownloadPage showcase={showcase} />
     </MemoryRouter>,
   );
 }
@@ -59,5 +59,22 @@ describe('DownloadPage', () => {
     expect(screen.getByText(/Thanks for downloading/).closest('[role="status"]')).toHaveTextContent(
       'Linux, x64',
     );
+  });
+
+  it('in showcase mode, says the files are not published and stays on the page', () => {
+    renderDownload('/download#mac', true);
+    expect(screen.getByText(/has not been published yet/)).toBeInTheDocument();
+    const [asset] = downloadsFor('mac');
+    const link = screen.getByRole('link', {
+      name: `${asset!.label}, ${formatLabels[asset!.format]}`,
+    });
+    const notPrevented = fireEvent.click(link);
+    expect(notPrevented).toBe(false);
+    expect(screen.getByText('Not published yet')).toBeInTheDocument();
+  });
+
+  it('hides the showcase note for a published release', () => {
+    renderDownload();
+    expect(screen.queryByText(/has not been published yet/)).not.toBeInTheDocument();
   });
 });

@@ -1,9 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
 import type { DownloadAsset } from '@/config/downloads';
-import { formatReleaseDate, latestRelease } from '@/config/releases';
+import { formatReleaseDate, IS_SHOWCASE, latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
 import { recommendDownload } from '@/lib/recommendDownload';
 import { OsPanel } from './OsPanel';
@@ -17,10 +17,20 @@ import styles from './DownloadPage.module.css';
  * /download: every build of the latest release, grouped by OS, with the one
  * recommended for the visitor's device highlighted.
  */
-export function DownloadPage() {
+export type DownloadPageProps = {
+  /** Release files are not published yet; defaults to IS_SHOWCASE. */
+  showcase?: boolean;
+};
+
+export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
   const recommendation = recommendDownload(usePlatform());
   const [downloaded, setDownloaded] = useState<DownloadAsset | null>(null);
   const closeToast = useCallback(() => setDownloaded(null), []);
+  const handleDownload = (asset: DownloadAsset, event: MouseEvent<HTMLAnchorElement>) => {
+    // Placeholder links would open a GitHub 404; stay on the page instead.
+    if (showcase) event.preventDefault();
+    setDownloaded(asset);
+  };
 
   return (
     <div className={styles.page}>
@@ -39,13 +49,20 @@ export function DownloadPage() {
       </header>
 
       <section className="container" aria-label="Downloads">
+        {showcase && (
+          <p className={styles.showcase}>
+            <strong>Preview.</strong> Version {latestRelease.version} has not been published yet.
+            The buttons and commands below use the real file names and will work once the release is
+            on GitHub.
+          </p>
+        )}
         <PlatformTabs
           renderPanel={(os) => (
             <OsPanel
               os={os}
               recommendedId={recommendation?.primary.id ?? null}
               certain={recommendation?.certain ?? false}
-              onDownload={setDownloaded}
+              onDownload={handleDownload}
             />
           )}
         />
@@ -55,7 +72,7 @@ export function DownloadPage() {
 
       <MobileCompanion />
 
-      {downloaded && <DownloadToast asset={downloaded} onClose={closeToast} />}
+      {downloaded && <DownloadToast asset={downloaded} preview={showcase} onClose={closeToast} />}
     </div>
   );
 }

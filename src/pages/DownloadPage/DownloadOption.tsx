@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
@@ -12,8 +13,8 @@ export type DownloadOptionProps = {
   recommended?: boolean;
   /** False when the recommendation rests on a guessed architecture. */
   certain?: boolean;
-  /** Called when the download link is followed. */
-  onDownload?: (asset: DownloadAsset) => void;
+  /** Called when the download link is followed; may call event.preventDefault(). */
+  onDownload?: (asset: DownloadAsset, event: MouseEvent<HTMLAnchorElement>) => void;
   /** h3 by default; h4 when the option sits under a group heading. */
   headingLevel?: 3 | 4;
 };
@@ -65,7 +66,7 @@ export function DownloadOption({
         newTab={false}
         variant={recommended ? 'primary' : 'secondary'}
         iconEnd={<Icon name="download" />}
-        onClick={() => onDownload?.(asset)}
+        onClick={(event: MouseEvent<HTMLAnchorElement>) => onDownload?.(asset, event)}
         className={styles.button}
       >
         {asset.label}

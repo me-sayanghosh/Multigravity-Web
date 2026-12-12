@@ -31,3 +31,16 @@
 .previous:hover svg {
   transform: translateX(3px);
 }
+
+.showcase {
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--shape-corner-md);
+  background: color-mix(in srgb, var(--palette-brand-amber) 14%, transparent);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+}
+
+.showcase strong {
+  color: var(--theme-on-surface);
+}

@@ -99,3 +99,7 @@
     animation: none;
   }
 }
+
+.icon[data-preview] {
+  background: var(--palette-brand-amber);
+}

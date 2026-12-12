@@ -1,14 +1,19 @@
 import { useEffect } from 'react';
 import { Icon } from '@/components/Icon';
 import { osLabels, type DownloadAsset } from '@/config/downloads';
+import { latestRelease } from '@/config/releases';
 import styles from './DownloadToast.module.css';
 
 export type DownloadToastProps = {
   asset: DownloadAsset;
   onClose: () => void;
+  /** Showcase mode: the file is not published yet, so nothing downloaded. */
+  preview?: boolean;
   /** How long the toast stays up, in ms. */
   timeoutMs?: number;
 };
+
+const version = latestRelease.version;
 
 /** Moves the install steps for an OS into view and focus. */
 function showInstallSteps(asset: DownloadAsset) {
@@ -20,7 +25,12 @@ function showInstallSteps(asset: DownloadAsset) {
 }
 
 /** "Thanks for downloading" with a shortcut to the install steps. */
-export function DownloadToast({ asset, onClose, timeoutMs = 10_000 }: DownloadToastProps) {
+export function DownloadToast({
+  asset,
+  onClose,
+  preview = false,
+  timeoutMs = 10_000,
+}: DownloadToastProps) {
   useEffect(() => {
     const timer = window.setTimeout(onClose, timeoutMs);
     return () => window.clearTimeout(timer);
@@ -28,13 +38,17 @@ export function DownloadToast({ asset, onClose, timeoutMs = 10_000 }: DownloadTo
 
   return (
     <div className={styles.toast} role="status" data-theme="inverse">
-      <span className={styles.icon}>
-        <Icon name="check" />
+      <span className={styles.icon} data-preview={preview || undefined}>
+        <Icon name={preview ? 'download' : 'check'} />
       </span>
       <div className={styles.text}>
-        <p className={styles.title}>Thanks for downloading MultiGravity</p>
+        <p className={styles.title}>
+          {preview ? 'Not published yet' : 'Thanks for downloading MultiGravity'}
+        </p>
         <p className={styles.detail}>
-          {osLabels[asset.os]}, {asset.archLabel}. Your download should start in a moment.
+          {preview
+            ? `${asset.fileName} will be here once version ${version} is released on GitHub.`
+            : `${osLabels[asset.os]}, ${asset.archLabel}. Your download should start in a moment.`}
         </p>
       </div>
       <button

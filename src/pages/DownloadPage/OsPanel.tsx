@@ -1,14 +1,7 @@
-import {
-  downloadsFor,
-  formatLabels,
-  osLabels,
-  type DownloadAsset,
-  type Format,
-  type OS,
-} from '@/config/downloads';
+import { downloadsFor, formatLabels, osLabels, type Format, type OS } from '@/config/downloads';
 import { requirements } from '@/config/requirements';
 import { CliInstall } from './CliInstall';
-import { DownloadOption } from './DownloadOption';
+import { DownloadOption, type DownloadOptionProps } from './DownloadOption';
 import { InstallSteps } from './InstallSteps';
 import styles from './OsPanel.module.css';
 
@@ -33,7 +26,7 @@ export type OsPanelProps = {
   recommendedId?: string | null;
   /** Whether that recommendation is certain (see recommendDownload). */
   certain?: boolean;
-  onDownload?: (asset: DownloadAsset) => void;
+  onDownload?: DownloadOptionProps['onDownload'];
 };
 
 /** Every build for one operating system. */

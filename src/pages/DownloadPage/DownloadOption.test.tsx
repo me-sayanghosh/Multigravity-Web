@@ -40,6 +40,6 @@ describe('DownloadOption', () => {
     fireEvent.click(
       screen.getByRole('link', { name: `${asset.label}, ${formatLabels[asset.format]}` }),
     );
-    expect(onDownload).toHaveBeenCalledWith(asset);
+    expect(onDownload).toHaveBeenCalledWith(asset, expect.anything());
   });
 });
