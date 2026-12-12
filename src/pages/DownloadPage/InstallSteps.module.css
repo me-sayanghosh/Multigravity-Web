@@ -1,0 +1,75 @@
+.install {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.guides {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.guides[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.guide {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+}
+
+.label {
+  color: var(--theme-on-surface);
+}
+
+/* Numbered steps with a counter in a circle. */
+.steps {
+  display: grid;
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--space-xs);
+  padding-left: 44px;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--theme-surface-container-high);
+  color: var(--theme-on-surface);
+  font-size: var(--sm-size);
+}
+
+.title {
+  color: var(--theme-on-surface);
+  font-weight: var(--font-weight-medium);
+}
+
+.description {
+  color: var(--theme-on-surface-variant);
+}
+
+.code {
+  margin-top: var(--space-sm);
+}
+
+@media (max-width: 1024px) {
+  .guides[data-count='2'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

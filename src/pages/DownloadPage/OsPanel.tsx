@@ -8,6 +8,7 @@ import {
 } from '@/config/downloads';
 import { requirements } from '@/config/requirements';
 import { DownloadOption } from './DownloadOption';
+import { InstallSteps } from './InstallSteps';
 import styles from './OsPanel.module.css';
 
 /** How to choose between this OS's builds. */
@@ -86,6 +87,8 @@ export function OsPanel({ os, recommendedId = null, certain = true, onDownload }
           </section>
         ))
       )}
+
+      <InstallSteps os={os} />
 
       <section className={styles.requirements} aria-labelledby={`requirements-${os}`}>
         <h3 id={`requirements-${os}`} className="t-xl">
