@@ -1,8 +1,14 @@
+import { Button } from '@/components/Button';
+import { DownloadCta } from '@/components/DownloadCta';
+import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { site } from '@/config/site';
+import { usePlatform } from '@/hooks/usePlatform';
 import styles from './Hero.module.css';
 
 export function Hero() {
+  const { os } = usePlatform();
+
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
@@ -17,6 +23,17 @@ export function Hero() {
           Run Antigravity agents across all of your own accounts in parallel, each in its own
           isolated profile and git worktree.
         </p>
+        <div className={styles.actions}>
+          <DownloadCta os={os} size="lg" />
+          <Button
+            href={site.links.github}
+            variant="secondary"
+            size="lg"
+            iconStart={<Icon name="github" />}
+          >
+            View on GitHub
+          </Button>
+        </div>
       </div>
     </section>
   );

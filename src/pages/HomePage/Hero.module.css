@@ -38,3 +38,11 @@
   color: var(--theme-on-surface-variant);
   text-wrap: pretty;
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-xl);
+}

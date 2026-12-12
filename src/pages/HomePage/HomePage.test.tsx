@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { site } from '@/config/site';
@@ -18,5 +18,18 @@ describe('HomePage', () => {
     const headings = screen.getAllByRole('heading', { level: 1 });
     expect(headings).toHaveLength(1);
     expect(headings[0]).toHaveTextContent(site.tagline);
+  });
+
+  it('offers a download and the GitHub repository from the hero', () => {
+    renderHome();
+    const hero = screen.getByRole('region', { name: site.tagline });
+    expect(within(hero).getByRole('link', { name: /^Download/ })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/download/),
+    );
+    expect(within(hero).getByRole('link', { name: /View on GitHub/ })).toHaveAttribute(
+      'href',
+      site.links.github,
+    );
   });
 });
