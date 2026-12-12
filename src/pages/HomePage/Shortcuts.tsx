@@ -23,7 +23,7 @@ export function Shortcuts() {
             <div key={shortcut.keys} className={styles.item}>
               <dt className={styles.keys}>
                 {formatShortcut(shortcut.keys, os).map((key, i) =>
-                  key === '/' ? (
+                  key === 'or' ? (
                     <span key={i} className={styles.or}>
                       or
                     </span>

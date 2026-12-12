@@ -26,7 +26,9 @@ export function StayInSync({ endpoint = newsletter.endpoint }: StayInSyncProps) 
               Stay in sync
             </h2>
             <p className={styles.lead}>
-              New releases, in your inbox or your feed reader. Nothing else.
+              {endpoint
+                ? 'An email when a new version ships. Nothing else.'
+                : 'Follow new releases on GitHub or in your feed reader.'}
             </p>
           </div>
           {endpoint ? <SignupForm endpoint={endpoint} /> : <ReleaseFeeds />}

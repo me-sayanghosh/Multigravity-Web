@@ -91,12 +91,12 @@ export const securityHighlights: { title: string; description: string }[] = [
   },
 ];
 
-/** Keyboard shortcuts strip (from the desktop USER_GUIDE). */
+/** Keyboard shortcuts strip (from the desktop USER_GUIDE). Keys in Mac notation, space-separated; "or" separates alternatives. */
 export const shortcuts: { keys: string; action: string }[] = [
   { keys: '⌘ N', action: 'New conversation' },
   { keys: '⌘ ⇧ O', action: 'Overview of all accounts' },
   { keys: '⌘ D', action: 'Review the diff' },
-  { keys: 'Y / N', action: 'Approve or deny' },
+  { keys: 'Y or N', action: 'Approve or deny' },
   { keys: '⌘ ,', action: 'Accounts and settings' },
   { keys: '⌘ /', action: 'All shortcuts' },
 ];

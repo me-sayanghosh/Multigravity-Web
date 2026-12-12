@@ -169,3 +169,22 @@
   color: var(--palette-brand-mint);
   font-size: 10px;
 }
+
+/* Phones: a squarer stage so the drawn phone stays legible. */
+@media (max-width: 767px) {
+  .stage {
+    aspect-ratio: 1 / 1;
+  }
+
+  .phone {
+    width: min(64%, 240px);
+    margin-top: 30%;
+  }
+}
+
+/* Very narrow screens: the status dot alone says the desktop is online. */
+@media (max-width: 425px) {
+  .statusText {
+    display: none;
+  }
+}

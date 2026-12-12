@@ -58,7 +58,19 @@
 }
 
 @media (max-width: 425px) {
-  .list {
-    grid-template-columns: minmax(0, 1fr);
+  .item {
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  .kbd {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: var(--xs-size);
+  }
+
+  .action {
+    font-size: var(--sm-size);
   }
 }

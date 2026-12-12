@@ -22,7 +22,7 @@ export function PhoneIllustration() {
             </span>
             <span className={styles.status}>
               <span className={styles.dot} />
-              Desktop online
+              <span className={styles.statusText}>Desktop online</span>
             </span>
           </div>
 

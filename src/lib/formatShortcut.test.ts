@@ -11,7 +11,8 @@ describe('formatShortcut', () => {
     expect(formatShortcut('⌘ ,', null)).toEqual(['Ctrl', ',']);
   });
 
-  it('leaves plain keys alone', () => {
-    expect(formatShortcut('Y / N', 'linux')).toEqual(['Y', '/', 'N']);
+  it('leaves plain keys alone, including slash', () => {
+    expect(formatShortcut('Y or N', 'linux')).toEqual(['Y', 'or', 'N']);
+    expect(formatShortcut('⌘ /', 'windows')).toEqual(['Ctrl', '/']);
   });
 });
