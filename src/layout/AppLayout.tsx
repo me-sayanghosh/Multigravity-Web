@@ -3,6 +3,7 @@ import { useScrolled } from '@/hooks/useScrolled';
 import { AnnouncementBar } from './AnnouncementBar';
 import { Footer } from './Footer';
 import { NavBar } from './NavBar';
+import { ScrollToTop } from './ScrollToTop';
 import styles from './AppLayout.module.css';
 
 /**
@@ -14,6 +15,7 @@ export function AppLayout() {
 
   return (
     <div className={styles.shell}>
+      <ScrollToTop />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
