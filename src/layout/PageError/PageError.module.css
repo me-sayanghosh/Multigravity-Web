@@ -1,0 +1,19 @@
+.error {
+  min-height: 60vh;
+  display: grid;
+  align-content: center;
+  padding-block: var(--section-gap);
+}
+
+.help {
+  margin-top: var(--space-xl);
+  color: var(--theme-on-surface-muted);
+  font-size: var(--sm-size);
+  text-align: center;
+}
+
+.help a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
