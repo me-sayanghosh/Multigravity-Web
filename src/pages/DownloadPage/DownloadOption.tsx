@@ -3,6 +3,7 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { formatLabels, type DownloadAsset } from '@/config/downloads';
 import { formatBytes } from '@/lib/formatBytes';
+import { Checksum } from './Checksum';
 import styles from './DownloadOption.module.css';
 
 export type DownloadOptionProps = {
@@ -71,6 +72,7 @@ export function DownloadOption({
         {/* Two x64 Linux builds share a label; the package type tells them apart. */}
         <span className="visually-hidden">, {formatLabels[asset.format]}</span>
       </Button>
+      <Checksum asset={asset} />
     </article>
   );
 }

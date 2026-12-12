@@ -51,7 +51,11 @@
 
 .button {
   align-self: flex-start;
-  margin-top: auto;
+}
+
+/* Keep buttons aligned across cards in a row. */
+.meta {
+  flex: 1;
 }
 
 /* The recommended build: outlined in the accent colour on a white card. */
