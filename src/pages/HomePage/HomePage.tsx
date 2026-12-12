@@ -1,4 +1,5 @@
 import { Audience } from './Audience';
+import { ClosingDownload } from './ClosingDownload';
 import { Faq } from './Faq';
 import { Features } from './Features';
 import { Hero } from './Hero';
@@ -28,6 +29,7 @@ export function HomePage() {
       <Audience />
       <Faq />
       <StayInSync />
+      <ClosingDownload />
     </div>
   );
 }
