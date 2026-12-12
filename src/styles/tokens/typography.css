@@ -1,0 +1,111 @@
+/*
+ * Type scale. Each step has a size, line-height and letter-spacing.
+ * Display sizes shrink at smaller breakpoints (see the media queries below).
+ */
+:root {
+  --font-weight-regular: 400;
+  --font-weight-book: 450;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --landing-size: 107px;
+  --landing-line-height: 107px;
+  --landing-letter-spacing: -2.14px;
+
+  --6xl-size: 72px;
+  --6xl-line-height: 72px;
+  --6xl-letter-spacing: -1.44px;
+
+  --5xl-size: 54px;
+  --5xl-line-height: 56.16px;
+  --5xl-letter-spacing: -0.95px;
+
+  --4xl-size: 42px;
+  --4xl-line-height: 43.68px;
+  --4xl-letter-spacing: -0.73px;
+
+  --3xl-size: 32px;
+  --3xl-line-height: 33.92px;
+  --3xl-letter-spacing: -0.15px;
+
+  --2xl-size: 28px;
+  --2xl-line-height: 30.24px;
+  --2xl-letter-spacing: -0.1px;
+
+  --xl-size: 24px;
+  --xl-line-height: 25.92px;
+  --xl-letter-spacing: -0.07px;
+
+  --lg-size: 22px;
+  --lg-line-height: 24.64px;
+  --lg-letter-spacing: -0.08px;
+
+  --md-size: 20px;
+  --md-line-height: 26px;
+  --md-letter-spacing: -0.05px;
+
+  --base-size: 17.5px;
+  --base-line-height: 25.38px;
+  --base-letter-spacing: 0.18px;
+
+  --sm-size: 14.5px;
+  --sm-line-height: 21.02px;
+  --sm-letter-spacing: 0.16px;
+
+  --xs-size: 12.5px;
+  --xs-line-height: 15.5px;
+  --xs-letter-spacing: 0.11px;
+
+  --cta-size: 15px;
+  --cta-line-height: 22px;
+  --cta-letter-spacing: 0.1px;
+}
+
+/* Tablet (≤ 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --landing-size: 80px;
+    --landing-line-height: 82px;
+    --landing-letter-spacing: -1.6px;
+    --6xl-size: 56px;
+    --6xl-line-height: 58px;
+    --6xl-letter-spacing: -1.1px;
+    --5xl-size: 44px;
+    --5xl-line-height: 47px;
+    --4xl-size: 36px;
+    --4xl-line-height: 39px;
+  }
+}
+
+/* Mobile (≤ 767px) */
+@media (max-width: 767px) {
+  :root {
+    --landing-size: 54px;
+    --landing-line-height: 56px;
+    --landing-letter-spacing: -1px;
+    --6xl-size: 42px;
+    --6xl-line-height: 44px;
+    --6xl-letter-spacing: -0.8px;
+    --5xl-size: 36px;
+    --5xl-line-height: 39px;
+    --5xl-letter-spacing: -0.6px;
+    --4xl-size: 30px;
+    --4xl-line-height: 33px;
+    --4xl-letter-spacing: -0.4px;
+    --3xl-size: 26px;
+    --3xl-line-height: 29px;
+    --2xl-size: 24px;
+    --2xl-line-height: 27px;
+    --xl-size: 20px;
+    --xl-line-height: 24px;
+  }
+}
+
+/* Small mobile (≤ 425px) */
+@media (max-width: 425px) {
+  :root {
+    --landing-size: 44px;
+    --landing-line-height: 46px;
+    --landing-letter-spacing: -0.8px;
+  }
+}

@@ -1,0 +1,30 @@
+/*
+ * Semantic surface tokens: what components use.
+ * "on-*" tokens are the text/icon colour that sits on the matching surface.
+ */
+:root {
+  --theme-surface: var(--palette-grey-0);
+  --theme-on-surface: var(--palette-grey-1200);
+  --theme-on-surface-variant: var(--palette-grey-800);
+  --theme-on-surface-muted: var(--palette-grey-600);
+
+  --theme-surface-container: var(--palette-grey-10);
+  --theme-surface-container-high: var(--palette-grey-20);
+  --theme-surface-container-higher: var(--palette-grey-50);
+  --theme-surface-container-highest: var(--palette-grey-100);
+
+  --theme-inverse-surface: var(--palette-grey-1200);
+  --theme-inverse-on-surface: var(--palette-grey-10);
+  --theme-inverse-on-surface-variant: var(--palette-grey-300);
+
+  --theme-overlay: rgba(var(--palette-grey-0-rgb), 0.95);
+  --theme-overlay-high: rgba(var(--palette-grey-0-rgb), 0.72);
+  --theme-overlay-low: rgba(var(--palette-grey-0-rgb), 0.24);
+
+  --theme-accent: var(--palette-blue-600);
+  --theme-on-accent: var(--palette-grey-0);
+  --theme-focus-ring: rgba(var(--palette-blue-600-rgb), 0.6);
+
+  --theme-success: var(--palette-green-600);
+  --theme-danger: var(--palette-red-600);
+}

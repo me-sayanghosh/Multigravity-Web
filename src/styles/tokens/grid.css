@@ -1,0 +1,31 @@
+/* Page grid: 12 columns, a gutter between them, and a margin at the page edges. */
+:root {
+  --grid-columns: 12;
+  --grid-gutter: 64px;
+  --page-margin: 72px;
+  --page-max-width: 1600px;
+  --nav-height: 52px;
+}
+
+@media (max-width: 1440px) {
+  :root {
+    --grid-gutter: 56px;
+    --page-margin: 56px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --grid-columns: 8;
+    --grid-gutter: 32px;
+    --page-margin: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-columns: 4;
+    --grid-gutter: 16px;
+    --page-margin: 20px;
+  }
+}

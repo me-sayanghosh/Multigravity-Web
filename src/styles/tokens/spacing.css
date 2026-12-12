@@ -1,0 +1,30 @@
+/* Spacing scale, used for padding, margins and gaps. */
+:root {
+  --space-none: 0px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 36px;
+  --space-2xl: 48px;
+  --space-3xl: 60px;
+  --space-4xl: 80px;
+  --space-5xl: 88px;
+  --space-6xl: 120px;
+  --space-7xl: 180px;
+
+  /* Vertical rhythm between page sections */
+  --section-gap: var(--space-7xl);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-gap: var(--space-6xl);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-gap: var(--space-4xl);
+  }
+}

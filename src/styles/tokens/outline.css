@@ -1,0 +1,9 @@
+/* Hairline borders and dividers, on light surfaces and on inverse (dark) surfaces. */
+:root {
+  --theme-outline: rgba(var(--palette-grey-1000-rgb), 0.12);
+  --theme-outline-variant: rgba(var(--palette-grey-1000-rgb), 0.06);
+  --theme-outline-strong: rgba(var(--palette-grey-1000-rgb), 0.24);
+
+  --theme-inverse-outline: rgba(var(--palette-grey-50-rgb), 0.12);
+  --theme-inverse-outline-variant: rgba(var(--palette-grey-50-rgb), 0.06);
+}

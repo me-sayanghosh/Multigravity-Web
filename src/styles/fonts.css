@@ -1,0 +1,21 @@
+/*
+ * Self-hosted variable fonts (bundled from npm, no external CDN).
+ * All three are SIL Open Font License. Fontsource sets font-display: swap.
+ *   Inter Tight    → display headings (tight, geometric feel)
+ *   Inter          → body copy and UI
+ *   JetBrains Mono → code and install commands
+ */
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root {
+  --font-display:
+    'Inter Tight Variable', 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-body:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
+    monospace;
+}

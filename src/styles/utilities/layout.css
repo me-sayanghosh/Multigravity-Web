@@ -1,0 +1,44 @@
+/* Layout utilities: page container, 12-column grid, and flow helpers. */
+.container {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+}
+
+/* Vertical stack with consistent gaps. Override the gap with --stack-gap. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-md));
+}
+
+/* Horizontal group that wraps. Override the gap with --cluster-gap. */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-sm));
+}
+
+.center {
+  display: grid;
+  place-items: center;
+}
+
+.section {
+  padding-block: calc(var(--section-gap) / 2);
+}
