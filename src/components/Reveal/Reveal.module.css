@@ -1,0 +1,17 @@
+/*
+ * Hidden only once JS has decided it is out of view; the global
+ * reduced-motion rule makes the transition instant.
+ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-slower) var(--ease-out-cubic),
+    transform var(--duration-slowest) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal[data-in-view] {
+  opacity: 1;
+  transform: none;
+}

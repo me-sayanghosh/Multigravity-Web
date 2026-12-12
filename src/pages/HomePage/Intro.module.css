@@ -1,0 +1,12 @@
+.intro {
+  padding-bottom: var(--section-gap);
+}
+
+.statement {
+  max-width: 24em;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--theme-on-surface-muted);
+}

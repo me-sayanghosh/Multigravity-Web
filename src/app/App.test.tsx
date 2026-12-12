@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { site } from '@/config/site';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import App from '@/app/App';
@@ -14,7 +15,7 @@ function renderAt(path: string) {
 describe('App routes', () => {
   it('renders the home page at /', () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: 'MultiGravity' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: site.tagline })).toBeInTheDocument();
   });
 
   it('renders the not-found page for unknown routes', () => {
@@ -28,7 +29,7 @@ describe('App routes', () => {
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main');
     expect(screen.getByRole('main')).toContainElement(
-      screen.getByRole('heading', { level: 1, name: 'MultiGravity' }),
+      screen.getByRole('heading', { level: 1, name: site.tagline }),
     );
   });
 });

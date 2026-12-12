@@ -1,0 +1,13 @@
+.features {
+  padding-bottom: var(--section-gap);
+}
+
+.list {
+  display: grid;
+  gap: var(--section-gap);
+  margin-top: var(--space-5xl);
+}
+
+.screenshot {
+  object-position: top left;
+}

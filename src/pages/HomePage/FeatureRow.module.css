@@ -1,0 +1,72 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: var(--space-4xl);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-md);
+  color: var(--theme-on-surface-muted);
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: var(--space-md);
+  color: var(--theme-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.points {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: var(--space-sm);
+  color: var(--theme-on-surface);
+}
+
+.check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--theme-accent);
+}
+
+.media {
+  min-width: 0;
+}
+
+/* Alternate sides on desktop so the page reads as a zig-zag. */
+@media (min-width: 1025px) {
+  .row:nth-child(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .row:nth-child(even) .media {
+    order: -1;
+  }
+}
+
+/* Tablet and phone: copy first, media full width below it. */
+@media (max-width: 1024px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+
+  .copy {
+    max-width: 40rem;
+  }
+}

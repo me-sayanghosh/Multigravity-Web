@@ -1,0 +1,190 @@
+/* Soft brand-gradient stage, same footprint as the screenshots beside it. */
+.stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--shape-corner-lg);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 20% 20%, rgba(56, 189, 248, 0.28), transparent 70%),
+    radial-gradient(50% 70% at 85% 80%, rgba(244, 114, 182, 0.22), transparent 70%),
+    radial-gradient(40% 60% at 70% 15%, rgba(52, 211, 153, 0.2), transparent 70%),
+    var(--theme-surface-container);
+}
+
+.phone {
+  position: relative;
+  width: min(46%, 260px);
+  aspect-ratio: 9 / 18.5;
+  margin-top: 14%;
+  padding: 10px;
+  border-radius: 36px;
+  background: var(--palette-brand-navy);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 30px 60px -20px rgba(15, 23, 42, 0.55);
+}
+
+.notch {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 28%;
+  height: 16px;
+  border-radius: 10px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 36px 12px 12px;
+  border-radius: 28px;
+  background: #0b0d12;
+  color: #e5e7eb;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--palette-brand-sky), var(--palette-brand-indigo));
+  color: #fff;
+  font-size: 10px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #9ca3af;
+  font-size: 10px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--palette-brand-mint);
+}
+
+.approval {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.06);
+}
+
+.approvalTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--palette-brand-amber);
+  font-weight: 600;
+}
+
+.command {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.reject,
+.approve {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 0;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.reject {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+}
+
+.approve {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.output {
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.outputLabel {
+  color: #9ca3af;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.faint {
+  color: #9ca3af;
+}
+
+.e2ee {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: auto;
+  color: var(--palette-brand-mint);
+  font-size: 10px;
+}
+
+/* Phones: a squarer stage so the drawn phone stays legible. */
+@media (max-width: 767px) {
+  .stage {
+    aspect-ratio: 1 / 1;
+  }
+
+  .phone {
+    width: min(64%, 240px);
+    margin-top: 30%;
+  }
+}
+
+/* Very narrow screens: the status dot alone says the desktop is online. */
+@media (max-width: 425px) {
+  .statusText {
+    display: none;
+  }
+}
