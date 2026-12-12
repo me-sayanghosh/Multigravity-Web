@@ -1,0 +1,25 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--theme-outline-strong);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .link:hover .icon {
+    transform: translate(1px, -1px);
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-out-cubic);
+}
