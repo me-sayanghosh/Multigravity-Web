@@ -1,4 +1,5 @@
 import { Hero } from './Hero';
+import { Showcase } from './Showcase';
 
 /**
  * Home page. Sections, top to bottom:
@@ -10,6 +11,7 @@ export function HomePage() {
   return (
     <div>
       <Hero />
+      <Showcase />
     </div>
   );
 }
