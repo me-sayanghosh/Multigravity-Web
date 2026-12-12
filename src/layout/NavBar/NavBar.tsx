@@ -5,6 +5,7 @@ import { Logo } from '@/components/Logo';
 import { isExternal, isNavGroup, mainNav, type NavLink as NavLinkItem } from '@/config/navigation';
 import { site } from '@/config/site';
 import styles from './NavBar.module.css';
+import { NavDropdown } from './NavDropdown';
 
 /** Top navigation: logo, primary links, and the GitHub and Download actions. */
 export function NavBar() {
@@ -19,12 +20,7 @@ export function NavBar() {
           <ul role="list" className={styles.links}>
             {mainNav.map((item) =>
               isNavGroup(item) ? (
-                <li key={item.label}>
-                  <button type="button" className={styles.link}>
-                    {item.label}
-                    <Icon name="chevron-down" size={16} />
-                  </button>
-                </li>
+                <NavDropdown key={item.label} group={item} />
               ) : (
                 <li key={item.label}>
                   <TopLink link={item} />
