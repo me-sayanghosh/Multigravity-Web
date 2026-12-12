@@ -1,5 +1,18 @@
 import { useEffect, useRef } from 'react';
+import { createParticles, stepParticles, type Particle } from './particles';
 import styles from './ParticleField.module.css';
+
+/** Brand spectrum tokens, read at runtime so the palette has one source of truth. */
+const COLOR_TOKENS = [
+  '--palette-brand-sky',
+  '--palette-brand-indigo',
+  '--palette-brand-mint',
+  '--palette-brand-amber',
+  '--palette-brand-rose',
+];
+
+/** Longest frame step we simulate, so a stalled tab does not teleport particles. */
+const MAX_DT = 1 / 20;
 
 export type ParticleFieldProps = {
   className?: string;
@@ -20,6 +33,11 @@ export function ParticleField({ className }: ParticleFieldProps) {
     if (!canvas || !context) return;
 
     const size: Size = { width: 0, height: 0, dpr: 1 };
+    const computed = getComputedStyle(canvas);
+    const colors = COLOR_TOKENS.map(
+      (token) => computed.getPropertyValue(token).trim() || '#818cf8',
+    );
+    let particles: Particle[] = [];
 
     // Match the backing store to CSS pixels × devicePixelRatio (capped at 2:
     // sharper than that costs fill rate without a visible gain).
@@ -31,12 +49,40 @@ export function ParticleField({ className }: ParticleFieldProps) {
       canvas.width = Math.round(rect.width * size.dpr);
       canvas.height = Math.round(rect.height * size.dpr);
       context.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
+      // Reseed on resize so density stays even; cheap at these counts.
+      particles = createParticles(size, colors.length);
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, size.width, size.height);
+      for (const p of particles) {
+        context.globalAlpha = p.alpha;
+        context.fillStyle = colors[p.color] ?? colors[0]!;
+        context.beginPath();
+        context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+    };
+
+    let frame = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, MAX_DT);
+      last = now;
+      stepParticles(particles, dt, now / 1000, size);
+      draw();
+      frame = requestAnimationFrame(tick);
     };
 
     resize();
+    frame = requestAnimationFrame(tick);
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
   }, []);
 
   return (
