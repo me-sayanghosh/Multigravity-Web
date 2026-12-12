@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { createParticles, stepParticles, type Particle } from './particles';
+import { createParticles, stepParticles, type Particle, type Pointer } from './particles';
 import styles from './ParticleField.module.css';
 
 /** Brand spectrum tokens, read at runtime so the palette has one source of truth. */
@@ -38,6 +38,21 @@ export function ParticleField({ className }: ParticleFieldProps) {
       (token) => computed.getPropertyValue(token).trim() || '#818cf8',
     );
     let particles: Particle[] = [];
+    let pointer: Pointer = null;
+
+    // The canvas ignores pointer events (content sits on top of it), so track
+    // the pointer on the window and convert to canvas coordinates.
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
+      pointer = inside ? { x, y } : null;
+    };
+    const onPointerLeave = () => {
+      pointer = null;
+    };
 
     // Match the backing store to CSS pixels × devicePixelRatio (capped at 2:
     // sharper than that costs fill rate without a visible gain).
@@ -53,10 +68,10 @@ export function ParticleField({ className }: ParticleFieldProps) {
       particles = createParticles(size, colors.length);
     };
 
-    const draw = () => {
+    const draw = (time: number) => {
       context.clearRect(0, 0, size.width, size.height);
       for (const p of particles) {
-        context.globalAlpha = p.alpha;
+        context.globalAlpha = p.alpha * (0.75 + 0.25 * Math.sin(time * 1.3 + p.seed));
         context.fillStyle = colors[p.color] ?? colors[0]!;
         context.beginPath();
         context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -70,8 +85,8 @@ export function ParticleField({ className }: ParticleFieldProps) {
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, MAX_DT);
       last = now;
-      stepParticles(particles, dt, now / 1000, size);
-      draw();
+      stepParticles(particles, dt, now / 1000, size, pointer);
+      draw(now / 1000);
       frame = requestAnimationFrame(tick);
     };
 
@@ -79,9 +94,13 @@ export function ParticleField({ className }: ParticleFieldProps) {
     frame = requestAnimationFrame(tick);
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.removeEventListener('pointermove', onPointerMove);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);
 
