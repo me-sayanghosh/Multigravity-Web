@@ -1,3 +1,4 @@
+import { trackDownload } from '@/lib/analytics';
 import { useCallback, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/Badge';
@@ -31,6 +32,7 @@ export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
     // Placeholder links would open a GitHub 404; stay on the page instead.
     if (showcase) event.preventDefault();
     setDownloaded(asset);
+    trackDownload(asset, latestRelease.version);
   };
 
   return (
