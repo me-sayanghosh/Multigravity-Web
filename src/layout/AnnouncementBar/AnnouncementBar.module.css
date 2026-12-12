@@ -1,0 +1,97 @@
+.bar {
+  background-color: var(--theme-surface-container);
+  border-bottom: 1px solid var(--theme-outline-variant);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-block: var(--space-sm);
+}
+
+.message {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: calc(100% - 48px);
+  color: var(--theme-on-surface);
+  font-size: var(--sm-size);
+  line-height: var(--sm-line-height);
+  text-decoration: none;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding-inline-start: var(--space-sm);
+  border-inline-start: 1px solid var(--theme-outline);
+  font-weight: var(--font-weight-medium);
+}
+
+.cta :where(svg) {
+  transition: transform var(--duration-fast) var(--ease-out-cubic);
+}
+
+@media (hover: hover) {
+  .message:hover .cta :where(svg) {
+    transform: translateX(2px);
+  }
+
+  .message:hover .text {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.message:focus-visible,
+.dismiss:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--shape-corner-sm);
+}
+
+.dismiss {
+  position: absolute;
+  right: calc(var(--page-margin) - 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface-variant);
+}
+
+@media (hover: hover) {
+  .dismiss:hover {
+    background-color: var(--theme-surface-container-high);
+    color: var(--theme-on-surface);
+  }
+}
+
+/* On phones the long message is dropped; the badge and link carry it. */
+@media (max-width: 767px) {
+  .inner {
+    justify-content: flex-start;
+  }
+
+  .text {
+    display: none;
+  }
+
+  .cta {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}

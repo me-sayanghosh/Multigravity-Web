@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 import { site } from '@/config/site';
 import { useScrolled } from '@/hooks/useScrolled';
+import { AnnouncementBar } from './AnnouncementBar';
 import { NavBar } from './NavBar';
 import styles from './AppLayout.module.css';
 
@@ -19,6 +20,7 @@ export function AppLayout() {
       <header className={styles.header} data-scrolled={scrolled || undefined}>
         <NavBar />
       </header>
+      <AnnouncementBar />
       <main id="main" tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
