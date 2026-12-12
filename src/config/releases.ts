@@ -1,0 +1,49 @@
+import { site } from './site';
+
+export type Release = {
+  /** SemVer without the leading "v", e.g. "1.1.0". */
+  version: string;
+  /** ISO date (YYYY-MM-DD). */
+  date: string;
+  /** Git tag the release assets are attached to. */
+  tag: string;
+};
+
+/**
+ * Showcase mode: the download links follow the real release naming scheme
+ * but no assets are published yet. The download page shows a "demo build"
+ * note while this is true. Flip it to false once the GitHub Release exists.
+ */
+export const IS_SHOWCASE = true;
+
+/** Every published release, newest first. Versions come from the desktop CHANGELOG.md. */
+export const releases: Release[] = [
+  { version: '1.1.0', date: '2026-12-02', tag: 'v1.1.0' },
+  { version: '1.0.0', date: '2026-11-29', tag: 'v1.0.0' },
+];
+
+export const latestRelease: Release = releases[0] as Release;
+
+/** Minimum Antigravity CLI (agy) version MultiGravity supports (docs/ENGINE_PIN.json). */
+export const engineRequirement = {
+  name: 'Antigravity CLI (agy)',
+  minVersion: '1.5.19',
+  range: '>=1.5.19 <2.0.0',
+} as const;
+
+export function releaseUrl(release: Release = latestRelease): string {
+  return `${site.repo.url}/releases/tag/${release.tag}`;
+}
+
+export function assetUrl(fileName: string, release: Release = latestRelease): string {
+  return `${site.repo.url}/releases/download/${release.tag}/${fileName}`;
+}
+
+export function formatReleaseDate(release: Release, locale = 'en-US'): string {
+  return new Date(`${release.date}T00:00:00Z`).toLocaleDateString(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}

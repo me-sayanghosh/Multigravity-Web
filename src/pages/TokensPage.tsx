@@ -6,6 +6,7 @@ import {
   spacingTokens,
   typeSteps,
 } from '@/styles/tokenManifest';
+import { Logo } from '@/components/Logo';
 import styles from './TokensPage.module.css';
 
 /** Dev-only page that previews every design token. Route: /_tokens */
@@ -16,6 +17,18 @@ export function TokensPage() {
         <p className="t-sm t-muted">Dev only</p>
         <h1 className="t-5xl">Design tokens</h1>
       </header>
+
+      <section className={styles.block} aria-labelledby="brand">
+        <h2 id="brand">Brand</h2>
+        <div className="cluster" style={{ '--cluster-gap': 'var(--space-2xl)' } as CSSProperties}>
+          <Logo size={40} />
+          <Logo size={24} />
+          <Logo variant="mark" size={40} />
+          <span data-theme="inverse" className={styles.logoOnDark}>
+            <Logo size={24} />
+          </span>
+        </div>
+      </section>
 
       <section className={styles.block} aria-labelledby="palette">
         <h2 id="palette">Palette</h2>

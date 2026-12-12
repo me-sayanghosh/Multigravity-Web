@@ -66,3 +66,9 @@
   padding: var(--space-2xl);
   border-radius: var(--shape-corner-xl);
 }
+
+.logoOnDark {
+  display: inline-flex;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--shape-corner-md);
+}
