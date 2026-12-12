@@ -8,19 +8,24 @@ export type FeatureRowProps = {
   feature: Feature;
   /** Screenshot or illustration for the feature. */
   media: ReactNode;
+  /** h3 under a section heading (home); h2 when rows are the page's sections. */
+  headingLevel?: 2 | 3;
+  /** Sets the row's id, so /page#feature-id links land on it. */
+  anchor?: boolean;
 };
 
 /** One feature: copy and checklist beside its media. */
-export function FeatureRow({ feature, media }: FeatureRowProps) {
+export function FeatureRow({ feature, media, headingLevel = 3, anchor = false }: FeatureRowProps) {
   const titleId = `feature-${feature.id}`;
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
 
   return (
-    <article className={styles.row} aria-labelledby={titleId}>
+    <article id={anchor ? feature.id : undefined} className={styles.row} aria-labelledby={titleId}>
       <Reveal className={styles.copy}>
         <p className={styles.eyebrow}>{feature.eyebrow}</p>
-        <h3 id={titleId} className={`t-3xl ${styles.title}`}>
+        <Heading id={titleId} className={`t-3xl ${styles.title}`}>
           {feature.title}
-        </h3>
+        </Heading>
         <p className={`t-lg ${styles.description}`}>{feature.description}</p>
         <ul className={styles.points} role="list">
           {feature.points.map((point) => (
