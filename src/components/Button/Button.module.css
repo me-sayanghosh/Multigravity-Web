@@ -38,6 +38,45 @@
   font-size: var(--base-size);
 }
 
+/* Icon slots: the padding on the icon side tightens so the icon sits optically centred. */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.icon :where(svg) {
+  width: 100%;
+  height: 100%;
+}
+
+.sm.hasIconEnd {
+  padding-inline-end: 10px;
+}
+
+.sm.hasIconStart {
+  padding-inline-start: 10px;
+}
+
+.md.hasIconEnd {
+  padding-inline-end: 16px;
+}
+
+.md.hasIconStart {
+  padding-inline-start: 16px;
+}
+
+.lg.hasIconEnd {
+  padding-inline-end: 22px;
+}
+
+.lg.hasIconStart {
+  padding-inline-start: 22px;
+}
+
 .fullWidth {
   width: 100%;
 }

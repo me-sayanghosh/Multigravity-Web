@@ -8,6 +8,10 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
+  /** Icon shown before the label (decorative; hidden from screen readers). */
+  iconStart?: ReactNode;
+  /** Icon shown after the label, e.g. a download or arrow icon. */
+  iconEnd?: ReactNode;
   children: ReactNode;
 };
 
@@ -21,6 +25,8 @@ export function Button({
   variant = 'primary',
   size = 'md',
   fullWidth = false,
+  iconStart,
+  iconEnd,
   className,
   type = 'button',
   children,
@@ -31,6 +37,8 @@ export function Button({
     styles[variant],
     styles[size],
     fullWidth && styles.fullWidth,
+    iconStart != null && styles.hasIconStart,
+    iconEnd != null && styles.hasIconEnd,
     className,
   ]
     .filter(Boolean)
@@ -38,7 +46,17 @@ export function Button({
 
   return (
     <button type={type} className={classes} {...rest}>
+      {iconStart != null && (
+        <span className={styles.icon} aria-hidden="true">
+          {iconStart}
+        </span>
+      )}
       <span className={styles.label}>{children}</span>
+      {iconEnd != null && (
+        <span className={styles.icon} aria-hidden="true">
+          {iconEnd}
+        </span>
+      )}
     </button>
   );
 }
