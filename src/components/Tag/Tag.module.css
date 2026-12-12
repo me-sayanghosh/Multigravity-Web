@@ -1,0 +1,26 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 10px;
+  border-radius: var(--shape-corner-rounded);
+  background-color: var(--theme-surface-container-high);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--xs-size);
+  line-height: var(--xs-line-height);
+  letter-spacing: var(--xs-letter-spacing);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+
+.icon :where(svg) {
+  width: 100%;
+  height: 100%;
+}
