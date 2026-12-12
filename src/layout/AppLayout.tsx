@@ -19,10 +19,10 @@ export function AppLayout() {
   return (
     <div className={styles.shell}>
       <ScrollToTop />
-      <a className="skip-link" href="#main">
+      <a className="skip-link no-print" href="#main">
         Skip to content
       </a>
-      <header className={styles.header} data-scrolled={scrolled || undefined}>
+      <header className={`${styles.header} no-print`} data-scrolled={scrolled || undefined}>
         <NavBar />
       </header>
       <AnnouncementBar />

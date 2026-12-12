@@ -17,7 +17,7 @@ export function PlatformTabs({ renderPanel }: PlatformTabsProps) {
 
   return (
     <Tabs value={selected} onValueChange={(value) => isOS(value) && select(value)}>
-      <TabList label="Operating system" className={styles.list}>
+      <TabList label="Operating system" className={`${styles.list} no-print`}>
         {platforms.map((os) => (
           <Tab key={os} value={os} icon={<Icon name={osIcons[os]} />}>
             {osLabels[os]}

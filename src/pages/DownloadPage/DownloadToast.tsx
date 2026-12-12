@@ -37,7 +37,7 @@ export function DownloadToast({
   }, [asset, onClose, timeoutMs]);
 
   return (
-    <div className={styles.toast} role="status" data-theme="inverse">
+    <div className={`${styles.toast} no-print`} role="status" data-theme="inverse">
       <span className={styles.icon} data-preview={preview || undefined}>
         <Icon name={preview ? 'download' : 'check'} />
       </span>

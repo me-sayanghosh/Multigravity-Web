@@ -18,7 +18,7 @@ const socials: Social[] = candidates.filter((s): s is Social => typeof s.href ==
 /** Site footer: brand statement, link columns and the legal row. */
 export function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} no-print`}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
           <Link to="/" className={styles.logoLink} aria-label={`${site.name} home`}>

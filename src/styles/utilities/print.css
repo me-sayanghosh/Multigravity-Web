@@ -1,0 +1,100 @@
+/*
+ * Print: the download and install page is the one people print, so it comes
+ * out as a plain document: no site chrome, all three OS sections instead of
+ * only the selected tab, and the address of every link.
+ */
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  /* Header, announcement, footer, skip link, canvas, toast and tab list. */
+  .no-print {
+    display: none !important;
+  }
+
+  /*
+   * Browsers drop backgrounds when printing, which would leave white text on
+   * nothing (primary buttons, accent badges, dark bands). So paper is plain:
+   * black text, no fills, and a hairline border to keep buttons and badges
+   * recognisable.
+   */
+  html,
+  body,
+  main,
+  main * {
+    background: none !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  main a[download],
+  main [class*='badge'] {
+    border: 1px solid #000 !important;
+  }
+
+  /* Show every OS panel, not just the selected one. */
+  [role='tabpanel'][hidden] {
+    display: block !important;
+  }
+
+  [role='tabpanel'] + [role='tabpanel'] {
+    break-before: page;
+    margin-top: 0;
+  }
+
+  /* Animations and reveal-on-scroll must not leave content invisible on paper. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Keep cards, steps and commands whole across pages. */
+  article,
+  pre,
+  li,
+  figure,
+  details {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  /* Wrap long commands instead of clipping them, and drop the Copy buttons. */
+  pre,
+  pre * {
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+
+  main button {
+    display: none !important;
+  }
+
+  /* Paper is read at arm's length: a smaller base size fits more per page. */
+  html {
+    font-size: 87.5%;
+  }
+
+  /* Print where links go. In-page and nav links are not worth the clutter. */
+  main a[href^='http']:not([download])::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+}
