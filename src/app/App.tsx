@@ -2,7 +2,6 @@ import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppLayout } from '@/layout';
 import { HomePage } from '@/pages/HomePage';
-import { privacy, terms } from '@/content/legal';
 
 // Every page but the home page loads on demand (AppLayout shows PageLoading).
 const DownloadPage = lazy(() =>
@@ -23,7 +22,10 @@ const UseCasesPage = lazy(() =>
 const UseCaseDetailPage = lazy(() =>
   import('@/pages/UseCaseDetailPage').then((m) => ({ default: m.UseCaseDetailPage })),
 );
-const LegalPage = lazy(() => import('@/pages/LegalPage').then((m) => ({ default: m.LegalPage })));
+const PrivacyPage = lazy(() =>
+  import('@/pages/LegalPage').then((m) => ({ default: m.PrivacyPage })),
+);
+const TermsPage = lazy(() => import('@/pages/LegalPage').then((m) => ({ default: m.TermsPage })));
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
@@ -45,8 +47,8 @@ function App() {
         <Route path="/product" element={<ProductPage />} />
         <Route path="/download" element={<DownloadPage />} />
         <Route path="/security" element={<SecurityPage />} />
-        <Route path="/privacy" element={<LegalPage document={privacy} />} />
-        <Route path="/terms" element={<LegalPage document={terms} />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/releases" element={<ReleasesPage />} />
         <Route path="/use-cases" element={<UseCasesPage />} />
         <Route path="/use-cases/:slug" element={<UseCaseDetailPage />} />
