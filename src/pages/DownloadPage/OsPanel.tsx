@@ -7,6 +7,7 @@ import {
   type OS,
 } from '@/config/downloads';
 import { requirements } from '@/config/requirements';
+import { CliInstall } from './CliInstall';
 import { DownloadOption } from './DownloadOption';
 import { InstallSteps } from './InstallSteps';
 import styles from './OsPanel.module.css';
@@ -89,6 +90,8 @@ export function OsPanel({ os, recommendedId = null, certain = true, onDownload }
       )}
 
       <InstallSteps os={os} />
+
+      <CliInstall os={os} />
 
       <section className={styles.requirements} aria-labelledby={`requirements-${os}`}>
         <h3 id={`requirements-${os}`} className="t-xl">
