@@ -15,7 +15,7 @@ export type Platform = {
   arch: Arch | null;
   /** False when the arch is a guess; show the other build as an alternative. */
   archConfident: boolean;
-  archSource: ArchDetection['source'];
+  archSource: ArchDetection['source'] | 'override';
   /** True once the async checks (Client Hints, WebGL) have finished. */
   ready: boolean;
 };
@@ -67,8 +67,48 @@ export function resetPlatformCache(): void {
   pending = null;
 }
 
+const OS_VALUES: readonly OS[] = ['mac', 'windows', 'linux'];
+const ARCH_VALUES: readonly Arch[] = ['arm64', 'x64'];
+const OS_ALIASES: Record<string, OS> = { macos: 'mac', osx: 'mac', win: 'windows' };
+
+/**
+ * Reads `?os=` and `?arch=` from a query string, e.g. `?os=linux&arch=arm64`.
+ * Lets people share a link for a specific build and lets us test every
+ * platform from one machine. Unrecognised values are ignored.
+ */
+export function platformOverride(search: string): { os?: OS; arch?: Arch } {
+  const params = new URLSearchParams(search);
+  const rawOs = params.get('os')?.toLowerCase() ?? '';
+  const rawArch = params.get('arch')?.toLowerCase() ?? '';
+  const os = OS_ALIASES[rawOs] ?? OS_VALUES.find((value) => value === rawOs);
+  const arch =
+    rawArch === 'aarch64' || rawArch === 'arm'
+      ? 'arm64'
+      : rawArch === 'amd64' || rawArch === 'x86_64'
+        ? 'x64'
+        : ARCH_VALUES.find((value) => value === rawArch);
+  return { ...(os && { os }), ...(arch && { arch }) };
+}
+
+/** Applies a URL override on top of detection. An overridden arch counts as certain. */
+export function applyOverride(platform: Platform, search: string): Platform {
+  const override = platformOverride(search);
+  if (!override.os && !override.arch) return platform;
+  const osChanged = override.os !== undefined && override.os !== platform.os;
+  return {
+    ...platform,
+    os: override.os ?? platform.os,
+    mobile: override.os ? false : platform.mobile,
+    // A detected arch belongs to the detected OS; drop it when the OS is overridden.
+    arch: override.arch ?? (osChanged ? null : platform.arch),
+    archConfident: override.arch ? true : osChanged ? false : platform.archConfident,
+    archSource: override.arch ? 'override' : osChanged ? 'none' : platform.archSource,
+  };
+}
+
 /**
  * The visitor's OS and CPU architecture.
+ * `?os=` / `?arch=` in the URL override detection (see platformOverride).
  * Returns a quick UA-based answer on first render, then updates once the
  * slower checks finish. Safe without `window` (returns unknowns).
  */
@@ -88,5 +128,7 @@ export function usePlatform(): Platform {
     };
   }, []);
 
-  return platform;
+  // Read on every render: route changes re-render the nav, so this stays current.
+  const search = typeof window === 'undefined' ? '' : window.location.search;
+  return applyOverride(platform, search);
 }

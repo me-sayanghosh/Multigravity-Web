@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { resetPlatformCache, usePlatform } from './usePlatform';
+import { platformOverride, resetPlatformCache, usePlatform } from './usePlatform';
 
 const LINUX_ARM_UA =
   'Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -13,6 +13,7 @@ function stubNavigator(nav: Partial<Navigator> & Record<string, unknown>) {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  window.history.replaceState(null, '', '/');
   resetPlatformCache();
 });
 
@@ -44,6 +45,40 @@ describe('usePlatform', () => {
       arch: 'arm64',
       archConfident: true,
       archSource: 'client-hints',
+    });
+  });
+});
+
+describe('platformOverride', () => {
+  it.each([
+    ['?os=linux', { os: 'linux' }],
+    ['?os=macOS&arch=aarch64', { os: 'mac', arch: 'arm64' }],
+    ['?os=win&arch=amd64', { os: 'windows', arch: 'x64' }],
+    ['?arch=x64', { arch: 'x64' }],
+    ['?os=beos&arch=sparc', {}],
+    ['', {}],
+  ])('%s → %o', (search, expected) => {
+    expect(platformOverride(search)).toEqual(expected);
+  });
+});
+
+describe('usePlatform with a URL override', () => {
+  it('replaces the detected OS and drops its arch', () => {
+    stubNavigator({ userAgent: LINUX_ARM_UA, platform: 'Linux aarch64' });
+    window.history.replaceState(null, '', '/download?os=windows');
+    const { result } = renderHook(() => usePlatform());
+    expect(result.current).toMatchObject({ os: 'windows', arch: null, archConfident: false });
+  });
+
+  it('treats an overridden arch as certain', () => {
+    stubNavigator({ userAgent: WINDOWS_UA, platform: 'Win32' });
+    window.history.replaceState(null, '', '/download?arch=arm64');
+    const { result } = renderHook(() => usePlatform());
+    expect(result.current).toMatchObject({
+      os: 'windows',
+      arch: 'arm64',
+      archConfident: true,
+      archSource: 'override',
     });
   });
 });
