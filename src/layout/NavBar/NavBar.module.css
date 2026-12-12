@@ -1,39 +1,109 @@
 .bar {
   width: 100%;
+  height: var(--nav-height);
 }
 
 .inner {
   display: flex;
   align-items: center;
   gap: var(--space-lg);
+  height: 100%;
 }
 
 .brand {
   display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding-inline: var(--space-xs);
+  margin-inline-start: calc(var(--space-xs) * -1);
+  border-radius: var(--shape-corner-sm);
+  color: var(--theme-on-surface);
+  text-decoration: none;
 }
 
 .nav {
   flex: 1;
+  min-width: 0;
 }
 
 .links {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 2px;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  height: 36px;
+  padding-inline: 12px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--cta-size);
+  font-weight: var(--font-weight-regular);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.link :where(svg) {
+  transition: transform var(--duration-normal) var(--ease-out-cubic);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--theme-on-surface);
+    background-color: var(--theme-surface-container-high);
+  }
+}
+
+/* Current page (NavLink sets aria-current) and an open dropdown trigger */
+.link[aria-current='page'],
+.link[aria-expanded='true'] {
+  color: var(--theme-on-surface);
+}
+
+.link[aria-expanded='true'] {
+  background-color: var(--theme-surface-container-high);
+}
+
+.link[aria-expanded='true'] :where(svg) {
+  transform: rotate(180deg);
+}
+
+.link:focus-visible,
+.brand:focus-visible,
+.iconLink:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 2px;
 }
 
 .actions {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  margin-inline-start: auto;
 }
 
 .iconLink {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface-variant);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .iconLink:hover {
+    color: var(--theme-on-surface);
+    background-color: var(--theme-surface-container-high);
+  }
 }

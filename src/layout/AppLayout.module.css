@@ -6,10 +6,18 @@
   min-height: 100dvh;
 }
 
+/* Sticky, translucent header. The page shows through a light blur. */
 .header {
-  min-height: var(--nav-height);
-  display: flex;
-  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--theme-overlay-high);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--duration-normal) var(--ease-standard),
+    border-color var(--duration-normal) var(--ease-standard);
 }
 
 .main {
