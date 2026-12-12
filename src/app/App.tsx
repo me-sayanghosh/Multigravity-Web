@@ -3,6 +3,8 @@ import { Route, Routes } from 'react-router';
 import { AppLayout } from '@/layout';
 import { DownloadPage } from '@/pages/DownloadPage';
 import { HomePage } from '@/pages/HomePage';
+import { privacy, terms } from '@/content/legal';
+import { LegalPage } from '@/pages/LegalPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { ProductPage } from '@/pages/ProductPage';
 import { ReleasesPage } from '@/pages/ReleasesPage';
@@ -27,6 +29,8 @@ function App() {
         <Route path="/product" element={<ProductPage />} />
         <Route path="/download" element={<DownloadPage />} />
         <Route path="/security" element={<SecurityPage />} />
+        <Route path="/privacy" element={<LegalPage document={privacy} />} />
+        <Route path="/terms" element={<LegalPage document={terms} />} />
         <Route path="/releases" element={<ReleasesPage />} />
         <Route path="/use-cases" element={<UseCasesPage />} />
         <Route path="/use-cases/:slug" element={<UseCaseDetailPage />} />
