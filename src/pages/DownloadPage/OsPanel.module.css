@@ -28,3 +28,18 @@
   display: grid;
   gap: var(--space-xs);
 }
+
+.requirements {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--theme-outline-variant);
+}
+
+.requirements ul {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--theme-on-surface-variant);
+}

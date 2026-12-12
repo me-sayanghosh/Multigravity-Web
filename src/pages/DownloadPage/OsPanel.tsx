@@ -6,6 +6,7 @@ import {
   type Format,
   type OS,
 } from '@/config/downloads';
+import { requirements } from '@/config/requirements';
 import { DownloadOption } from './DownloadOption';
 import styles from './OsPanel.module.css';
 
@@ -85,6 +86,17 @@ export function OsPanel({ os, recommendedId = null, certain = true, onDownload }
           </section>
         ))
       )}
+
+      <section className={styles.requirements} aria-labelledby={`requirements-${os}`}>
+        <h3 id={`requirements-${os}`} className="t-xl">
+          System requirements
+        </h3>
+        <ul role="list">
+          {requirements[os].items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
