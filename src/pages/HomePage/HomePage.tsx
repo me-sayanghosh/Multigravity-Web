@@ -1,6 +1,7 @@
 import { Features } from './Features';
 import { Hero } from './Hero';
 import { Intro } from './Intro';
+import { SecurityBand } from './SecurityBand';
 import { Showcase } from './Showcase';
 
 /**
@@ -16,6 +17,7 @@ export function HomePage() {
       <Showcase />
       <Intro />
       <Features />
+      <SecurityBand />
     </div>
   );
 }
