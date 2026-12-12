@@ -1,0 +1,75 @@
+.block {
+  border-radius: var(--shape-corner-md);
+  background-color: var(--theme-surface-container-high);
+  border: 1px solid var(--theme-outline-variant);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+  border-bottom: 1px solid var(--theme-outline-variant);
+}
+
+.title {
+  color: var(--theme-on-surface-variant);
+  font-size: var(--xs-size);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--xs-letter-spacing);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--xs-size);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    background-color: var(--theme-surface-container-higher);
+    color: var(--theme-on-surface);
+  }
+}
+
+.copy:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--shape-corner-rounded);
+}
+
+.pre {
+  margin: 0;
+  padding: var(--space-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.code {
+  font-size: inherit;
+  color: var(--theme-on-surface);
+}
+
+.line {
+  white-space: pre;
+}
+
+.prompt {
+  color: var(--theme-on-surface-muted);
+  user-select: none;
+}

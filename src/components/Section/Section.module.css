@@ -1,0 +1,42 @@
+.section {
+  position: relative;
+}
+
+.spacing-none {
+  padding-block: 0;
+}
+
+.spacing-md {
+  padding-block: calc(var(--section-gap) / 3);
+}
+
+.spacing-lg {
+  padding-block: calc(var(--section-gap) / 2);
+}
+
+.tone-default {
+  background-color: var(--theme-surface);
+}
+
+.tone-container {
+  background-color: var(--theme-surface-container);
+}
+
+/* data-theme="inverse" already remaps the colours; this just paints the band. */
+.tone-inverse {
+  background-color: var(--theme-surface);
+  color: var(--theme-on-surface);
+}
+
+/* Rounded band inset from the page edges instead of running full width. */
+.inset {
+  margin-inline: var(--space-md);
+  border-radius: var(--shape-corner-xl);
+}
+
+@media (max-width: 767px) {
+  .inset {
+    margin-inline: var(--space-sm);
+    border-radius: var(--shape-corner-lg);
+  }
+}

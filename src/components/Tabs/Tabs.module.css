@@ -1,0 +1,71 @@
+/* Segmented pill control: grey track, the selected tab is an ink pill. */
+.list {
+  display: inline-flex;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  border-radius: var(--shape-corner-rounded);
+  background-color: var(--theme-surface-container-high);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 40px;
+  padding: 8px 20px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface-variant);
+  font-size: var(--cta-size);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .tab:hover:not([aria-selected='true'], :disabled) {
+    color: var(--theme-on-surface);
+    background-color: var(--theme-surface-container-higher);
+  }
+}
+
+.tab[aria-selected='true'] {
+  background-color: var(--theme-inverse-surface);
+  color: var(--theme-inverse-on-surface);
+}
+
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--shape-corner-rounded);
+}
+
+.icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+
+.icon :where(svg) {
+  width: 100%;
+  height: 100%;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--shape-corner-md);
+}

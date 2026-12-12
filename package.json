@@ -20,7 +20,8 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^7.18.7"
+    "react-router": "^7.18.7",
+    "simple-icons": "^16.40.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

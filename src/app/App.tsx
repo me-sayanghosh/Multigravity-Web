@@ -3,10 +3,13 @@ import { Route, Routes } from 'react-router';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
-// Dev-only token preview. The import.meta.env.DEV guard lets Vite drop this
-// chunk from production builds entirely.
+// Dev-only preview pages. The import.meta.env.DEV guard lets Vite drop these
+// chunks from production builds entirely.
 const TokensPage = import.meta.env.DEV
   ? lazy(() => import('@/pages/TokensPage').then((m) => ({ default: m.TokensPage })))
+  : null;
+const UiPage = import.meta.env.DEV
+  ? lazy(() => import('@/pages/UiPage').then((m) => ({ default: m.UiPage })))
   : null;
 
 function App() {
@@ -19,6 +22,16 @@ function App() {
           element={
             <Suspense fallback={null}>
               <TokensPage />
+            </Suspense>
+          }
+        />
+      )}
+      {UiPage && (
+        <Route
+          path="/_ui"
+          element={
+            <Suspense fallback={null}>
+              <UiPage />
             </Suspense>
           }
         />
