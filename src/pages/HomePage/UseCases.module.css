@@ -74,3 +74,33 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Hover and keyboard focus: the screenshot zooms slightly, the arrow nudges. */
+.image,
+.arrow {
+  transition: transform var(--duration-slow) var(--ease-out-cubic);
+}
+
+.card {
+  transition: background-color var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover,
+.card:focus-visible {
+  background: var(--theme-surface-container-high);
+}
+
+.card:hover .image,
+.card:focus-visible .image {
+  transform: scale(1.04);
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 3px;
+}
