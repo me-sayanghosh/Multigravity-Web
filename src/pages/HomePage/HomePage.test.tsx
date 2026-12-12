@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { site } from '@/config/site';
 import { features } from '@/content/features';
+import { useCases } from '@/content/useCases';
 import { HomePage } from './HomePage';
 
 function renderHome() {
@@ -52,5 +53,15 @@ describe('HomePage', () => {
     expect(shown).toHaveLength(features.length);
     expect(within(section).getByRole('img', { name: /Illustration: a phone/ })).toBeInTheDocument();
     shown.forEach((heading, i) => expect(heading).toHaveTextContent(features[i]!.title));
+  });
+
+  it('links every use case to its page', () => {
+    renderHome();
+    for (const useCase of useCases) {
+      expect(screen.getByRole('link', { name: new RegExp(`^${useCase.title}`) })).toHaveAttribute(
+        'href',
+        `/use-cases/${useCase.slug}`,
+      );
+    }
   });
 });

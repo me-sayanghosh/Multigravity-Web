@@ -3,6 +3,7 @@ import { Hero } from './Hero';
 import { Intro } from './Intro';
 import { SecurityBand } from './SecurityBand';
 import { Showcase } from './Showcase';
+import { UseCases } from './UseCases';
 
 /**
  * Home page. Sections, top to bottom:
@@ -18,6 +19,7 @@ export function HomePage() {
       <Intro />
       <Features />
       <SecurityBand />
+      <UseCases />
     </div>
   );
 }

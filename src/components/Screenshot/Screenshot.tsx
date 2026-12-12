@@ -6,6 +6,8 @@ export type ScreenshotProps = {
   sizes?: string;
   /** Load immediately (above the fold) instead of lazily. */
   priority?: boolean;
+  /** Empty alt text, for images inside a link or card that already names them. */
+  decorative?: boolean;
   className?: string;
 };
 
@@ -14,6 +16,7 @@ export function Screenshot({
   shot,
   sizes = '(min-width: 1280px) 1200px, 100vw',
   priority = false,
+  decorative = false,
   className,
 }: ScreenshotProps) {
   return (
@@ -22,7 +25,7 @@ export function Screenshot({
       <source type="image/webp" srcSet={shot.webp} sizes={sizes} />
       <img
         src={shot.src}
-        alt={shot.alt}
+        alt={decorative ? '' : shot.alt}
         width={shot.width}
         height={shot.height}
         loading={priority ? 'eager' : 'lazy'}
