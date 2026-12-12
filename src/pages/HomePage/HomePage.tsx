@@ -1,4 +1,5 @@
 import { Audience } from './Audience';
+import { Faq } from './Faq';
 import { Features } from './Features';
 import { Hero } from './Hero';
 import { Intro } from './Intro';
@@ -24,6 +25,7 @@ export function HomePage() {
       <UseCases />
       <Shortcuts />
       <Audience />
+      <Faq />
     </div>
   );
 }

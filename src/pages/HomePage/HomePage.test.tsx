@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { site } from '@/config/site';
+import { faq } from '@/content/faq';
 import { features } from '@/content/features';
 import { useCases } from '@/content/useCases';
 import { HomePage } from './HomePage';
@@ -63,5 +64,11 @@ describe('HomePage', () => {
         `/use-cases/${useCase.slug}`,
       );
     }
+  });
+
+  it('lists every FAQ question', () => {
+    renderHome();
+    const section = screen.getByRole('region', { name: 'Questions, answered' });
+    for (const item of faq) expect(within(section).getByText(item.question)).toBeInTheDocument();
   });
 });
