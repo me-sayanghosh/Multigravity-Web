@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- The 1200×630 share card. Rendered by scripts/render-og-image.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Inter Tight';
+        src: url('../../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Inter';
+        src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        display: grid;
+        grid-template-columns: 560px 1fr;
+        align-items: center;
+        padding: 0 0 0 72px;
+        background: #fff;
+        color: #121317;
+        font-family: 'Inter', sans-serif;
+      }
+      /* A scatter of brand-coloured dots, like the hero's particle field. */
+      .dots {
+        position: absolute;
+        inset: 0;
+      }
+      .copy {
+        position: relative;
+        display: grid;
+        gap: 28px;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Inter Tight', sans-serif;
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .lockup img {
+        width: 48px;
+        height: 48px;
+      }
+      h1 {
+        font-family: 'Inter Tight', sans-serif;
+        font-size: 68px;
+        font-weight: 450;
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+      }
+      p {
+        max-width: 30ch;
+        color: #45474d;
+        font-size: 24px;
+        line-height: 1.4;
+      }
+      .platforms {
+        color: #6a6a71;
+        font-size: 20px;
+      }
+      .shot {
+        position: relative;
+        justify-self: end;
+        width: 640px;
+        height: 460px;
+        overflow: hidden;
+        border-radius: 24px 0 0 24px;
+        background: #121317;
+        box-shadow: 0 30px 80px -30px rgba(18, 19, 23, 0.45);
+      }
+      .shot img {
+        display: block;
+        width: 980px;
+        object-fit: cover;
+        object-position: top left;
+      }
+    </style>
+  </head>
+  <body>
+    <svg class="dots" width="1200" height="630" aria-hidden="true" id="dots"></svg>
+    <div class="copy">
+      <div class="lockup"><img src="../../public/favicon.svg" alt="" />MultiGravity</div>
+      <h1>One command center for every agent.</h1>
+      <p>Run Antigravity agents across all of your own accounts in parallel.</p>
+      <div class="platforms">macOS · Windows · Linux</div>
+    </div>
+    <div class="shot"><img src="../screenshots/overview.png" alt="" /></div>
+    <script>
+      // Deterministic dots (seeded), so the image is the same on every render.
+      const colors = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f472b6'];
+      let seed = 7;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const svg = document.getElementById('dots');
+      // Only in the empty margins: above and below the copy, and in the gap
+      // before the screenshot, so no dot sits on the text.
+      const spots = [
+        () => [rand() * 620, rand() * 70],
+        () => [rand() * 620, 570 + rand() * 60],
+        () => [530 + rand() * 90, rand() * 630],
+      ];
+      for (let i = 0; i < 70; i++) {
+        const [x, y] = spots[i % spots.length]();
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', String(x));
+        c.setAttribute('cy', String(y));
+        c.setAttribute('r', String(1 + rand() * 2));
+        c.setAttribute('fill', colors[i % colors.length]);
+        c.setAttribute('opacity', String(0.25 + rand() * 0.5));
+        svg.append(c);
+      }
+    </script>
+  </body>
+</html>

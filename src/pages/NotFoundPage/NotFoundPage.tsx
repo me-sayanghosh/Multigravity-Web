@@ -1,12 +1,16 @@
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { ParticleField } from '@/components/ParticleField';
+import { Seo } from '@/components/Seo';
 import styles from './NotFoundPage.module.css';
+import { useLocation } from 'react-router';
 
 /** Any unknown route: a short message over the particle field, and ways back. */
 export function NotFoundPage() {
+  const { pathname } = useLocation();
   return (
     <section className={styles.notFound} aria-labelledby="not-found-title">
+      <Seo title="Page not found" path={pathname} noindex />
       <ParticleField />
       <div className={`container ${styles.inner}`}>
         <p className={styles.code} aria-hidden="true">

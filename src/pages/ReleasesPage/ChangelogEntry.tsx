@@ -14,8 +14,10 @@ export function ChangelogEntry({ entry }: { entry: Entry }) {
       <p className={`t-xl ${styles.highlights}`}>{entry.highlights}</p>
       {groups.map(({ key, label }) =>
         entry[key].length === 0 ? null : (
-          <section
+          // A group, not a region: every release repeats "Added", and landmarks must differ.
+          <div
             key={key}
+            role="group"
             className={styles.group}
             aria-labelledby={`changes-${entry.version}-${key}`}
           >
@@ -27,7 +29,7 @@ export function ChangelogEntry({ entry }: { entry: Entry }) {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-          </section>
+          </div>
         ),
       )}
     </div>

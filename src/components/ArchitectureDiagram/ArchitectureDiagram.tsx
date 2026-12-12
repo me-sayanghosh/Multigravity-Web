@@ -10,7 +10,14 @@ const accounts = ['Account 1', 'Account 2', 'Account 3'];
 export function ArchitectureDiagram() {
   return (
     <figure className={styles.figure}>
-      <div className={styles.scroller}>
+      {/* Scrolls sideways on narrow screens, so it must be focusable (WCAG 2.1.1). */}
+      <div
+        className={styles.scroller}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        role="group"
+        aria-label="Architecture diagram (scrolls sideways on narrow screens)"
+      >
         <svg
           viewBox="0 0 960 420"
           className={styles.svg}

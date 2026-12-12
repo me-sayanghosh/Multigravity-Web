@@ -43,7 +43,10 @@ export function CodeBlock({
           <span aria-hidden="true">{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className={styles.pre}>
+      {/* Long commands scroll sideways, so keyboard users must be able to focus the block
+          (WCAG 2.1.1; axe: scrollable-region-focusable). */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <pre className={styles.pre} tabIndex={0} aria-label={title ? `${title} command` : 'Command'}>
         <code className={styles.code} data-language={language}>
           {lines.map((line, i) => (
             <span key={i} className={styles.line}>

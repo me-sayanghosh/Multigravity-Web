@@ -14,10 +14,10 @@ describe('ChangelogEntry', () => {
   it('renders the highlight and only the groups with items', () => {
     render(<ChangelogEntry entry={entry} />);
     expect(screen.getByText('A big one.')).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Added' })).toHaveTextContent(
+    expect(screen.getByRole('group', { name: 'Added' })).toHaveTextContent(
       'New thingAnother thing',
     );
-    expect(screen.getByRole('region', { name: 'Fixed' })).toHaveTextContent('A bug');
-    expect(screen.queryByRole('region', { name: 'Changed' })).toBeNull();
+    expect(screen.getByRole('group', { name: 'Fixed' })).toHaveTextContent('A bug');
+    expect(screen.queryByRole('group', { name: 'Changed' })).toBeNull();
   });
 });

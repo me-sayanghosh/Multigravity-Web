@@ -3,26 +3,15 @@
  * no real accounts) by scripts/capture-screenshots.mjs and converted by
  * scripts/optimize-screenshots.mjs. Each is 1440×900 at full size.
  */
-import diffReview1440Avif from './diff-review-1440.avif';
-import diffReview1440Webp from './diff-review-1440.webp';
-import diffReview960Avif from './diff-review-960.avif';
-import diffReview960Webp from './diff-review-960.webp';
-import overview1440Avif from './overview-1440.avif';
-import overview1440Webp from './overview-1440.webp';
-import overview960Avif from './overview-960.avif';
-import overview960Webp from './overview-960.webp';
-import queues1440Avif from './queues-1440.avif';
-import queues1440Webp from './queues-1440.webp';
-import queues960Avif from './queues-960.avif';
-import queues960Webp from './queues-960.webp';
-import shortcuts1440Avif from './shortcuts-1440.avif';
-import shortcuts1440Webp from './shortcuts-1440.webp';
-import shortcuts960Avif from './shortcuts-960.avif';
-import shortcuts960Webp from './shortcuts-960.webp';
-import workspace1440Avif from './workspace-1440.avif';
-import workspace1440Webp from './workspace-1440.webp';
-import workspace960Avif from './workspace-960.avif';
-import workspace960Webp from './workspace-960.webp';
+// Every optimized file, keyed by path: './overview-960.avif' → its URL.
+const files = import.meta.glob<string>('./*.{avif,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+/** Widths produced by scripts/optimize-screenshots.mjs, smallest first. */
+export const WIDTHS = [640, 960, 1440] as const;
 
 export type Screenshot = {
   /** srcset for the AVIF <source>. */
@@ -36,17 +25,23 @@ export type Screenshot = {
   alt: string;
 };
 
-const srcset = (small: string, large: string) => `${small} 960w, ${large} 1440w`;
+function file(name: string, width: number, format: 'avif' | 'webp'): string {
+  const url = files[`./${name}-${width}.${format}`];
+  if (!url)
+    throw new Error(
+      `Missing screenshot ${name}-${width}.${format}; run npm run screenshots:optimize`,
+    );
+  return url;
+}
 
-function screenshot(
-  alt: string,
-  [smallAvif, largeAvif]: [string, string],
-  [smallWebp, largeWebp]: [string, string],
-): Screenshot {
+const srcset = (name: string, format: 'avif' | 'webp') =>
+  WIDTHS.map((width) => `${file(name, width, format)} ${width}w`).join(', ');
+
+function screenshot(name: string, alt: string): Screenshot {
   return {
-    avif: srcset(smallAvif, largeAvif),
-    webp: srcset(smallWebp, largeWebp),
-    src: largeWebp,
+    avif: srcset(name, 'avif'),
+    webp: srcset(name, 'webp'),
+    src: file(name, 1440, 'webp'),
     width: 1440,
     height: 900,
     alt,
@@ -55,30 +50,22 @@ function screenshot(
 
 export const screenshots = {
   overview: screenshot(
+    'overview',
     'MultiGravity overview: three accounts side by side, one waiting for approval with three queued tasks',
-    [overview960Avif, overview1440Avif],
-    [overview960Webp, overview1440Webp],
   ),
   workspace: screenshot(
+    'workspace',
     'A task asking for approval before running a command, with the sidebar listing every account',
-    [workspace960Avif, workspace1440Avif],
-    [workspace960Webp, workspace1440Webp],
   ),
   'diff-review': screenshot(
+    'diff-review',
     'Diff review of a change on its own worktree branch, with Reject, Request Changes and Approve & Apply',
-    [diffReview960Avif, diffReview1440Avif],
-    [diffReview960Webp, diffReview1440Webp],
   ),
   queues: screenshot(
+    'queues',
     'A task queue with three follow-up prompts waiting behind the running task',
-    [queues960Avif, queues1440Avif],
-    [queues960Webp, queues1440Webp],
   ),
-  shortcuts: screenshot(
-    'The keyboard shortcuts sheet',
-    [shortcuts960Avif, shortcuts1440Avif],
-    [shortcuts960Webp, shortcuts1440Webp],
-  ),
+  shortcuts: screenshot('shortcuts', 'The keyboard shortcuts sheet'),
 } satisfies Record<string, Screenshot>;
 
 export type ScreenshotKey = keyof typeof screenshots;

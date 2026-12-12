@@ -41,7 +41,7 @@ export function AnnouncementBar({
   };
 
   return (
-    <aside className={styles.bar} aria-label="Announcement">
+    <aside className={`${styles.bar} no-print`} aria-label="Announcement">
       <div className={`container ${styles.inner}`}>
         <Link to={announcement.href} className={styles.message}>
           <Badge>{announcement.badge}</Badge>

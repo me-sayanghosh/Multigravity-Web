@@ -1,5 +1,5 @@
 // Converts the PNG screenshots in assets-src/screenshots into the AVIF and
-// WebP files the site serves, at two widths each.
+// WebP files the site serves, at three widths each (640, 960, 1440).
 //   npm run screenshots:optimize
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import sharp from 'sharp';
 const root = path.resolve(import.meta.dirname, '..');
 const sourceDir = path.join(root, 'assets-src/screenshots');
 const outDir = path.join(root, 'src/assets/screenshots');
-const widths = [960, 1440];
+const widths = [640, 960, 1440];
 
 await fs.mkdir(outDir, { recursive: true });
 const files = (await fs.readdir(sourceDir)).filter((file) => file.endsWith('.png'));

@@ -139,7 +139,7 @@ export function ParticleField({ className }: ParticleFieldProps) {
   return (
     <canvas
       ref={canvasRef}
-      className={[styles.canvas, className].filter(Boolean).join(' ')}
+      className={[styles.canvas, 'no-print', className].filter(Boolean).join(' ')}
       aria-hidden="true"
     />
   );

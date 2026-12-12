@@ -102,3 +102,20 @@ describe('recommended build', () => {
     expect(recommendedCard()).toBeNull();
   });
 });
+
+describe('screen reader labels', () => {
+  it('hides the OS icons and gives each Linux build a distinct link name', async () => {
+    await visit('/download#linux', LINUX_UA);
+    for (const tab of screen.getAllByRole('tab')) {
+      // The tab's name is its text only: the icon adds nothing.
+      expect(tab).toHaveAccessibleName(tab.textContent!.trim());
+      expect(tab.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    }
+    const names = within(visiblePanel())
+      .getAllByRole('link', { name: /^Download for/ })
+      .map((link) => link.getAttribute('aria-label'));
+    expect(new Set(names).size).toBe(names.length);
+    expect(names).toContain('Download for x64, AppImage');
+    expect(names).toContain('Download for x64, Debian package (.deb)');
+  });
+});

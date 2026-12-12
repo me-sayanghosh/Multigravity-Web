@@ -19,6 +19,7 @@ export function Reveal({ children, delay = 0, className, as: Tag = 'div' }: Reve
     <Tag
       ref={ref}
       className={[styles.reveal, className].filter(Boolean).join(' ')}
+      data-reveal=""
       data-in-view={inView || undefined}
       style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}
     >

@@ -32,3 +32,4 @@
 @import './utilities/layout.css' layer(utilities);
 @import './utilities/a11y.css' layer(utilities);
 @import './utilities/motion.css' layer(utilities);
+@import './utilities/print.css' layer(utilities);

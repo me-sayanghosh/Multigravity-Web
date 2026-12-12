@@ -1,3 +1,4 @@
+import { trackDownload } from '@/lib/analytics';
 import { useCallback, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/Badge';
@@ -6,6 +7,7 @@ import type { DownloadAsset } from '@/config/downloads';
 import { formatReleaseDate, IS_SHOWCASE, latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
 import { recommendDownload } from '@/lib/recommendDownload';
+import { JsonLd, Seo, softwareApplication } from '@/components/Seo';
 import { OsPanel } from './OsPanel';
 import { DownloadToast } from './DownloadToast';
 import { MobileCompanion } from './MobileCompanion';
@@ -30,10 +32,17 @@ export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
     // Placeholder links would open a GitHub 404; stay on the page instead.
     if (showcase) event.preventDefault();
     setDownloaded(asset);
+    trackDownload(asset, latestRelease.version);
   };
 
   return (
     <div className={styles.page}>
+      <Seo
+        title="Download"
+        description={`Download MultiGravity ${latestRelease.version} for macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (AppImage and .deb).`}
+        path="/download"
+      />
+      <JsonLd data={softwareApplication()} />
       <header className={`container ${styles.header}`}>
         <Badge tone="outline">
           Version {latestRelease.version} · {formatReleaseDate(latestRelease)}

@@ -10,6 +10,7 @@ import { UseCaseGrid } from '@/components/UseCaseGrid';
 import { findUseCase, useCases } from '@/content/useCases';
 import { usePlatform } from '@/hooks/usePlatform';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { Seo } from '@/components/Seo';
 import styles from './UseCaseDetailPage.module.css';
 
 /** /use-cases/:slug: one use case, its workflow, and the others. */
@@ -24,6 +25,11 @@ export function UseCaseDetailPage() {
 
   return (
     <div className={styles.page}>
+      <Seo
+        title={`${useCase.title} · Use cases`}
+        description={useCase.summary}
+        path={`/use-cases/${useCase.slug}`}
+      />
       <PageHeader
         before={
           <Breadcrumbs

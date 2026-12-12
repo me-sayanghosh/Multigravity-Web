@@ -7,6 +7,8 @@ export type LegalSection = { title: string; paragraphs: string[] };
 
 export type LegalDocument = {
   title: string;
+  /** Route of the page. */
+  path: string;
   lead: string;
   /** ISO date of the last edit. */
   updated: string;
@@ -15,6 +17,7 @@ export type LegalDocument = {
 
 export const privacy: LegalDocument = {
   title: 'Privacy',
+  path: '/privacy',
   lead: 'MultiGravity is built to keep your work on your own computer. This page explains what the app and this website do with data.',
   updated: '2026-12-13',
   sections: [
@@ -47,6 +50,7 @@ export const privacy: LegalDocument = {
 
 export const terms: LegalDocument = {
   title: 'Terms',
+  path: '/terms',
   lead: 'Terms of use for MultiGravity will be published here before the first public release.',
   updated: '2026-12-13',
   sections: [

@@ -6,12 +6,18 @@ import { Section } from '@/components/Section';
 import { site } from '@/config/site';
 import { securityHighlights } from '@/content/features';
 import { antigravityTermsUrl, guardrails, securityTopics } from '@/content/security';
+import { Seo } from '@/components/Seo';
 import styles from './SecurityPage.module.css';
 
 /** /security: how accounts, folders and the phone link are protected. */
 export function SecurityPage() {
   return (
     <div className={styles.page}>
+      <Seo
+        title="Security"
+        description="How MultiGravity keeps each Google account isolated, keeps agents inside your folders, and encrypts the link to your phone end to end."
+        path="/security"
+      />
       <PageHeader
         eyebrow="Security"
         title="Your accounts stay yours"
