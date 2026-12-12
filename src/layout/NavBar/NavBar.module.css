@@ -108,6 +108,34 @@
   }
 }
 
+/* Mobile menu button: only on narrow screens, where it replaces the links. */
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-end: -8px;
+  border-radius: var(--shape-corner-rounded);
+  color: var(--theme-on-surface);
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--theme-focus-ring);
+  outline-offset: 0;
+}
+
+@media (max-width: 1024px) {
+  .nav,
+  .iconLink {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
 /* Dropdown */
 .dropdown {
   position: relative;

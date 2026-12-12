@@ -1,0 +1,82 @@
+/* Fills the viewport under the sticky header. */
+.drawer {
+  position: fixed;
+  inset: var(--nav-height) 0 0;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--page-margin) calc(var(--space-lg) + env(safe-area-inset-bottom));
+  background-color: var(--theme-surface);
+  border-top: 1px solid var(--theme-outline-variant);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: drawer-in var(--duration-normal) var(--ease-out-expo);
+}
+
+.drawer[hidden] {
+  display: none;
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.groupLabel {
+  font-family: var(--font-body);
+  font-size: var(--xs-size);
+  line-height: var(--xs-line-height);
+  letter-spacing: 0.06em;
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  color: var(--theme-on-surface-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  color: var(--theme-on-surface);
+  font-family: var(--font-display);
+  font-size: var(--xl-size);
+  line-height: var(--xl-line-height);
+  font-weight: var(--font-weight-book);
+  text-decoration: none;
+}
+
+.link[aria-current='page'] {
+  color: var(--theme-accent);
+}
+
+.large {
+  font-size: var(--2xl-size);
+  line-height: var(--2xl-line-height);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: auto;
+}
