@@ -73,7 +73,10 @@ const browser = await chromium.launch({ channel: 'chrome' });
 let violations = 0;
 
 for (const testCase of cases) {
-  const page = await browser.newPage({ viewport: testCase.viewport });
+  // axe is injected as an inline script, which the site's strict CSP rightly blocks.
+  // Only this audit browser bypasses it; the site's policy is unchanged.
+  const context = await browser.newContext({ viewport: testCase.viewport, bypassCSP: true });
+  const page = await context.newPage();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(`${base}${testCase.path}`);
   await page.waitForSelector('main h1');
@@ -104,7 +107,7 @@ for (const testCase of cases) {
       }
     }
   }
-  await page.close();
+  await context.close();
 }
 
 await browser.close();

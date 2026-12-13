@@ -1,0 +1,32 @@
+name: Linux visual baselines
+
+# Screenshot baselines are per OS. Run this by hand (Actions tab → Run workflow)
+# to render them on Linux, then download the artifact, copy the PNGs into
+# e2e/visual.spec.ts-snapshots/ and commit them. Until then CI skips the
+# visual specs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  E2E_BROWSER: bundled
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test visual --update-snapshots --project=desktop --project=tablet --project=mobile
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-visual-baselines
+          path: e2e/visual.spec.ts-snapshots

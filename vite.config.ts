@@ -2,6 +2,7 @@
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { securityHeaders } from './src/config/securityHeaders';
 import { renderRobots, renderSitemap } from './src/config/sitemap';
 
 /** Writes sitemap.xml and robots.txt into the build from src/config/sitemap.ts. */
@@ -55,10 +56,12 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // The production preview sends the same headers as the deployed site.
+  preview: { headers: securityHeaders },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
     css: true,
   },
 });
