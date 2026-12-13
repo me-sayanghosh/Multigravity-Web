@@ -1,0 +1,62 @@
+# Changelog
+
+All notable changes to the MultiGravity website. This is the site's own
+history, separate from the desktop app's releases (see `src/content/changelog.ts`
+for those).
+
+## 1.0.0
+
+First complete version of the site, in showcase mode: the download links use
+the real file names but no release is published yet
+([docs/RELEASE_LINKS.md](docs/RELEASE_LINKS.md) covers the switch).
+
+### Pages
+
+- **Home:** hero with a download button named for the visitor's OS, product tour,
+  features, security summary, use cases, shortcuts, FAQ.
+- **Download:** macOS, Windows and Linux tabs (eight builds: dmg, exe, AppImage,
+  deb, on x64 and ARM64), the recommended build for the visitor's device, SHA-256
+  checksums with the command to verify them, install steps, terminal install,
+  requirements, and the phone companion.
+- **Product, Use cases (index and detail), Releases, Security, Privacy, Terms, 404.** Privacy and Terms are drafts and say so.
+
+### Quality
+
+- **Performance:** Lighthouse (mobile) 94–99 on every page; Latin-subset fonts,
+  responsive AVIF/WebP screenshots, a 337 kB main bundle with every other page
+  loaded on demand.
+- **Accessibility:** Lighthouse 100 and zero axe violations across 27 page and
+  state combinations; keyboard-only operation checked on every page; WCAG AA
+  contrast enforced by a test; reduced motion respected, including delays.
+- **SEO:** per-page title, description and canonical; social image; JSON-LD;
+  `sitemap.xml` and `robots.txt`; the 404 is `noindex`.
+- **Privacy and security:** no cookies, trackers or third-party requests; a strict
+  Content-Security-Policy with no inline script or style, HSTS, `nosniff`,
+  referrer and permissions policies; download analytics exist but are off and
+  honour Do Not Track and Global Privacy Control.
+- **Resilience:** a page that fails to render or load shows a friendly fallback
+  and keeps the header and footer.
+- **Print:** the download page prints as a plain document with all three OS
+  sections.
+
+### Testing and delivery
+
+- 309 unit tests; Playwright end-to-end on desktop, tablet and phone (Chromium)
+  and WebKit, 24 visual baselines, a link crawler, responsive checks at five
+  widths, and CSP checks.
+- GitHub Actions for lint, types, tests, build and E2E (Firefox and WebKit as
+  separate jobs); `vercel.json` with SPA rewrites and cache rules.
+- `npm run sync:downloads` fills real sizes and checksums from a GitHub Release.
+
+### Known gaps
+
+- **Firefox** is configured (`npm run e2e:cross`) but has not been run: it would
+  not launch in the sandboxed environment the site was built in.
+- **Visual baselines** are macOS-only; CI skips them until Linux baselines are
+  generated with the manual workflow.
+- **Checksum Copy button** is untested until real checksums exist.
+- Before launch: legal review of the draft Privacy and Terms; the Google
+  Antigravity terms question; matching version numbers between the app and its
+  changelog; verified OS minimums; confirming the `multigravity.app` domain and
+  the `multigravity/multigravity` repository, both taken from the desktop
+  configuration.
