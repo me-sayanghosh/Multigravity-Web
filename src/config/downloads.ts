@@ -1,4 +1,5 @@
 import { assetUrl, latestRelease, type Release } from './releases';
+import releaseAssets from './releaseAssets.json';
 
 export type OS = 'mac' | 'windows' | 'linux';
 export type Arch = 'arm64' | 'x64';
@@ -35,6 +36,12 @@ export const formatLabels: Record<Format, string> = {
   deb: 'Debian package (.deb)',
 };
 
+/** Shape of releaseAssets.json, written by scripts/sync-downloads.mjs. */
+export type PublishedAssets = {
+  tag: string | null;
+  assets: Record<string, { size: number; sha256: string | null }>;
+};
+
 /**
  * File names follow the artifactName patterns in the desktop app's
  * apps/desktop/electron-builder.yml, so real release assets drop in unchanged:
@@ -43,8 +50,13 @@ export const formatLabels: Record<Format, string> = {
  *   linux ${productName}-${version}-${arch}.AppImage   (x86_64 / arm64)
  *   deb   multi-gravity_${version}_${arch}.deb          (amd64 / arm64)
  */
-export function buildDownloads(release: Release = latestRelease): DownloadAsset[] {
+export function buildDownloads(
+  release: Release = latestRelease,
+  published: PublishedAssets = releaseAssets,
+): DownloadAsset[] {
   const v = release.version;
+  // Real sizes and checksums, once `npm run sync:downloads` has filled them in for this tag.
+  const known = published.tag === release.tag ? published.assets : {};
   const asset = (
     os: OS,
     arch: Arch,
@@ -60,8 +72,8 @@ export function buildDownloads(release: Release = latestRelease): DownloadAsset[
     label: `Download for ${archLabel}`,
     fileName,
     url: assetUrl(fileName, release),
-    size: null,
-    sha256: null,
+    size: known[fileName]?.size ?? null,
+    sha256: known[fileName]?.sha256 ?? null,
   });
 
   return [
