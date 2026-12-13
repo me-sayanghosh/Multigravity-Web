@@ -89,6 +89,16 @@ describe('Mobile menu', () => {
     );
   });
 
+  it('returns focus to the menu button on Escape even if a click never focused it (Safari)', async () => {
+    const user = userEvent.setup();
+    renderLayout();
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+    (document.activeElement as HTMLElement).blur();
+    expect(document.body).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus();
+  });
+
   it('closes after following a link', async () => {
     const user = userEvent.setup();
     renderLayout();

@@ -21,6 +21,7 @@ export function NavBar() {
   const menuOpen = menuOpenOn === pathname;
   const drawerId = `mobile-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { os } = usePlatform();
 
   // While the drawer is open, keep keyboard focus in the header + drawer and
@@ -28,11 +29,15 @@ export function NavBar() {
   useFocusTrap(rootRef, menuOpen);
   useScrollLock(menuOpen);
 
-  // Esc closes the mobile menu.
+  // Esc closes the mobile menu and hands focus back to its button (a click does not
+  // focus buttons in Safari, so focus would otherwise fall to the page body).
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpenOn(null);
+      if (event.key === 'Escape') {
+        setMenuOpenOn(null);
+        menuButtonRef.current?.focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
@@ -72,6 +77,7 @@ export function NavBar() {
           <DownloadCta os={os} size="sm" compact />
           <button
             type="button"
+            ref={menuButtonRef}
             className={styles.menuButton}
             aria-expanded={menuOpen}
             aria-controls={drawerId}

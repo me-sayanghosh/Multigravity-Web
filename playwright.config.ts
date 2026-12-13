@@ -50,5 +50,22 @@ export default defineConfig({
       testIgnore: '**/links.spec.ts',
       use: { ...devices['Pixel 7'], channel, viewport: { width: 390, height: 844 } },
     },
+    // Cross-browser: `npm run e2e:cross`. Screenshots are Chromium-only, since each
+    // engine anti-aliases text differently and would need its own baselines.
+    {
+      name: 'firefox',
+      testIgnore: ['**/mobile-nav.spec.ts', '**/visual.spec.ts'],
+      use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: 'webkit',
+      testIgnore: ['**/mobile-nav.spec.ts', '**/links.spec.ts', '**/visual.spec.ts'],
+      use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } },
+    },
+    {
+      name: 'webkit-iphone',
+      testIgnore: ['**/links.spec.ts', '**/visual.spec.ts'],
+      use: { ...devices['iPhone 15'] },
+    },
   ],
 });
