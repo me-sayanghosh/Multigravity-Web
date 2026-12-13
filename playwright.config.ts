@@ -27,13 +27,17 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
+  // Specs that only make sense once (the crawl) or on a phone (the drawer) are
+  // kept off the other projects here, not skipped inside the tests.
   projects: [
     {
       name: 'desktop',
+      testIgnore: '**/mobile-nav.spec.ts',
       use: { ...devices['Desktop Chrome'], channel, viewport: { width: 1440, height: 900 } },
     },
     {
       name: 'tablet',
+      testIgnore: ['**/mobile-nav.spec.ts', '**/links.spec.ts'],
       use: {
         ...devices['Desktop Chrome'],
         channel,
@@ -43,6 +47,7 @@ export default defineConfig({
     },
     {
       name: 'mobile',
+      testIgnore: '**/links.spec.ts',
       use: { ...devices['Pixel 7'], channel, viewport: { width: 390, height: 844 } },
     },
   ],

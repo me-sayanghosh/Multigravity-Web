@@ -1,10 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// Phone-only behaviour: the other projects would just repeat it.
-test.beforeEach((_fixtures, testInfo) => {
-  test.skip(testInfo.project.name !== 'mobile', 'runs in the mobile project');
-});
-
 test.describe('mobile navigation', () => {
   test('the menu starts closed and opens from its button', async ({ page }) => {
     await page.goto('/');
