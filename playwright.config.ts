@@ -37,7 +37,7 @@ export default defineConfig({
     },
     {
       name: 'tablet',
-      testIgnore: ['**/mobile-nav.spec.ts', '**/links.spec.ts'],
+      testIgnore: ['**/mobile-nav.spec.ts', '**/links.spec.ts', '**/responsive.spec.ts'],
       use: {
         ...devices['Desktop Chrome'],
         channel,
@@ -47,7 +47,7 @@ export default defineConfig({
     },
     {
       name: 'mobile',
-      testIgnore: '**/links.spec.ts',
+      testIgnore: ['**/links.spec.ts', '**/responsive.spec.ts'],
       use: { ...devices['Pixel 7'], channel, viewport: { width: 390, height: 844 } },
     },
     // Cross-browser: `npm run e2e:cross`. Screenshots are Chromium-only, since each

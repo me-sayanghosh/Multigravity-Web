@@ -6,7 +6,7 @@
 }
 
 /*
- * Reduced motion: shorten every animation and transition to near-zero.
+ * Reduced motion: make every animation and transition (and its delay) near-instant.
  * Components can still check the media query in JS (e.g. the particle canvas).
  */
 @media (prefers-reduced-motion: reduce) {
@@ -14,8 +14,11 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* Delays too: with fill-mode "both", a delayed entrance keeps its content hidden until it starts. */
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }
