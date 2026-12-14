@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
 import { Button } from '@/components/Button';
 import { DownloadCta, osIcons } from '@/components/DownloadCta';
+import { GravityMesh } from '@/components/GravityMesh';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
-import { ParticleField } from '@/components/ParticleField';
 import { TypedText } from '@/components/TypedText';
 import { osLabels, type OS } from '@/config/downloads';
 import { latestRelease } from '@/config/releases';
@@ -18,7 +18,7 @@ export function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <ParticleField />
+      <GravityMesh />
       <div className={`container ${styles.inner}`}>
         <p className={styles.lockup}>
           <Logo variant="mark" size={28} label="" />
