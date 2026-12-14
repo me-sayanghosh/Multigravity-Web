@@ -1,12 +1,27 @@
 .intro {
   padding-bottom: var(--section-gap);
+  /* How far through the statement the highlight has got, 0–1. Finishes while
+     the text is still in the middle of the screen. */
+  --fill: clamp(0, calc((var(--scroll-progress, 1) - 0.18) / 0.42), 1);
 }
 
 .statement {
   max-width: 24em;
   text-wrap: pretty;
+  /* Where each word settles; the second sentence stays a step quieter. */
+  --word-on: var(--theme-on-surface);
 }
 
 .muted {
-  color: var(--theme-on-surface-muted);
+  --word-on: var(--theme-on-surface-variant);
+}
+
+/*
+ * Each word starts in the muted text colour (which still meets contrast) and
+ * blends to its settled colour as the highlight sweeps past it.
+ */
+.word {
+  --lit: clamp(0, calc(var(--fill) * (var(--words) + 2) - var(--i)), 1);
+  color: color-mix(in srgb, var(--word-on) calc(var(--lit) * 100%), var(--theme-on-surface-muted));
+  transition: color var(--duration-fast) linear;
 }
