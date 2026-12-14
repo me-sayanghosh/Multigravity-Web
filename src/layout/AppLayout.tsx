@@ -15,7 +15,7 @@ import styles from './AppLayout.module.css';
  * Pages render inside <main id="main"> through the router <Outlet>.
  */
 export function AppLayout() {
-  const scrolled = useScrolled();
+  const scrolled = useScrolled(24);
   const { pathname } = useLocation();
   const isHome = pathname === '/';
 

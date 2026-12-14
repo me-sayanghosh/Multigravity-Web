@@ -1,11 +1,12 @@
-/* Apple MacBook-style Notch navigation bar */
+/* Apple MacBook-style Notch navbar that morphs smoothly into a floating pill on scroll */
 .bar {
-  --bezel-height: 6px;
-  --notch-height: 60px;
+  --bezel-height: 8px;
+  --pill-height: 52px;
   --notch-color: var(--palette-grey-1200);
+  --ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   width: 100%;
-  height: var(--notch-height);
+  height: calc(var(--bezel-height) + var(--pill-height));
   pointer-events: none;
 }
 
@@ -18,13 +19,22 @@
   background-color: var(--notch-color);
   color: var(--notch-color);
   pointer-events: auto;
+  transition:
+    transform 300ms var(--ease-morph),
+    opacity 220ms var(--ease-standard);
+}
+
+[data-scrolled] .bar:not([data-menu-open]) .bezel {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .bezelCorner {
   position: absolute;
   top: calc(var(--bezel-height) - 1px);
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
 }
 
@@ -37,43 +47,93 @@
   transform: scaleX(-1);
 }
 
-/* Centered Apple Notch hanging from the top bezel (concentric 26px curve around 36px CTA pill) */
+/* Constant-height Apple Notch (overlaps top bezel at rest, glides down as a Pill on scroll) */
 .notch {
   position: relative;
   z-index: 2;
   width: min(920px, calc(100% - 2 * var(--page-margin) - 88px));
-  height: var(--notch-height);
+  height: var(--pill-height);
   margin-inline: auto;
-  padding: var(--bezel-height) 0 2px;
-  border-bottom-left-radius: 26px;
-  border-bottom-right-radius: 26px;
-  background-color: var(--notch-color);
+  border-radius: 0px 0px 26px 26px;
+  transform: translateY(6px);
+  background-color: rgba(var(--palette-grey-1200-rgb), 1);
   color: var(--notch-color);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px transparent,
+    0 0 0 0 rgba(15, 23, 42, 0);
   pointer-events: auto;
+  will-change: transform, border-radius;
+  transition:
+    width 420ms var(--ease-morph),
+    border-radius 420ms var(--ease-morph),
+    transform 420ms var(--ease-morph),
+    background-color 320ms var(--ease-standard),
+    box-shadow 420ms var(--ease-morph);
 }
 
-[data-scrolled] .notch {
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+/* Fill the 2px overlap seam cleanly behind the rounded top corners only while docked as Notch */
+.notch::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0 auto;
+  height: 8px;
+  background-color: var(--notch-color);
+  pointer-events: none;
+  transition: opacity 140ms var(--ease-standard);
+}
+
+[data-scrolled] .bar:not([data-menu-open]) .notch {
+  width: min(820px, calc(100% - 2 * var(--page-margin) - 48px));
+  border-radius: 26px;
+  transform: translateY(14px);
+  background-color: rgba(var(--palette-grey-1200-rgb), 0.88);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  backdrop-filter: saturate(190%) blur(24px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 16px 40px -12px rgba(15, 23, 42, 0.36);
+}
+
+[data-scrolled] .bar:not([data-menu-open]) .notch::before {
+  opacity: 0;
 }
 
 /* Concave Apple-notch shoulder fillets blending notch walls seamlessly into top bezel */
 .ear {
   position: absolute;
-  top: calc(var(--bezel-height) - 1px);
+  top: 1px;
   width: 24px;
   height: 24px;
   color: var(--notch-color);
   pointer-events: none;
+  transform-origin: top left;
+  transition:
+    opacity 140ms var(--ease-standard),
+    transform 220ms var(--ease-morph);
 }
 
 .earLeft {
   right: calc(100% - 1px);
+  transform-origin: top right;
   transform: scaleX(-1);
 }
 
 .earRight {
   left: calc(100% - 1px);
+}
+
+[data-scrolled] .bar:not([data-menu-open]) .ear {
+  opacity: 0;
+}
+
+[data-scrolled] .bar:not([data-menu-open]) .earLeft {
+  transform: scaleX(-1) scale(0.65);
+}
+
+[data-scrolled] .bar:not([data-menu-open]) .earRight {
+  transform: scale(0.65);
 }
 
 .inner {
@@ -82,7 +142,7 @@
   align-items: center;
   gap: var(--space-md);
   height: 100%;
-  padding-inline: 22px 10px;
+  padding-inline: 20px 8px;
 }
 
 .brand {
@@ -225,6 +285,10 @@
     width: calc(100% - 2 * var(--page-margin));
   }
 
+  [data-scrolled] .bar:not([data-menu-open]) .notch {
+    width: calc(100% - 2 * var(--page-margin) - 32px);
+  }
+
   .inner {
     grid-template-columns: auto auto;
     justify-content: space-between;
@@ -253,12 +317,25 @@
   .notch {
     width: 100%;
     height: var(--nav-height);
-    padding: 0;
-    border-radius: 0 0 18px 18px;
+    transform: translateY(0);
+    border-radius: 0px 0px 18px 18px;
+  }
+
+  .notch::before {
+    display: none;
+  }
+
+  [data-scrolled] .bar:not([data-menu-open]) .notch {
+    width: calc(100% - 24px);
+    height: 50px;
+    border-radius: 25px;
+    transform: translateY(10px);
   }
 
   .bar[data-menu-open] .notch {
+    width: 100%;
     border-radius: 0;
+    transform: translateY(0);
   }
 
   .ear {
@@ -267,6 +344,19 @@
 
   .inner {
     padding-inline: var(--page-margin) calc(var(--page-margin) - 6px);
+  }
+
+  [data-scrolled] .bar:not([data-menu-open]) .inner {
+    padding-inline: 16px 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bezel,
+  .notch,
+  .ear,
+  .inner {
+    transition: none;
   }
 }
 

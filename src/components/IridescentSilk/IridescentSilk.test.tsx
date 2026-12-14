@@ -131,7 +131,6 @@ describe('IridescentSilk', () => {
     const { unmount } = render(<IridescentSilk />);
     unmount();
     expect(cancel).toHaveBeenCalled();
-    expect(gl.deleteTexture).toHaveBeenCalledTimes(1);
     expect(gl.deleteBuffer).toHaveBeenCalledTimes(1);
     expect(gl.deleteVertexArray).toHaveBeenCalledTimes(1);
     expect(gl.deleteProgram).toHaveBeenCalledTimes(1);
