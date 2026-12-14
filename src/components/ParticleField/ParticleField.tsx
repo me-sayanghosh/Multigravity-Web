@@ -71,14 +71,24 @@ export function ParticleField({ className }: ParticleFieldProps) {
       if (reducedMotion.matches) draw(0);
     };
 
+    // Each particle is a short dash pointing along its velocity, so the field
+    // reads as streaks of motion; it stretches a little as it speeds up.
     const draw = (time: number) => {
       context.clearRect(0, 0, size.width, size.height);
+      context.lineCap = 'round';
       for (const p of particles) {
+        const speed = Math.hypot(p.vx, p.vy);
+        // At rest (reduced motion, first frame) fall back to the seed angle.
+        const ux = speed > 0.01 ? p.vx / speed : Math.cos(p.seed);
+        const uy = speed > 0.01 ? p.vy / speed : Math.sin(p.seed);
+        const half = p.radius * (1.4 + Math.min(speed / 40, 2.2));
         context.globalAlpha = p.alpha * (0.75 + 0.25 * Math.sin(time * 1.3 + p.seed));
-        context.fillStyle = colors[p.color] ?? colors[0]!;
+        context.strokeStyle = colors[p.color] ?? colors[0]!;
+        context.lineWidth = Math.max(1, p.radius * 0.9);
         context.beginPath();
-        context.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        context.fill();
+        context.moveTo(p.x - ux * half, p.y - uy * half);
+        context.lineTo(p.x + ux * half, p.y + uy * half);
+        context.stroke();
       }
       context.globalAlpha = 1;
     };

@@ -84,8 +84,8 @@
 }
 
 /*
- * Entrance: the headline's words rise in one after another, then the rest of
- * the hero fades up. Global reduced-motion rules shorten these to nothing, and
+ * Entrance: the logo lockup rises, the headline types itself out (TypedText),
+ * then the rest of the hero fades up as the typing finishes. Global reduced-motion rules shorten these to nothing, and
  * fill-mode "both" leaves everything visible at the end.
  */
 @keyframes rise {
@@ -101,12 +101,6 @@
   }
 }
 
-.word {
-  display: inline-block;
-  animation: rise 900ms var(--ease-out-expo) both;
-  animation-delay: calc(120ms + var(--i) * 70ms);
-}
-
 .lockup,
 .lead,
 .actions,
@@ -119,13 +113,13 @@
 }
 
 .lead {
-  animation-delay: 520ms;
+  animation-delay: 1500ms;
 }
 
 .actions {
-  animation-delay: 620ms;
+  animation-delay: 1650ms;
 }
 
 .platforms {
-  animation-delay: 720ms;
+  animation-delay: 1800ms;
 }

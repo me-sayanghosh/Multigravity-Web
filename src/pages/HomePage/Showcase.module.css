@@ -4,7 +4,18 @@
   padding-bottom: var(--section-gap);
 }
 
+/*
+ * Scroll-linked entrance: the frame starts a little smaller and tilted back,
+ * and settles to full size by the time it is in the upper part of the screen.
+ * --scroll-progress comes from useScrollProgress (1 = settled, also the
+ * value with reduced motion or before JS runs).
+ */
 .frame {
+  --enter: clamp(0, calc(var(--scroll-progress, 1) / 0.32), 1);
+  transform: perspective(1600px) rotateX(calc((1 - var(--enter)) * 14deg))
+    scale(calc(0.86 + 0.14 * var(--enter)));
+  transform-origin: 50% 0;
+  will-change: transform;
   box-shadow:
     0 1px 2px rgba(15, 23, 42, 0.06),
     0 24px 64px -24px rgba(15, 23, 42, 0.35);

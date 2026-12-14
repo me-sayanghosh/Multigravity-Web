@@ -2,19 +2,22 @@ import { render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ParticleField } from './ParticleField';
 
-/** Minimal 2D context that records how many dots were drawn. */
+/** Minimal 2D context that records how many dashes were drawn. */
 function fakeContext() {
   return {
-    arcs: 0,
+    strokes: 0,
     setTransform: vi.fn(),
     clearRect: vi.fn(),
     beginPath: vi.fn(),
-    fill: vi.fn(),
-    arc(this: { arcs: number }) {
-      this.arcs += 1;
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+    stroke(this: { strokes: number }) {
+      this.strokes += 1;
     },
     globalAlpha: 1,
-    fillStyle: '',
+    strokeStyle: '',
+    lineWidth: 1,
+    lineCap: 'butt',
   };
 }
 
@@ -73,6 +76,6 @@ describe('ParticleField', () => {
     const { context, raf } = stubBrowser(true);
     render(<ParticleField />);
     expect(raf).not.toHaveBeenCalled();
-    expect(context.arcs).toBeGreaterThan(0);
+    expect(context.strokes).toBeGreaterThan(0);
   });
 });

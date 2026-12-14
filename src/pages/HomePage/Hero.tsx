@@ -1,10 +1,10 @@
-import { Fragment, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { Button } from '@/components/Button';
 import { DownloadCta, osIcons } from '@/components/DownloadCta';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { ParticleField } from '@/components/ParticleField';
+import { TypedText } from '@/components/TypedText';
 import { osLabels, type OS } from '@/config/downloads';
 import { latestRelease } from '@/config/releases';
 import { site } from '@/config/site';
@@ -25,14 +25,7 @@ export function Hero() {
           <span>{site.name}</span>
         </p>
         <h1 id="hero-title" className={`t-landing ${styles.title}`}>
-          {site.tagline.split(' ').map((word, index, words) => (
-            <Fragment key={index}>
-              <span className={styles.word} style={{ '--i': index } as CSSProperties}>
-                {word}
-              </span>
-              {index < words.length - 1 && ' '}
-            </Fragment>
-          ))}
+          <TypedText text={site.tagline} startDelay={450} />
         </h1>
         <p className={`t-xl ${styles.lead}`}>
           Run Antigravity agents across all of your own accounts in parallel, each in its own

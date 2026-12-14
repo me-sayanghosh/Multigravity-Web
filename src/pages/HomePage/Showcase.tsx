@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { screenshots } from '@/assets/screenshots';
 import { Icon } from '@/components/Icon';
 import { MediaFrame } from '@/components/MediaFrame';
 import { Screenshot } from '@/components/Screenshot';
 import { STEP_MS, tour } from '@/content/tour';
+import { useScrollProgress } from '@/hooks/useScrollProgress';
 import styles from './Showcase.module.css';
 
 /**
@@ -14,6 +15,9 @@ import styles from './Showcase.module.css';
 export function Showcase() {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  // Drives the frame's grow-in as it scrolls up from under the hero.
+  useScrollProgress(sectionRef);
 
   useEffect(() => {
     if (!playing) return;
@@ -26,7 +30,7 @@ export function Showcase() {
   const step = tour[index]!;
 
   return (
-    <section className={styles.showcase} aria-labelledby="showcase-title">
+    <section ref={sectionRef} className={styles.showcase} aria-labelledby="showcase-title">
       <div className="container">
         <h2 id="showcase-title" className="visually-hidden">
           See MultiGravity in action
