@@ -57,9 +57,7 @@ function stubBrowser(reduced: boolean) {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
     gl as unknown as WebGL2RenderingContext,
   );
-  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
-    new DOMRect(0, 0, 800, 600),
-  );
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 800, 600));
   vi.stubGlobal(
     'matchMedia',
     vi.fn((query: string) => ({
