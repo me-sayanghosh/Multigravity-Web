@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Button } from '@/components/Button';
 import { DownloadCta, osIcons } from '@/components/DownloadCta';
-import { GravityMesh } from '@/components/GravityMesh';
+import { IridescentSilk } from '@/components/IridescentSilk';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { TypedText } from '@/components/TypedText';
@@ -18,7 +18,7 @@ export function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <GravityMesh />
+      <IridescentSilk />
       <div className={`container ${styles.inner}`}>
         <p className={styles.lockup}>
           <Logo variant="mark" size={28} label="" />

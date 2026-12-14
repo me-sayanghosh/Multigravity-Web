@@ -5,14 +5,35 @@
       <stop offset="0%" stop-color="#0f172a" />
       <stop offset="100%" stop-color="#1e293b" />
     </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="mg-outer" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#38bdf8" />
       <stop offset="100%" stop-color="#818cf8" />
     </linearGradient>
+    <linearGradient id="mg-inner" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="mg-core" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </linearGradient>
+    <linearGradient id="mg-sat" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)" />
-  <circle cx="172" cy="186" r="56" fill="url(#accent)" />
-  <circle cx="340" cy="186" r="56" fill="#34d399" />
-  <circle cx="172" cy="336" r="56" fill="#fbbf24" />
-  <circle cx="340" cy="336" r="56" fill="#f472b6" />
+  <g transform="translate(76, 76) scale(3.2143)">
+    <path
+      d="M 43.56 15.00 A 45 45 0 1 0 97.00 68.44 A 40 40 0 1 1 43.56 15.00 Z"
+      fill="url(#mg-outer)"
+    />
+    <path
+      d="M 62.02 19.52 A 29.5 29.5 0 1 0 92.48 49.98 A 24.5 24.5 0 1 1 62.02 19.52 Z"
+      fill="url(#mg-inner)"
+      transform="rotate(-12 61 51)"
+    />
+    <circle cx="70" cy="42" r="11.5" fill="url(#mg-core)" />
+    <circle cx="89" cy="23" r="8" fill="url(#mg-sat)" />
+  </g>
 </svg>

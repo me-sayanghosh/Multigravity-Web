@@ -13,31 +13,31 @@
   overflow: visible;
 }
 
-.orb {
+.body {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform var(--duration-normal) var(--ease-out-cubic);
 }
 
-/* Orbs drift apart slightly when the logo (or a link around it) is hovered. */
-:is(a, button):hover .orb:nth-child(2),
-.logo:hover .orb:nth-child(2) {
-  transform: translate(-6%, -6%);
+/* Subtle orbital precession and ascending lift when the logo (or a link around it) is hovered. */
+:is(a, button):hover .orbitOuter,
+.logo:hover .orbitOuter {
+  transform: translate(-2%, 2%);
 }
 
-:is(a, button):hover .orb:nth-child(3),
-.logo:hover .orb:nth-child(3) {
+:is(a, button):hover .orbitInner,
+.logo:hover .orbitInner {
+  transform: translate(2%, -2%);
+}
+
+:is(a, button):hover .core,
+.logo:hover .core {
+  transform: scale(1.06);
+}
+
+:is(a, button):hover .satellite,
+.logo:hover .satellite {
   transform: translate(6%, -6%);
-}
-
-:is(a, button):hover .orb:nth-child(4),
-.logo:hover .orb:nth-child(4) {
-  transform: translate(-6%, 6%);
-}
-
-:is(a, button):hover .orb:nth-child(5),
-.logo:hover .orb:nth-child(5) {
-  transform: translate(6%, 6%);
 }
 
 .wordmark {
