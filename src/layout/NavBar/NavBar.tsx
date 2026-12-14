@@ -47,11 +47,11 @@ export function NavBar() {
     <div ref={rootRef} className={styles.bar} data-menu-open={menuOpen || undefined}>
       <div className={styles.bezel} aria-hidden="true">
         <NotchCorner className={`${styles.bezelCorner} ${styles.bezelLeft}`} />
-        <NotchCorner className={`${styles.bezelCorner} ${styles.bezelRight}`} />
+        <NotchCorner side="right" className={`${styles.bezelCorner} ${styles.bezelRight}`} />
       </div>
 
       <div className={styles.notch} data-theme="inverse">
-        <NotchCorner className={`${styles.ear} ${styles.earLeft}`} />
+        <NotchCorner side="right" className={`${styles.ear} ${styles.earLeft}`} />
         <NotchCorner className={`${styles.ear} ${styles.earRight}`} />
         <div className={styles.inner}>
           <Link to="/" className={styles.brand} aria-label={`${site.name} home`}>
@@ -103,7 +103,14 @@ export function NavBar() {
   );
 }
 
-function NotchCorner({ className }: { className?: string }) {
+function NotchCorner({
+  className,
+  side = 'left',
+}: {
+  className?: string;
+  /** "left" fills top-left (for viewport top-left corner and notch right shoulder); "right" fills top-right. */
+  side?: 'left' | 'right';
+}) {
   return (
     <svg
       className={className}
@@ -113,7 +120,14 @@ function NotchCorner({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M0 0H24C10.745 0 0 10.745 0 24V0Z" fill="currentColor" />
+      <path
+        d={
+          side === 'left'
+            ? 'M0 0H24C10.745 0 0 10.745 0 24V0Z'
+            : 'M24 0H0C13.255 0 24 10.745 24 24V0Z'
+        }
+        fill="currentColor"
+      />
     </svg>
   );
 }

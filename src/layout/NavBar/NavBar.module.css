@@ -44,7 +44,6 @@
 
 .bezelRight {
   right: 0;
-  transform: scaleX(-1);
 }
 
 /* Constant-height Apple Notch (overlaps top bezel at rest, glides down as a Pill on scroll) */
@@ -117,7 +116,6 @@
 .earLeft {
   right: calc(100% - 1px);
   transform-origin: top right;
-  transform: scaleX(-1);
 }
 
 .earRight {
@@ -126,13 +124,6 @@
 
 [data-scrolled] .bar:not([data-menu-open]) .ear {
   opacity: 0;
-}
-
-[data-scrolled] .bar:not([data-menu-open]) .earLeft {
-  transform: scaleX(-1) scale(0.65);
-}
-
-[data-scrolled] .bar:not([data-menu-open]) .earRight {
   transform: scale(0.65);
 }
 
