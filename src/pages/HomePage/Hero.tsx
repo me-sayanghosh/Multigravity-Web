@@ -5,6 +5,7 @@ import { IridescentSilk } from '@/components/IridescentSilk';
 import { Icon } from '@/components/Icon';
 import { Logo } from '@/components/Logo';
 import { TypedText } from '@/components/TypedText';
+import { AnnouncementBar } from '@/layout/AnnouncementBar';
 import { osLabels, type OS } from '@/config/downloads';
 import { latestRelease } from '@/config/releases';
 import { site } from '@/config/site';
@@ -20,6 +21,9 @@ export function Hero() {
     <section className={styles.hero} aria-labelledby="hero-title">
       <IridescentSilk />
       <div className={`container ${styles.inner}`}>
+        <div className={styles.announcementSlot}>
+          <AnnouncementBar variant="pill" />
+        </div>
         <p className={styles.lockup}>
           <Logo variant="mark" size={28} label="" />
           <span>{site.name}</span>

@@ -45,52 +45,76 @@ export function NavBar() {
 
   return (
     <div ref={rootRef} className={styles.bar} data-menu-open={menuOpen || undefined}>
-      <div className={`container ${styles.inner}`}>
-        <Link to="/" className={styles.brand} aria-label={`${site.name} home`}>
-          <Logo label="" size={22} />
-        </Link>
+      <div className={styles.bezel} aria-hidden="true">
+        <NotchCorner className={`${styles.bezelCorner} ${styles.bezelLeft}`} />
+        <NotchCorner className={`${styles.bezelCorner} ${styles.bezelRight}`} />
+      </div>
 
-        <nav aria-label="Main" className={styles.nav}>
-          <ul role="list" className={styles.links}>
-            {mainNav.map((item) =>
-              isNavGroup(item) ? (
-                <NavDropdown key={item.label} group={item} />
-              ) : (
-                <li key={item.label}>
-                  <TopLink link={item} />
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
+      <div className={styles.notch} data-theme="inverse">
+        <NotchCorner className={`${styles.ear} ${styles.earLeft}`} />
+        <NotchCorner className={`${styles.ear} ${styles.earRight}`} />
+        <div className={styles.inner}>
+          <Link to="/" className={styles.brand} aria-label={`${site.name} home`}>
+            <Logo label="" size={21} className={styles.logo} />
+          </Link>
 
-        <div className={styles.actions}>
-          <a
-            href={site.links.github}
-            className={styles.iconLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="github" size={20} />
-            <span className="visually-hidden">GitHub (opens in a new tab)</span>
-          </a>
-          <DownloadCta os={os} size="sm" compact />
-          <button
-            type="button"
-            ref={menuButtonRef}
-            className={styles.menuButton}
-            aria-expanded={menuOpen}
-            aria-controls={drawerId}
-            onClick={() => setMenuOpenOn(menuOpen ? null : pathname)}
-          >
-            <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
-            <span className="visually-hidden">{menuOpen ? 'Close menu' : 'Open menu'}</span>
-          </button>
+          <nav aria-label="Main" className={styles.nav}>
+            <ul role="list" className={styles.links}>
+              {mainNav.map((item) =>
+                isNavGroup(item) ? (
+                  <NavDropdown key={item.label} group={item} />
+                ) : (
+                  <li key={item.label}>
+                    <TopLink link={item} />
+                  </li>
+                ),
+              )}
+            </ul>
+          </nav>
+
+          <div className={styles.actions}>
+            <a
+              href={site.links.github}
+              className={styles.iconLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" size={19} />
+              <span className="visually-hidden">GitHub (opens in a new tab)</span>
+            </a>
+            <DownloadCta os={os} size="sm" compact />
+            <button
+              type="button"
+              ref={menuButtonRef}
+              className={styles.menuButton}
+              aria-expanded={menuOpen}
+              aria-controls={drawerId}
+              onClick={() => setMenuOpenOn(menuOpen ? null : pathname)}
+            >
+              <Icon name={menuOpen ? 'close' : 'menu'} size={22} />
+              <span className="visually-hidden">{menuOpen ? 'Close menu' : 'Open menu'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <MobileNav id={drawerId} open={menuOpen} onNavigate={() => setMenuOpenOn(null)} />
     </div>
+  );
+}
+
+function NotchCorner({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M0 0H24C10.745 0 0 10.745 0 24V0Z" fill="currentColor" />
+    </svg>
   );
 }
 

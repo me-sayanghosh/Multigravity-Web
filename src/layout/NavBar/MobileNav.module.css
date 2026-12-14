@@ -1,14 +1,17 @@
-/* Fills the viewport under the sticky header. */
+/* Fills the viewport behind the Apple notch header when opened. */
 .drawer {
   position: fixed;
-  inset: var(--nav-height) 0 0;
-  z-index: 99;
+  inset: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
-  padding: var(--space-lg) var(--page-margin) calc(var(--space-lg) + env(safe-area-inset-bottom));
-  background-color: var(--theme-surface);
-  border-top: 1px solid var(--theme-outline-variant);
+  padding: calc(var(--nav-height) + var(--space-xl)) var(--page-margin)
+    calc(var(--space-lg) + env(safe-area-inset-bottom));
+  background: rgba(var(--palette-grey-0-rgb), 0.96);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  pointer-events: auto;
   overflow-y: auto;
   overscroll-behavior: contain;
   animation: drawer-in var(--duration-normal) var(--ease-out-expo);

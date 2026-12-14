@@ -1,11 +1,18 @@
-/* Full-height opening section. The particle field sits behind .inner. */
+/* Full-height opening section extending seamlessly under the translucent Apple navbar. */
 .hero {
   position: relative;
   display: grid;
   align-items: center;
-  min-height: min(calc(100svh - 52px), 880px);
-  padding-block: var(--space-4xl) var(--space-3xl);
+  min-height: min(100svh, 900px);
+  padding-block: calc(var(--nav-height) + var(--space-2xl)) var(--space-3xl);
   overflow: hidden;
+}
+
+.announcementSlot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: var(--space-lg);
 }
 
 .inner {

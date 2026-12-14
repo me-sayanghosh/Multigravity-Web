@@ -26,8 +26,10 @@ function rememberDismissed(id: string): void {
 /** One-line announcement with a "New" badge, a link, and a dismiss button that is remembered. */
 export function AnnouncementBar({
   announcement = defaultAnnouncement,
+  variant = 'bar',
 }: {
   announcement?: Announcement | null;
+  variant?: 'bar' | 'pill';
 }) {
   const [dismissed, setDismissed] = useState(() =>
     announcement ? isDismissed(announcement.id) : true,
@@ -39,6 +41,27 @@ export function AnnouncementBar({
     rememberDismissed(announcement.id);
     setDismissed(true);
   };
+
+  if (variant === 'pill') {
+    return (
+      <aside className={`${styles.pillAside} no-print`} aria-label="Announcement">
+        <div className={styles.pill}>
+          <Link to={announcement.href} className={styles.pillLink}>
+            <Badge>{announcement.badge}</Badge>
+            <span className={styles.text}>{announcement.text}</span>
+            <span className={styles.cta}>
+              {announcement.linkLabel}
+              <Icon name="arrow-right" size={14} />
+            </span>
+          </Link>
+          <button type="button" className={styles.pillDismiss} onClick={dismiss}>
+            <Icon name="close" size={14} />
+            <span className="visually-hidden">Dismiss announcement</span>
+          </button>
+        </div>
+      </aside>
+    );
+  }
 
   return (
     <aside className={`${styles.bar} no-print`} aria-label="Announcement">

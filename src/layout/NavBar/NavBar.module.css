@@ -1,28 +1,108 @@
+/* Apple MacBook-style Notch navigation bar */
 .bar {
+  --bezel-height: 6px;
+  --notch-height: 60px;
+  --notch-color: var(--palette-grey-1200);
+  position: relative;
   width: 100%;
-  height: var(--nav-height);
+  height: var(--notch-height);
+  pointer-events: none;
+}
+
+/* Top hardware bezel rail + rounded top-left / top-right screen corners */
+.bezel {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: var(--bezel-height);
+  background-color: var(--notch-color);
+  color: var(--notch-color);
+  pointer-events: auto;
+}
+
+.bezelCorner {
+  position: absolute;
+  top: calc(var(--bezel-height) - 1px);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.bezelLeft {
+  left: 0;
+}
+
+.bezelRight {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* Centered Apple Notch hanging from the top bezel (concentric 26px curve around 36px CTA pill) */
+.notch {
+  position: relative;
+  z-index: 2;
+  width: min(920px, calc(100% - 2 * var(--page-margin) - 88px));
+  height: var(--notch-height);
+  margin-inline: auto;
+  padding: var(--bezel-height) 0 2px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  background-color: var(--notch-color);
+  color: var(--notch-color);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  pointer-events: auto;
+}
+
+[data-scrolled] .notch {
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Concave Apple-notch shoulder fillets blending notch walls seamlessly into top bezel */
+.ear {
+  position: absolute;
+  top: calc(var(--bezel-height) - 1px);
+  width: 24px;
+  height: 24px;
+  color: var(--notch-color);
+  pointer-events: none;
+}
+
+.earLeft {
+  right: calc(100% - 1px);
+  transform: scaleX(-1);
+}
+
+.earRight {
+  left: calc(100% - 1px);
 }
 
 .inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: var(--space-lg);
+  gap: var(--space-md);
   height: 100%;
+  padding-inline: 22px 10px;
 }
 
 .brand {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   height: 36px;
   padding-inline: var(--space-xs);
   margin-inline-start: calc(var(--space-xs) * -1);
-  border-radius: var(--shape-corner-sm);
+  border-radius: var(--shape-corner-rounded);
   color: var(--theme-on-surface);
   text-decoration: none;
 }
 
+.logo {
+  color: var(--theme-on-surface);
+}
+
 .nav {
-  flex: 1;
+  justify-self: center;
   min-width: 0;
 }
 
@@ -35,13 +115,14 @@
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  height: 36px;
-  padding-inline: 12px;
+  gap: 3px;
+  height: 34px;
+  padding-inline: 14px;
   border-radius: var(--shape-corner-rounded);
   color: var(--theme-on-surface-variant);
-  font-size: var(--cta-size);
-  font-weight: var(--font-weight-regular);
+  font-size: var(--sm-size);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.005em;
   text-decoration: none;
   white-space: nowrap;
   transition:
@@ -50,13 +131,20 @@
 }
 
 .link :where(svg) {
-  transition: transform var(--duration-normal) var(--ease-out-cubic);
+  opacity: 0.72;
+  transition:
+    transform var(--duration-normal) var(--ease-out-cubic),
+    opacity var(--duration-fast) var(--ease-standard);
 }
 
 @media (hover: hover) {
   .link:hover {
     color: var(--theme-on-surface);
-    background-color: var(--theme-surface-container-high);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .link:hover :where(svg) {
+    opacity: 1;
   }
 }
 
@@ -67,10 +155,11 @@
 }
 
 .link[aria-expanded='true'] {
-  background-color: var(--theme-surface-container-high);
+  background-color: rgba(255, 255, 255, 0.13);
 }
 
 .link[aria-expanded='true'] :where(svg) {
+  opacity: 1;
   transform: rotate(180deg);
 }
 
@@ -82,18 +171,18 @@
 }
 
 .actions {
+  justify-self: end;
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  margin-inline-start: auto;
+  gap: 6px;
 }
 
 .iconLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--shape-corner-rounded);
   color: var(--theme-on-surface-variant);
   transition:
@@ -104,7 +193,7 @@
 @media (hover: hover) {
   .iconLink:hover {
     color: var(--theme-on-surface);
-    background-color: var(--theme-surface-container-high);
+    background-color: rgba(255, 255, 255, 0.1);
   }
 }
 
@@ -113,11 +202,17 @@
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-inline-end: -8px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--shape-corner-rounded);
   color: var(--theme-on-surface);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .menuButton:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .menuButton:focus-visible {
@@ -126,8 +221,22 @@
 }
 
 @media (max-width: 1024px) {
+  .notch {
+    width: calc(100% - 2 * var(--page-margin));
+  }
+
+  .inner {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    padding-inline: 20px 8px;
+  }
+
   .nav,
   .iconLink {
+    display: none;
+  }
+
+  .bar[data-menu-open] .actions > a {
     display: none;
   }
 
@@ -136,24 +245,51 @@
   }
 }
 
-/* Dropdown */
+@media (max-width: 640px) {
+  .bezel {
+    display: none;
+  }
+
+  .notch {
+    width: 100%;
+    height: var(--nav-height);
+    padding: 0;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .bar[data-menu-open] .notch {
+    border-radius: 0;
+  }
+
+  .ear {
+    display: none;
+  }
+
+  .inner {
+    padding-inline: var(--page-margin) calc(var(--page-margin) - 6px);
+  }
+}
+
+/* Frosted Dark Notch Dropdown Panel */
 .dropdown {
   position: relative;
 }
 
 .panel {
   position: absolute;
-  top: calc(100% + 8px);
-  left: -8px;
+  top: calc(100% + 10px);
+  left: -12px;
   z-index: 10;
-  min-width: 300px;
-  padding: var(--space-sm);
-  border: 1px solid var(--theme-outline-variant);
-  border-radius: var(--shape-corner-lg);
-  background-color: var(--theme-surface);
+  min-width: 392px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(var(--palette-grey-1200-rgb), 0.94);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
   box-shadow:
-    0 1px 2px rgba(var(--palette-grey-1200-rgb), 0.04),
-    0 12px 32px -8px rgba(var(--palette-grey-1200-rgb), 0.16);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 44px -12px rgba(15, 23, 42, 0.44);
   transform-origin: top left;
   animation: panel-in var(--duration-normal) var(--ease-out-expo);
 }
@@ -162,8 +298,8 @@
 .panel::before {
   content: '';
   position: absolute;
-  inset: -12px 0 auto;
-  height: 12px;
+  inset: -14px 0 auto;
+  height: 14px;
 }
 
 .panel[hidden] {
@@ -187,7 +323,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 10px 14px;
-  border-radius: var(--shape-corner-md);
+  border-radius: 12px;
   color: var(--theme-on-surface);
   text-decoration: none;
   transition: background-color var(--duration-fast) var(--ease-standard);
@@ -195,7 +331,7 @@
 
 .panelLink:hover,
 .panelLink:focus-visible {
-  background-color: var(--theme-surface-container-high);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .panelLink:focus-visible {
@@ -215,4 +351,5 @@
   color: var(--theme-on-surface-variant);
   font-size: var(--sm-size);
   line-height: var(--sm-line-height);
+  white-space: nowrap;
 }
