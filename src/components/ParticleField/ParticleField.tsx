@@ -39,6 +39,8 @@ export function ParticleField({ className }: ParticleFieldProps) {
     );
     let particles: Particle[] = [];
     let pointer: Pointer = null;
+    // Where the needles point while their focus fades after the pointer leaves.
+    let lastPointer: NonNullable<Pointer> = { x: 0, y: 0 };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     // The canvas ignores pointer events (content sits on top of it), so track
@@ -50,6 +52,7 @@ export function ParticleField({ className }: ParticleFieldProps) {
       const y = event.clientY - rect.top;
       const inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
       pointer = inside ? { x, y } : null;
+      if (pointer) lastPointer = pointer;
     };
     const onPointerLeave = () => {
       pointer = null;
@@ -72,19 +75,34 @@ export function ParticleField({ className }: ParticleFieldProps) {
     };
 
     // Each particle is a short dash pointing along its velocity, so the field
-    // reads as streaks of motion; it stretches a little as it speeds up.
+    // reads as streaks of motion. Near the pointer the dashes turn like compass
+    // needles to point at it, growing longer and brighter as they do.
     const draw = (time: number) => {
       context.clearRect(0, 0, size.width, size.height);
       context.lineCap = 'round';
       for (const p of particles) {
         const speed = Math.hypot(p.vx, p.vy);
         // At rest (reduced motion, first frame) fall back to the seed angle.
-        const ux = speed > 0.01 ? p.vx / speed : Math.cos(p.seed);
-        const uy = speed > 0.01 ? p.vy / speed : Math.sin(p.seed);
-        const half = p.radius * (1.4 + Math.min(speed / 40, 2.2));
-        context.globalAlpha = p.alpha * (0.75 + 0.25 * Math.sin(time * 1.3 + p.seed));
+        let ux = speed > 0.01 ? p.vx / speed : Math.cos(p.seed);
+        let uy = speed > 0.01 ? p.vy / speed : Math.sin(p.seed);
+        if (p.focus > 0.001) {
+          const dx = lastPointer.x - p.x;
+          const dy = lastPointer.y - p.y;
+          const d = Math.hypot(dx, dy) || 1;
+          // Needles have no head, so take whichever of ±radial is nearer
+          // the current heading: they swing the short way round.
+          const sign = ux * dx + uy * dy >= 0 ? 1 : -1;
+          ux += ((sign * dx) / d - ux) * p.focus;
+          uy += ((sign * dy) / d - uy) * p.focus;
+          const length = Math.hypot(ux, uy) || 1;
+          ux /= length;
+          uy /= length;
+        }
+        const half = p.radius * (1.4 + Math.min(speed / 40, 2.2) + p.focus * 3);
+        const twinkle = 0.75 + 0.25 * Math.sin(time * 1.3 + p.seed);
+        context.globalAlpha = Math.min(1, p.alpha * twinkle + p.focus * 0.35);
         context.strokeStyle = colors[p.color] ?? colors[0]!;
-        context.lineWidth = Math.max(1, p.radius * 0.9);
+        context.lineWidth = Math.max(1, p.radius * (0.9 + p.focus * 0.4));
         context.beginPath();
         context.moveTo(p.x - ux * half, p.y - uy * half);
         context.lineTo(p.x + ux * half, p.y + uy * half);

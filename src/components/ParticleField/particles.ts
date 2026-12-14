@@ -14,6 +14,11 @@ export type Particle = {
   alpha: number;
   /** Per-particle phase, used for a gentle twinkle so neighbours differ. */
   seed: number;
+  /**
+   * How strongly the pointer holds this particle's attention, 0–1. Eases in
+   * and out over time, so needles turn smoothly rather than snapping.
+   */
+  focus: number;
 };
 
 export type Bounds = { width: number; height: number };
@@ -21,14 +26,12 @@ export type Bounds = { width: number; height: number };
 /** Pointer position in CSS px relative to the canvas, or null when it is away. */
 export type Pointer = { x: number; y: number } | null;
 
-/** Particles within this distance of the pointer feel its pull. */
-export const GRAVITY_RADIUS = 320;
-/** Inside this distance the pull turns into a push, so particles ring the cursor. */
-export const CORE_RADIUS = 56;
-const PULL = 1_500;
-const PUSH = 2_400;
-/** Sideways component that turns the pull into an orbit. */
-const SWIRL = 0.55;
+/** Particles within this distance of the pointer turn to face it. */
+export const INFLUENCE_RADIUS = 260;
+/** A soft outward push, so the field parts around the cursor without forming a ring. */
+const PUSH = 420;
+/** How quickly focus follows the pointer (per second). */
+const FOCUS_RATE = 6;
 
 /** One particle per this many square CSS pixels, so density is constant across screens. */
 export const AREA_PER_PARTICLE = 5_000;
@@ -57,6 +60,7 @@ export function createParticles(
     color: Math.floor(random() * colorCount),
     alpha: 0.35 + random() * 0.55,
     seed: random() * Math.PI * 2,
+    focus: 0,
   }));
 }
 
@@ -98,8 +102,11 @@ export function stepParticles(
   pointer: Pointer = null,
 ): void {
   const ease = 1 - Math.exp(-DAMPING * dt);
+  const focusEase = 1 - Math.exp(-FOCUS_RATE * dt);
   for (const p of particles) {
-    if (pointer) applyGravity(p, pointer, dt);
+    const target = pointer ? influence(p, pointer) : 0;
+    p.focus += (target - p.focus) * focusEase;
+    if (pointer) applyRepel(p, pointer, dt);
     const [targetVx, targetVy] = flowVelocity(p.x, p.y, t);
     p.vx += (targetVx - p.vx) * ease;
     p.vy += (targetVy - p.vy) * ease;
@@ -108,23 +115,25 @@ export function stepParticles(
   }
 }
 
+/** Pointer influence on a particle: 1 at the pointer, easing to 0 at INFLUENCE_RADIUS. */
+export function influence(p: Pick<Particle, 'x' | 'y'>, pointer: NonNullable<Pointer>): number {
+  const distance = Math.hypot(pointer.x - p.x, pointer.y - p.y);
+  if (distance >= INFLUENCE_RADIUS) return 0;
+  const t = 1 - distance / INFLUENCE_RADIUS;
+  return t * t * (3 - 2 * t); // smoothstep
+}
+
 /**
- * The pointer as a small gravity well: particles in range accelerate toward
- * it with a sideways swirl (so they orbit rather than collapse), and are
- * pushed back out of the core. Force fades to zero at the edge of the range.
+ * The pointer as a gentle magnet: particles in range are nudged straight
+ * away from it, with the force fading smoothly to zero at the edge. It is
+ * weak next to the flow, so particles drift on through rather than piling up.
  */
-export function applyGravity(p: Particle, pointer: NonNullable<Pointer>, dt: number): void {
-  const dx = pointer.x - p.x;
-  const dy = pointer.y - p.y;
+export function applyRepel(p: Particle, pointer: NonNullable<Pointer>, dt: number): void {
+  const dx = p.x - pointer.x;
+  const dy = p.y - pointer.y;
   const distance = Math.hypot(dx, dy);
-  if (distance >= GRAVITY_RADIUS || distance < 0.001) return;
-
-  const nx = dx / distance;
-  const ny = dy / distance;
-  const falloff = 1 - distance / GRAVITY_RADIUS;
-  const force =
-    distance > CORE_RADIUS ? PULL * falloff * falloff : -PUSH * (1 - distance / CORE_RADIUS);
-
-  p.vx += (nx - ny * SWIRL) * force * dt;
-  p.vy += (ny + nx * SWIRL) * force * dt;
+  if (distance >= INFLUENCE_RADIUS || distance < 0.001) return;
+  const force = PUSH * influence(p, pointer);
+  p.vx += (dx / distance) * force * dt;
+  p.vy += (dy / distance) * force * dt;
 }

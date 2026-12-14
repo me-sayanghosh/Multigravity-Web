@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CORE_RADIUS,
-  GRAVITY_RADIUS,
+  INFLUENCE_RADIUS,
   MAX_PARTICLES,
-  applyGravity,
+  applyRepel,
+  influence,
   createParticles,
   flowVelocity,
   particleCount,
@@ -75,7 +75,7 @@ describe('particles', () => {
   });
 });
 
-describe('applyGravity', () => {
+describe('pointer', () => {
   const at = (x: number, y: number) => ({
     x,
     y,
@@ -85,31 +85,36 @@ describe('applyGravity', () => {
     color: 0,
     alpha: 1,
     seed: 0,
+    focus: 0,
   });
   const pointer = { x: 0, y: 0 };
 
-  it('pulls particles in range toward the pointer', () => {
-    const p = at(120, 0);
-    applyGravity(p, pointer, 1 / 60);
-    expect(p.vx).toBeLessThan(0);
+  it('has full influence at the pointer, fading to none at the edge', () => {
+    expect(influence(at(0, 0), pointer)).toBe(1);
+    expect(influence(at(INFLUENCE_RADIUS / 2, 0), pointer)).toBeCloseTo(0.5);
+    expect(influence(at(INFLUENCE_RADIUS, 0), pointer)).toBe(0);
   });
 
-  it('pushes particles out of the core', () => {
-    const p = at(CORE_RADIUS / 2, 0);
-    applyGravity(p, pointer, 1 / 60);
+  it('pushes particles in range straight away from the pointer', () => {
+    const p = at(120, 0);
+    applyRepel(p, pointer, 1 / 60);
     expect(p.vx).toBeGreaterThan(0);
-  });
-
-  it('adds a sideways swirl', () => {
-    const p = at(120, 0);
-    applyGravity(p, pointer, 1 / 60);
-    expect(p.vy).not.toBe(0);
+    expect(p.vy).toBe(0);
   });
 
   it('ignores particles out of range', () => {
-    const p = at(GRAVITY_RADIUS + 1, 0);
-    applyGravity(p, pointer, 1 / 60);
+    const p = at(INFLUENCE_RADIUS + 1, 0);
+    applyRepel(p, pointer, 1 / 60);
     expect(p.vx).toBe(0);
     expect(p.vy).toBe(0);
+  });
+
+  it('eases focus in near the pointer and back out when it leaves', () => {
+    const particles = [at(40, 0)];
+    for (let i = 0; i < 30; i += 1) stepParticles(particles, 1 / 60, i / 60, bounds, pointer);
+    const focused = particles[0]!.focus;
+    expect(focused).toBeGreaterThan(0.5);
+    for (let i = 0; i < 60; i += 1) stepParticles(particles, 1 / 60, i / 60, bounds, null);
+    expect(particles[0]!.focus).toBeLessThan(focused * 0.1);
   });
 });
