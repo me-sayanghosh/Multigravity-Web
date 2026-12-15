@@ -360,6 +360,7 @@ export function IridescentSilk({ className }: IridescentSilkProps) {
         return;
       }
       if (raf || lost || !visible || !pageVisible) return;
+      drawFrame();
       last = 0;
       raf = requestAnimationFrame(step);
     };
