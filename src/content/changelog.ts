@@ -12,6 +12,25 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.1.2',
+    highlights: 'The first start needs no terminal any more, above all on Windows.',
+    added: ['Install the Antigravity CLI with one click, on the welcome screen or in Settings'],
+    changed: ['One install command for Windows that works in Command Prompt and PowerShell'],
+    fixed: [
+      'Troubleshooting no longer opens by itself or while you sign in',
+      'The Windows program shows its icon and name',
+    ],
+  },
+  {
+    version: '0.1.1',
+    highlights: 'Better on Windows, and updates from inside the app on every system.',
+    added: ['Signed one-click updates on Windows and Linux too'],
+    changed: ['Cleaner surfaces without borders'],
+    fixed: [
+      'Windows: window icon, closing from the taskbar, smoother drawing and the sign-in dialog',
+    ],
+  },
+  {
     version: '0.1.0',
     highlights:
       'The first public release: your accounts side by side, isolated worktrees, diff review and an encrypted mobile companion.',
