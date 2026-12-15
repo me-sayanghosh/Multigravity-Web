@@ -10,7 +10,7 @@ const sha256 = 'a'.repeat(64);
 
 describe('Checksum', () => {
   it('says the checksum comes with the release while there is none', () => {
-    render(<Checksum asset={asset} />);
+    render(<Checksum asset={{ ...asset, sha256: null }} />);
     expect(screen.getByText(/published with the release/)).toBeInTheDocument();
     expect(screen.getByText(checksumCommand(asset.os, asset.fileName))).toBeInTheDocument();
   });

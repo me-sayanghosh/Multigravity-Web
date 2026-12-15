@@ -3,7 +3,7 @@ import { findDownload } from '@/config/downloads';
 import { analytics } from '@/config/analytics';
 import { optedOut, trackDownload } from './analytics';
 
-const asset = findDownload('linux', 'x64', 'AppImage')!;
+const asset = findDownload('linux', 'x64', 'tar.gz')!;
 
 function stubNavigator(extra: Record<string, unknown>) {
   const sendBeacon = vi.fn(() => true);
@@ -32,7 +32,7 @@ describe('analytics', () => {
       build: asset.id,
       os: 'linux',
       arch: 'x64',
-      format: 'AppImage',
+      format: 'tar.gz',
       version: '1.1.0',
     });
   });

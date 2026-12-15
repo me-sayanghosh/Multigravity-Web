@@ -20,7 +20,7 @@ describe('Logo', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
-  it('gives each instance its own gradient id', () => {
+  it('gives each instance its own gradient ids', () => {
     const { container } = render(
       <>
         <Logo />
@@ -28,6 +28,7 @@ describe('Logo', () => {
       </>,
     );
     const ids = Array.from(container.querySelectorAll('linearGradient'), (el) => el.id);
-    expect(new Set(ids).size).toBe(2);
+    expect(ids.length).toBeGreaterThanOrEqual(2);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

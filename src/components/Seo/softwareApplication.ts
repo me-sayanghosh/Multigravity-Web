@@ -15,11 +15,11 @@ export function softwareApplication() {
     url: absoluteUrl('/'),
     image: absoluteUrl(DEFAULT_IMAGE),
     applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'macOS 11+, Windows 10+ (64-bit), Linux (glibc 2.28+)',
+    operatingSystem: 'macOS 11+ (Apple Silicon), Windows 10+ (64-bit), Linux (64-bit)',
     softwareVersion: latestRelease.version,
     datePublished: latestRelease.date,
     downloadUrl: absoluteUrl('/download'),
     softwareRequirements: `${engineRequirement.name} ${engineRequirement.minVersion} or later; Git`,
-    storageRequirements: '500 MB',
+    storageRequirements: '200 MB',
   } as const;
 }

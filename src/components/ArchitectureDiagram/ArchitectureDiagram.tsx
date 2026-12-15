@@ -51,7 +51,7 @@ export function ArchitectureDiagram() {
             MultiGravity desktop
           </text>
           <text x="230" y="126" className={styles.primaryNote} textAnchor="middle">
-            sandboxed Electron app
+            native desktop app
           </text>
           {accounts.map((name, i) => {
             const x = 44 + i * 128;

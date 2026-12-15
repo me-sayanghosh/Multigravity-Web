@@ -1,16 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { downloads } from '@/config/downloads';
 import { cliSnippets } from './cliInstall';
 
 describe('cliSnippets', () => {
-  it('only downloads URLs the page offers', () => {
-    const urls = new Set(downloads.map((d) => d.url));
-    for (const os of ['mac', 'windows', 'linux'] as const) {
-      for (const snippet of cliSnippets(os)) {
-        for (const url of snippet.code.match(/https:\/\/\S+/g) ?? []) {
-          expect(urls.has(url)).toBe(true);
-        }
-      }
-    }
+  it('gives each OS the command for its own script', () => {
+    const install = 'curl -fsSL https://multigravity.space/install.sh | sh';
+    expect(cliSnippets('mac').map((s) => s.code)).toEqual([install]);
+    expect(cliSnippets('linux').map((s) => s.code)).toEqual([install]);
+    expect(cliSnippets('windows').map((s) => s.code)).toEqual([
+      'irm https://multigravity.space/install.ps1 | iex',
+    ]);
   });
 });

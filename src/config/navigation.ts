@@ -50,9 +50,8 @@ export const mainNav: NavItem[] = [
   {
     label: 'Resources',
     links: [
-      { label: 'Docs', href: site.links.docs, description: 'Guides and protocol specs' },
-      { label: 'Releases', href: '/releases', description: 'Changelog and older builds' },
-      { label: 'GitHub', href: site.links.github, description: 'Source code and issues' },
+      { label: 'Releases', href: '/releases', description: 'What changed in each version' },
+      { label: 'GitHub', href: site.links.github, description: 'Downloads and issues' },
     ],
   },
 ];
@@ -71,8 +70,6 @@ export const footerNav: NavGroup[] = [
   {
     label: 'Resources',
     links: [
-      { label: 'Docs', href: site.links.docs },
-      { label: 'User guide', href: site.links.userGuide },
       { label: 'Releases', href: '/releases' },
       { label: 'Report an issue', href: site.links.issues },
     ],

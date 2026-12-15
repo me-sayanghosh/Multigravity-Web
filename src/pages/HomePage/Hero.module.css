@@ -1,11 +1,18 @@
-/* Full-height opening section. The particle field sits behind .inner. */
+/* Full-height opening section extending seamlessly under the translucent Apple navbar. */
 .hero {
   position: relative;
   display: grid;
   align-items: center;
-  min-height: min(calc(100svh - 52px), 880px);
-  padding-block: var(--space-4xl) var(--space-3xl);
+  min-height: min(100svh, 900px);
+  padding-block: calc(var(--nav-height) + var(--space-2xl)) var(--space-3xl);
   overflow: hidden;
+}
+
+.announcementSlot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: var(--space-lg);
 }
 
 .inner {
@@ -84,8 +91,8 @@
 }
 
 /*
- * Entrance: the headline's words rise in one after another, then the rest of
- * the hero fades up. Global reduced-motion rules shorten these to nothing, and
+ * Entrance: the logo lockup rises, the headline types itself out (TypedText),
+ * then the rest of the hero fades up as the typing finishes. Global reduced-motion rules shorten these to nothing, and
  * fill-mode "both" leaves everything visible at the end.
  */
 @keyframes rise {
@@ -101,12 +108,6 @@
   }
 }
 
-.word {
-  display: inline-block;
-  animation: rise 900ms var(--ease-out-expo) both;
-  animation-delay: calc(120ms + var(--i) * 70ms);
-}
-
 .lockup,
 .lead,
 .actions,
@@ -119,13 +120,13 @@
 }
 
 .lead {
-  animation-delay: 520ms;
+  animation-delay: 1500ms;
 }
 
 .actions {
-  animation-delay: 620ms;
+  animation-delay: 1650ms;
 }
 
 .platforms {
-  animation-delay: 720ms;
+  animation-delay: 1800ms;
 }

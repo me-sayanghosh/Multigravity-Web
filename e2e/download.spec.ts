@@ -15,13 +15,11 @@ test.describe('download page', () => {
     await spoofPlatform(page, platforms.windows);
     await page.goto('/download#linux');
     await expect(page.getByRole('tab', { name: 'Linux', selected: true })).toBeVisible();
-    await expect(page.getByRole('tabpanel')).toContainText('AppImage');
-    await expect(page.getByRole('tabpanel')).toContainText('Debian package');
+    await expect(page.getByRole('tabpanel')).toContainText('Archive (.tar.gz)');
 
     await page.getByRole('tab', { name: 'macOS' }).click();
     await expect(page).toHaveURL(/#mac$/);
     await expect(page.getByRole('tabpanel')).toContainText('Apple Silicon');
-    await expect(page.getByRole('tabpanel')).toContainText('Intel');
   });
 
   test('switching tabs replaces history, so Back leaves the page instead of replaying tabs', async ({
@@ -47,9 +45,9 @@ test.describe('download page', () => {
 
   test('every build links to a file with the right extension', async ({ page }) => {
     const expected = {
-      mac: [/-arm64\.dmg$/, /-x64\.dmg$/],
-      windows: [/-Setup-.*-x64\.exe$/, /-Setup-.*-arm64\.exe$/],
-      linux: [/-x86_64\.AppImage$/, /-arm64\.AppImage$/, /_amd64\.deb$/, /_arm64\.deb$/],
+      mac: [/-macos-arm64\.dmg$/],
+      windows: [/-windows-x64\.exe$/],
+      linux: [/-linux-x64\.tar\.gz$/],
     } as const;
     for (const [os, patterns] of Object.entries(expected)) {
       await page.goto(`/download#${os}`);
@@ -77,16 +75,15 @@ test.describe('download page', () => {
     await expect(first).toContainText('.dmg');
   });
 
-  test('clicking Download in showcase mode stays put and says it is not published yet', async ({
-    page,
-  }) => {
+  test('downloads come from the release on GitHub, with a checksum to copy', async ({ page }) => {
     await page.goto('/download#mac');
-    await page
-      .getByRole('tabpanel')
-      .getByRole('link', { name: /^Download for Apple Silicon/ })
-      .click();
-    await expect(page).toHaveURL(/\/download#mac$/);
-    await expect(page.getByText('Not published yet')).toBeVisible();
+    const panel = page.getByRole('tabpanel');
+    await expect(panel.getByRole('link', { name: /^Download for Apple Silicon/ })).toHaveAttribute(
+      'href',
+      /multigravity-releases\/releases\/download\/v[\d.]+\/MultiGravity-macos-arm64\.dmg$/,
+    );
+    await panel.locator('details').first().locator('summary').click();
+    await expect(panel.locator('details').first()).toContainText(/[a-f0-9]{64}/);
   });
 
   test('the terminal command copies to the clipboard', async ({ page, context, browserName }) => {

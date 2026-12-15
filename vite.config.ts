@@ -1,9 +1,11 @@
 /// <reference types="vitest/config" />
+import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { securityHeaders } from './src/config/securityHeaders';
-import { renderRobots, renderSitemap } from './src/config/sitemap';
+import { renderRobots, renderSitemap, sitemapPaths } from './src/config/sitemap';
 
 /** Writes sitemap.xml and robots.txt into the build from src/config/sitemap.ts. */
 function seoFiles(): Plugin {
@@ -13,6 +15,31 @@ function seoFiles(): Plugin {
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: renderSitemap() });
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: renderRobots() });
+    },
+  };
+}
+
+/**
+ * Writes a copy of index.html for every page, and 404.html. With a 404.html,
+ * Cloudflare Pages answers 404 for anything unknown. Without one it sends
+ * index.html, also for a script that is missing for a moment during a deploy,
+ * and browsers would keep that for a year.
+ */
+function pageFiles(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'page-files',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const index = path.join(outDir, 'index.html');
+      for (const page of [...sitemapPaths().filter((p) => p !== '/'), '/404']) {
+        const file = path.join(outDir, `${page}.html`);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.copyFileSync(index, file);
+      }
     },
   };
 }
@@ -50,7 +77,7 @@ function preloadFonts(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), seoFiles(), preloadFonts()],
+  plugins: [react(), seoFiles(), preloadFonts(), pageFiles()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

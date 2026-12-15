@@ -15,13 +15,14 @@ export function MobileCompanion() {
     <Section tone="inverse" inset aria-labelledby="mobile-title" className={styles.section}>
       <div className={styles.layout}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Mobile companion</p>
+          <p className={styles.eyebrow}>Mobile companion · Coming soon</p>
           <h2 id="mobile-title" className="t-4xl">
             On your phone, nothing to install
           </h2>
           <p className={`t-lg ${styles.lead}`}>
             Watch progress and approve or reject actions from anywhere. The companion is a web app
-            you pair with your desktop by QR code, with end-to-end encryption between the two.
+            you pair with your desktop by QR code, with end-to-end encryption between the two. The
+            relay it connects through is not public yet; once it is, this is all it takes.
           </p>
           <ol className={styles.steps}>
             {steps.map((step) => (

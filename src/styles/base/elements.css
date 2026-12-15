@@ -1,10 +1,12 @@
 /* Base element styles built on the design tokens. */
 html {
   color-scheme: light;
+  overscroll-behavior-y: none;
   scroll-padding-top: calc(var(--nav-height) + var(--space-md));
 }
 
 body {
+  overscroll-behavior-y: none;
   background-color: var(--theme-surface);
   color: var(--theme-on-surface);
   font-family: var(--font-body);

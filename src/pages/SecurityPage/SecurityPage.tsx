@@ -95,11 +95,10 @@ export function SecurityPage() {
           Found a vulnerability?
         </h2>
         <p className={styles.lead}>
-          Please report it privately through a GitHub security advisory rather than a public issue.
+          Open an issue that only says you found one, without any details, and we will arrange a
+          private way to send them.
         </p>
-        <ExternalLink href={`${site.repo.url}/security/advisories/new`}>
-          Report a vulnerability
-        </ExternalLink>
+        <ExternalLink href={`${site.links.issues}/new`}>Report a vulnerability</ExternalLink>
       </section>
     </div>
   );

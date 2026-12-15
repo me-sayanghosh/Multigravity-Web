@@ -15,8 +15,9 @@ import styles from './AppLayout.module.css';
  * Pages render inside <main id="main"> through the router <Outlet>.
  */
 export function AppLayout() {
-  const scrolled = useScrolled();
+  const scrolled = useScrolled(24);
   const { pathname } = useLocation();
+  const isHome = pathname === '/';
 
   return (
     <div className={styles.shell}>
@@ -27,8 +28,12 @@ export function AppLayout() {
       <header className={`${styles.header} no-print`} data-scrolled={scrolled || undefined}>
         <NavBar />
       </header>
-      <AnnouncementBar />
-      <main id="main" tabIndex={-1} className={styles.main}>
+      {!isHome && (
+        <div className={styles.announcementInline}>
+          <AnnouncementBar variant="pill" />
+        </div>
+      )}
+      <main id="main" tabIndex={-1} className={`${styles.main} ${!isHome ? styles.mainInner : ''}`}>
         {/* Pages load on demand; the header and footer stay put meanwhile. */}
         {/* Keyed by path: a page that failed is replaced as soon as you navigate. */}
         <ErrorBoundary

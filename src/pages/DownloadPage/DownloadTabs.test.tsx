@@ -61,7 +61,9 @@ describe('download page tabs', () => {
     await user.click(screen.getByRole('tab', { name: 'Linux' }));
     expect(selectedTab()).toHaveTextContent('Linux');
     expect(screen.getByTestId('hash')).toHaveTextContent('#linux');
-    expect(within(visiblePanel()).getByRole('region', { name: 'AppImage' })).toBeInTheDocument();
+    expect(
+      within(visiblePanel()).getByRole('link', { name: /^Download for x64/ }),
+    ).toBeInTheDocument();
   });
 
   it('moves with the arrow keys', async () => {
@@ -87,8 +89,8 @@ describe('recommended build', () => {
   });
 
   it('is certain when the architecture is given', async () => {
-    await visit('/download', WINDOWS_UA, '?os=windows&arch=arm64');
-    const exe = findDownload('windows', 'arm64', 'exe')!;
+    await visit('/download', WINDOWS_UA, '?os=windows&arch=x64');
+    const exe = findDownload('windows', 'x64', 'exe')!;
     const card = recommendedCard()!;
     expect(within(card).getByRole('heading', { name: exe.archLabel })).toBeInTheDocument();
     expect(card).toHaveTextContent('Recommended for your device');
@@ -115,7 +117,6 @@ describe('screen reader labels', () => {
       .getAllByRole('link', { name: /^Download for/ })
       .map((link) => link.getAttribute('aria-label'));
     expect(new Set(names).size).toBe(names.length);
-    expect(names).toContain('Download for x64, AppImage');
-    expect(names).toContain('Download for x64, Debian package (.deb)');
+    expect(names).toEqual(['Download for x64, Archive (.tar.gz)']);
   });
 });

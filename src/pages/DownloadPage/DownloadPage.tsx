@@ -39,7 +39,7 @@ export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
     <div className={styles.page}>
       <Seo
         title="Download"
-        description={`Download MultiGravity ${latestRelease.version} for macOS (Apple Silicon and Intel), Windows (x64 and ARM64) and Linux (AppImage and .deb).`}
+        description={`Download MultiGravity ${latestRelease.version} for macOS (Apple Silicon), Windows (x64) and Linux (x64).`}
         path="/download"
       />
       <JsonLd data={softwareApplication()} />

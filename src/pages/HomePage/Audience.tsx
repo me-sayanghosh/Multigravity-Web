@@ -27,13 +27,13 @@ const options: [Option, Option] = [
   },
   {
     icon: 'terminal',
-    title: 'Your own relay',
+    title: 'Your phone, on your terms',
     description:
-      'Run the relay yourself: a small, stateless container that only ever forwards ciphertext. Or skip it and connect over Tailscale.',
+      'Coming soon: run a small relay yourself that only ever forwards ciphertext, or skip it and connect over Tailscale.',
     points: [
-      'One Docker image with a health check',
-      'Zero plaintext, nothing stored',
+      'Zero plaintext on the relay, nothing stored',
       'Or go direct over Tailscale, no relay at all',
+      'Follow the releases to hear when it is public',
     ],
   },
 ];
@@ -46,7 +46,7 @@ export function Audience() {
     <section className={styles.audience} aria-labelledby="audience-title">
       <div className="container">
         <h2 id="audience-title" className={`t-4xl ${styles.heading}`}>
-          Your machine. Your relay. Your rules.
+          Your machine. Your accounts. Your rules.
         </h2>
         <div className={styles.grid}>
           {options.map((option, index) => (
@@ -69,11 +69,11 @@ export function Audience() {
                   <DownloadCta os={os} />
                 ) : (
                   <Button
-                    href={site.links.relayHosting}
+                    href={site.links.releases}
                     variant="secondary"
                     iconEnd={<Icon name="arrow-up-right" />}
                   >
-                    Relay hosting guide
+                    Watch releases
                   </Button>
                 )}
               </div>

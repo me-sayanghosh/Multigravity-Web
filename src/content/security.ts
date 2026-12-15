@@ -29,7 +29,7 @@ export const securityTopics: SecurityTopic[] = [
       'Editable folders get a separate git worktree per task; read-only folders cannot be written to',
       'New folders are scanned and must be trusted; .gitignore and your own ignore rules apply',
       'Commands like rm -rf, sudo, git push --force, DROP, or anything outside the folder pause for approval',
-      'The app window is sandboxed (context isolation, no Node.js in the page) and the code editor loads nothing from the internet',
+      'The app is a native program with no embedded browser, and the code editor loads nothing from the internet',
     ],
   },
   {
@@ -72,7 +72,7 @@ export const securityTopics: SecurityTopic[] = [
 export const guardrails: string[] = [
   'All agent work runs through the official agy CLI you install. MultiGravity does not call Google’s services directly.',
   'Tokens stay with the CLI and your system. MultiGravity never extracts or replays them.',
-  'Each task runs on the account you picked. When an account reaches its quota, MultiGravity tells you; it never moves work to another account.',
+  'Each task starts on the account you picked. When that account runs out of quota, the chat can continue on another account you own; you can turn this off in Settings.',
   'Only accounts you own. No credential sharing, and nothing to resell.',
 ];
 

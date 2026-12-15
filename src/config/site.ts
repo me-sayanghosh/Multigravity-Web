@@ -1,7 +1,7 @@
 /**
  * Site-wide facts: name, copy used in metadata, and outbound links.
- * Links marked "placeholder" point at the repository named in the desktop
- * app's electron-builder.yml (publish: github multigravity/multigravity).
+ * The source repository is private. Everything public (builds, release notes,
+ * issues) is in the releases repository, so every link goes there.
  */
 export const site = {
   name: 'MultiGravity',
@@ -9,21 +9,17 @@ export const site = {
   description:
     'MultiGravity runs parallel Antigravity agents across all of your own accounts, each in an isolated profile and git worktree, from one desktop app for macOS, Windows and Linux.',
   /** Canonical origin of the deployed site, without a trailing slash. */
-  url: 'https://multigravity.app',
+  url: 'https://multigravity.space',
   locale: 'en',
   repo: {
-    owner: 'multigravity',
-    name: 'multigravity',
-    url: 'https://github.com/multigravity/multigravity',
+    owner: 'me-sayanghosh',
+    name: 'multigravity-releases',
+    url: 'https://github.com/me-sayanghosh/multigravity-releases',
   },
   links: {
-    github: 'https://github.com/multigravity/multigravity',
-    docs: 'https://github.com/multigravity/multigravity/tree/main/docs',
-    userGuide: 'https://github.com/multigravity/multigravity/blob/main/docs/USER_GUIDE.md',
-    security: 'https://github.com/multigravity/multigravity/blob/main/docs/SECURITY.md',
-    relayHosting: 'https://github.com/multigravity/multigravity/blob/main/docs/RELAY_HOSTING.md',
-    issues: 'https://github.com/multigravity/multigravity/issues',
-    releases: 'https://github.com/multigravity/multigravity/releases',
+    github: 'https://github.com/me-sayanghosh/multigravity-releases',
+    issues: 'https://github.com/me-sayanghosh/multigravity-releases/issues',
+    releases: 'https://github.com/me-sayanghosh/multigravity-releases/releases',
     antigravityCli: 'https://antigravity.google/download',
   },
   /** Social profiles. Left empty until real accounts exist, so nothing links to a stranger. */
