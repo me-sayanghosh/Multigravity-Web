@@ -19,6 +19,7 @@ export const changelog: ChangelogEntry[] = [
     fixed: [
       'Troubleshooting no longer opens by itself or while you sign in',
       'The Windows program shows its icon and name',
+      'Linux: runs on Ubuntu 22.04 and later; earlier versions only started on the newest one',
     ],
   },
   {

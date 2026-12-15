@@ -26,9 +26,9 @@ export const requirements: Record<OS, Requirements> = {
     items: ['Windows 10 or 11, 64-bit', 'x64 processor', 'About 200 MB of free disk space'],
   },
   linux: {
-    summary: 'Requires a recent 64-bit distribution, such as Ubuntu 24.04.',
+    summary: 'Requires a 64-bit distribution from 2022 or later, such as Ubuntu 22.04.',
     items: [
-      'A 64-bit distribution as recent as Ubuntu 24.04, where the app is built',
+      'A 64-bit distribution with glibc 2.35 or later (Ubuntu 22.04+, Debian 12+, Fedora 36+)',
       'GTK 3',
       'x64 processor',
       'libsecret and a keyring (GNOME Keyring or KWallet) for secure credential storage',
