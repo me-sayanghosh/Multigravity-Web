@@ -5,10 +5,11 @@
  *
  * The CSP matches what the built site does today:
  *   - one same-origin module script, no inline scripts (JSON-LD is a data block)
+ *   - Cloudflare Web Analytics, which Cloudflare adds to the page: no cookies
  *   - same-origin stylesheets only. React sets inline styles through the CSSOM,
  *     which CSP does not restrict, so there is no 'unsafe-inline' anywhere
  *   - self-hosted fonts and images (data: for tiny inlined icons)
- *   - no network calls. If you switch on analytics or the newsletter form,
+ *   - no other network calls. If you switch on download analytics or the newsletter form,
  *     add that endpoint's origin to connect-src.
  */
 // upgrade-insecure-requests is left out on purpose: Safari then upgrades http://localhost
@@ -16,11 +17,11 @@
 // return visits.
 const csp = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' https://static.cloudflareinsights.com",
   "style-src 'self'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

@@ -19,7 +19,7 @@ const signIn: InstallStep = {
     'Choose Continue with Google (or Use Business Account). Your browser finishes the sign-in and MultiGravity opens your workspace. Add more accounts later from Accounts & Settings.',
 };
 
-/** Install steps per OS, using the x64 file names (the ARM64 steps are the same). */
+/** Install steps for the downloaded file, per OS. */
 export function installGuides(os: OS): InstallGuide[] {
   switch (os) {
     case 'mac':
@@ -35,9 +35,9 @@ export function installGuides(os: OS): InstallGuide[] {
               description: 'Then eject the disk image.',
             },
             {
-              title: 'Open MultiGravity',
+              title: 'Allow it once',
               description:
-                'Launch it from Applications or Launchpad. The first time, macOS asks you to confirm opening an app downloaded from the internet.',
+                'The app is not notarized by Apple, so macOS blocks a copy downloaded in a browser. Open it, then choose Open Anyway under System Settings → Privacy & Security. The install command above avoids this step.',
             },
             signIn,
           ],
@@ -48,55 +48,30 @@ export function installGuides(os: OS): InstallGuide[] {
         {
           steps: [
             {
-              title: 'Run the installer',
-              description: 'Double-click the Setup .exe in your Downloads folder.',
+              title: 'Run the program',
+              description:
+                'Double-click the .exe in your Downloads folder. It needs no installation. The command above also adds it to the Start menu.',
             },
             {
               title: 'If SmartScreen appears',
               description:
-                'New releases can show a SmartScreen prompt until they build up reputation. Check the publisher and the SHA-256 checksum, then choose More info → Run anyway.',
-            },
-            {
-              title: 'Open MultiGravity',
-              description: 'Launch it from the Start menu.',
+                'The program is not signed for Windows yet, so SmartScreen can warn about it. Check the SHA-256 checksum, then choose More info → Run anyway.',
             },
             signIn,
           ],
         },
       ];
     case 'linux': {
-      const appImage = findDownload('linux', 'x64', 'AppImage')!.fileName;
-      const deb = findDownload('linux', 'x64', 'deb')!.fileName;
+      const archive = findDownload('linux', 'x64')!.fileName;
       return [
         {
-          label: 'AppImage',
           steps: [
             {
-              title: 'Make it executable',
-              description: 'AppImages run without installation once they are marked executable.',
-              command: `chmod +x ~/Downloads/${appImage}`,
+              title: 'Unpack it',
+              description: 'The archive holds one program, multigravity.',
+              command: `tar -xzf ~/Downloads/${archive}`,
             },
-            {
-              title: 'Run it',
-              description: 'Or double-click it in your file manager.',
-              command: `~/Downloads/${appImage}`,
-            },
-            signIn,
-          ],
-        },
-        {
-          label: 'Debian package',
-          steps: [
-            {
-              title: 'Install the package',
-              description:
-                'apt installs MultiGravity and its dependencies (libsecret and a keyring).',
-              command: `sudo apt install ~/Downloads/${deb}`,
-            },
-            {
-              title: 'Open MultiGravity',
-              description: 'Launch it from your applications menu, or run multi-gravity.',
-            },
+            { title: 'Run it', description: 'From the same folder.', command: './multigravity' },
             signIn,
           ],
         },

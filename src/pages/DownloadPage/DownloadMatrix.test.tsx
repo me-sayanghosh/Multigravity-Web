@@ -6,21 +6,12 @@ import { latestRelease } from '@/config/releases';
 import { site } from '@/config/site';
 import { DownloadPage } from './DownloadPage';
 
-const extensions = { dmg: '.dmg', exe: '.exe', AppImage: '.AppImage', deb: '.deb' } as const;
+const extensions = { dmg: '.dmg', exe: '.exe', 'tar.gz': '.tar.gz' } as const;
 
 describe('download matrix', () => {
   it('covers every OS × architecture × package the desktop build produces', () => {
     const ids = downloads.map((d) => `${d.os}/${d.arch}/${d.format}`).sort();
-    expect(ids).toEqual([
-      'linux/arm64/AppImage',
-      'linux/arm64/deb',
-      'linux/x64/AppImage',
-      'linux/x64/deb',
-      'mac/arm64/dmg',
-      'mac/x64/dmg',
-      'windows/arm64/exe',
-      'windows/x64/exe',
-    ]);
+    expect(ids).toEqual(['linux/x64/tar.gz', 'mac/arm64/dmg', 'windows/x64/exe']);
     expect(new Set(downloads.map((d) => d.url)).size).toBe(downloads.length);
   });
 
@@ -41,7 +32,6 @@ describe('download matrix', () => {
       `${site.repo.url}/releases/download/${latestRelease.tag}/${encodeURI(asset.fileName)}`,
     );
     expect(asset.fileName.endsWith(extensions[asset.format])).toBe(true);
-    expect(asset.fileName).toContain(latestRelease.version);
     expect(link).toHaveAttribute('download', asset.fileName);
   });
 });

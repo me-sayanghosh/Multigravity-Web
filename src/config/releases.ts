@@ -1,7 +1,7 @@
 import { site } from './site';
 
 export type Release = {
-  /** SemVer without the leading "v", e.g. "1.1.0". */
+  /** SemVer without the leading "v", e.g. "0.1.0". */
   version: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;
@@ -12,15 +12,12 @@ export type Release = {
 /**
  * Showcase mode: the download links follow the real release naming scheme
  * but no assets are published yet. The download page shows a "demo build"
- * note while this is true. Flip it to false once the GitHub Release exists.
+ * note while this is true.
  */
-export const IS_SHOWCASE = true;
+export const IS_SHOWCASE: boolean = false;
 
 /** Every published release, newest first. Versions come from the desktop CHANGELOG.md. */
-export const releases: Release[] = [
-  { version: '1.1.0', date: '2026-12-02', tag: 'v1.1.0' },
-  { version: '1.0.0', date: '2026-11-29', tag: 'v1.0.0' },
-];
+export const releases: Release[] = [{ version: '0.1.0', date: '2026-12-15', tag: 'v0.1.0' }];
 
 export const latestRelease: Release = releases[0] as Release;
 

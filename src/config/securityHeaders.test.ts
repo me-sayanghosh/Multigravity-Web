@@ -33,8 +33,10 @@ describe('security headers', () => {
         .map((d) => d.trim())
         .find((d) => d === name || d.startsWith(`${name} `));
 
-    it('allows no inline or eval script, and no remote code', () => {
-      expect(directive('script-src')).toBe("script-src 'self'");
+    it('allows no inline or eval script, and no remote code but Cloudflare Web Analytics', () => {
+      expect(directive('script-src')).toBe(
+        "script-src 'self' https://static.cloudflareinsights.com",
+      );
       expect(csp).not.toContain('unsafe-eval');
     });
 

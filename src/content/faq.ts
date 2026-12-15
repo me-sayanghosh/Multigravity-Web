@@ -14,7 +14,7 @@ export const faq: FaqItem[] = [
   {
     question: 'Can I use accounts that are not mine?',
     answer:
-      'No. MultiGravity is for your own accounts only. It never pools quota or moves a task to another account; each task stays on the account you picked.',
+      'No. MultiGravity is for your own accounts only. When one of them runs out of quota, a chat can continue on another of yours; you can turn that off in Settings.',
   },
   {
     question: 'Will parallel agents overwrite each other’s changes?',
@@ -27,9 +27,9 @@ export const faq: FaqItem[] = [
       'Your phone and desktop pair with a QR code and share keys directly. Messages are end-to-end encrypted, and the relay only forwards ciphertext. You can also skip the relay and connect over Tailscale.',
   },
   {
-    question: 'Which builds should I download?',
+    question: 'Which build should I download?',
     answer:
-      'On a Mac, choose Apple Silicon for M-series chips and Intel otherwise. On Windows and Linux, most PCs are x64; choose ARM64 for Snapdragon and other ARM machines. The download page picks one for you.',
+      'There is one build per system: Apple Silicon for Macs, and x64 for Windows and Linux. Intel Macs and ARM PCs are not supported yet. The install command on the download page picks the right one.',
   },
   {
     question: 'Is MultiGravity made by Google?',

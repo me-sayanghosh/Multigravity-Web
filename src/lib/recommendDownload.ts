@@ -16,7 +16,7 @@ export type PlatformInput = {
 export type Recommendation = {
   /** The build to put on the main button. */
   primary: DownloadAsset;
-  /** Other builds for the same OS, most likely first (e.g. the other arch, or the .deb). */
+  /** Other builds for the same OS, most likely first (e.g. the other arch). */
   alternatives: DownloadAsset[];
   /** False when the arch was guessed; the UI should make the alternatives easy to find. */
   certain: boolean;
@@ -30,12 +30,13 @@ export type Recommendation = {
  */
 const defaultArch: Record<OS, Arch> = { mac: 'arm64', windows: 'x64', linux: 'x64' };
 
-/** Preferred package per OS. AppImage runs on any distribution, so it beats .deb. */
-const preferredFormat: Record<OS, Format> = { mac: 'dmg', windows: 'exe', linux: 'AppImage' };
+/** Preferred package per OS. */
+const preferredFormat: Record<OS, Format> = { mac: 'dmg', windows: 'exe', linux: 'tar.gz' };
 
 /**
  * Picks the build to recommend for a visitor. Returns null when the OS is
- * unknown (phones, ChromeOS, unrecognised browsers): the caller then sends
+ * unknown (phones, ChromeOS, unrecognised browsers) or has no build for the
+ * visitor's chip (Intel Macs): the caller then sends
  * people to the full download page instead.
  */
 export function recommendDownload(
@@ -51,7 +52,7 @@ export function recommendDownload(
   if (!primary) return null;
 
   const rank = (asset: DownloadAsset) =>
-    // Same arch, other format (e.g. .deb) first; then the other arch in the preferred format.
+    // Same arch, other format first; then the other arch in the preferred format.
     (asset.arch === arch ? 0 : 2) + (asset.format === preferredFormat[os] ? 0 : 1);
 
   const alternatives = list

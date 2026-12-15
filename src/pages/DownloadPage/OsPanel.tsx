@@ -7,18 +7,13 @@ import styles from './OsPanel.module.css';
 
 /** How to choose between this OS's builds. */
 const guidance: Partial<Record<OS, string>> = {
-  mac: 'Choose Apple Silicon for Macs with an M-series chip, and Intel for older Macs. Not sure? Apple menu → About This Mac shows the chip.',
-  windows:
-    'Most Windows PCs need x64. Choose ARM64 for Snapdragon and other ARM laptops. Settings → System → About shows the system type.',
-  linux:
-    'The AppImage runs on almost any distribution. On Ubuntu, Debian and Mint, the .deb installs system-wide and pulls in its dependencies. Run uname -m to see your architecture: x86_64 means x64, aarch64 means ARM64.',
+  mac: 'For Macs with an M-series chip. Not sure? Apple menu → About This Mac shows the chip. There is no Intel build yet.',
+  windows: 'For 64-bit (x64) PCs, which is most of them.',
+  linux: 'For 64-bit (x64) distributions as recent as Ubuntu 24.04.',
 };
 
 /** Packages that need a word of explanation when an OS offers more than one. */
-const formatNotes: Partial<Record<Format, string>> = {
-  AppImage: 'Portable: make it executable and run it. No installation needed.',
-  deb: 'For Ubuntu, Debian, Linux Mint and other Debian-based systems.',
-};
+const formatNotes: Partial<Record<Format, string>> = {};
 
 export type OsPanelProps = {
   os: OS;
@@ -82,9 +77,9 @@ export function OsPanel({ os, recommendedId = null, certain = true, onDownload }
         ))
       )}
 
-      <InstallSteps os={os} />
-
       <CliInstall os={os} />
+
+      <InstallSteps os={os} />
 
       <section className={styles.requirements} aria-labelledby={`requirements-${os}`}>
         <h3 id={`requirements-${os}`} className="t-xl">

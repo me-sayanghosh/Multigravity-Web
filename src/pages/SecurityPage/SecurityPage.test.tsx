@@ -29,7 +29,7 @@ describe('SecurityPage', () => {
     );
     expect(screen.getByRole('link', { name: /Report a vulnerability/ })).toHaveAttribute(
       'href',
-      `${site.repo.url}/security/advisories/new`,
+      `${site.links.issues}/new`,
     );
   });
 });
