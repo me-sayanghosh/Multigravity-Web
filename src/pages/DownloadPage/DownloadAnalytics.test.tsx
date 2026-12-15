@@ -29,8 +29,8 @@ describe('download clicks', () => {
       </MemoryRouter>,
     );
     await act(async () => {});
-    const asset = findDownload('mac', 'x64', 'dmg')!;
-    await userEvent.setup().click(screen.getByRole('link', { name: /Download for Intel/ }));
+    const asset = findDownload('mac', 'arm64', 'dmg')!;
+    await userEvent.setup().click(screen.getByRole('link', { name: /Download for Apple Silicon/ }));
     expect(trackDownload).toHaveBeenCalledExactlyOnceWith(asset, latestRelease.version);
   });
 });

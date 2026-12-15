@@ -52,9 +52,9 @@ describe('DownloadPage', () => {
 
   it('shows a thank-you after a download starts', () => {
     renderDownload('/download#linux');
-    const deb = downloadsFor('linux').find((d) => d.format === 'deb')!;
+    const build = downloadsFor('linux')[0]!;
     fireEvent.click(
-      screen.getByRole('link', { name: `${deb.label}, ${formatLabels[deb.format]}` }),
+      screen.getByRole('link', { name: `${build.label}, ${formatLabels[build.format]}` }),
     );
     expect(screen.getByText(/Thanks for downloading/).closest('[role="status"]')).toHaveTextContent(
       'Linux, x64',

@@ -9,33 +9,30 @@ export type Requirements = {
 };
 
 /**
- * Minimum system requirements per OS. The app is built on Electron 36
- * (see electron-builder.yml), which sets the OS floors below.
+ * Minimum system requirements per OS. Windows and Linux are the systems the
+ * builds are made and checked on.
  */
 export const requirements: Record<OS, Requirements> = {
   mac: {
-    summary: 'Requires macOS 11 (Big Sur) or later.',
+    summary: 'Requires macOS 11 (Big Sur) or later on Apple Silicon.',
     items: [
       'macOS 11 (Big Sur) or later',
-      'Apple Silicon (M1 or newer) or Intel processor',
-      'About 500 MB of free disk space',
+      'Apple Silicon (M1 or newer). There is no Intel build yet',
+      'About 200 MB of free disk space',
     ],
   },
   windows: {
     summary: 'Requires Windows 10 (64-bit) or later.',
-    items: [
-      'Windows 10 or 11, 64-bit',
-      'x64 or ARM64 processor',
-      'About 500 MB of free disk space',
-    ],
+    items: ['Windows 10 or 11, 64-bit', 'x64 processor', 'About 200 MB of free disk space'],
   },
   linux: {
-    summary: 'Requires glibc 2.28 or later (Ubuntu 20.04+, Debian 10+, Fedora 36+).',
+    summary: 'Requires a recent 64-bit distribution, such as Ubuntu 24.04.',
     items: [
-      'A 64-bit distribution with glibc 2.28 or later (Ubuntu 20.04+, Debian 10+, Fedora 36+, RHEL 8+)',
-      'x64 or ARM64 processor',
+      'A 64-bit distribution as recent as Ubuntu 24.04, where the app is built',
+      'GTK 3',
+      'x64 processor',
       'libsecret and a keyring (GNOME Keyring or KWallet) for secure credential storage',
-      'About 500 MB of free disk space',
+      'About 200 MB of free disk space',
     ],
   },
 };

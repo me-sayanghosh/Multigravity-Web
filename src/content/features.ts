@@ -55,7 +55,7 @@ export const features: Feature[] = [
   },
   {
     id: 'mobile',
-    eyebrow: 'Mobile companion',
+    eyebrow: 'Mobile companion · Coming soon',
     title: 'Follow and approve from your phone',
     description:
       'Pair your phone with a QR code and watch live output, approve commands and review diffs from anywhere. Everything is end-to-end encrypted; the relay only ever sees ciphertext.',

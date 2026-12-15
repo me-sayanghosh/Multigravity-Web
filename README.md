@@ -8,7 +8,7 @@ The marketing and download site for the **MultiGravity** desktop app: a parallel
 | :----------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------: |
 | ![The download page, with the recommended build for the visitor's Mac highlighted](docs/images/download.png) | ![The home page at phone width](docs/images/mobile.png) |
 
-> **Status: showcase mode.** The download buttons use the real file names, but no GitHub Release is published yet, so a click shows a "Not published yet" note instead of downloading. [docs/RELEASE_LINKS.md](docs/RELEASE_LINKS.md) covers the switch to real links.
+> **Live at [multigravity.space](https://multigravity.space)**, on Cloudflare Pages. [docs/RELEASE_LINKS.md](docs/RELEASE_LINKS.md) covers what to change for each release.
 
 ## What's here
 
@@ -94,7 +94,7 @@ Some choices worth knowing about:
 - **OS detection** (`src/lib/detectPlatform.ts`) prefers Client Hints, falls back to the user-agent, and says "Download" with no OS rather than guess for phones and ChromeOS. Apple Silicon versus Intel is a best guess, labelled "Most likely" when uncertain.
 - **Design tokens** live in `src/styles/tokens/` in cascade layers (`reset, tokens, base, themes, utilities`); component CSS Modules are unlayered, so they always win without specificity games. Muted text and the accent colour are chosen to meet WCAG AA contrast, and a test checks them.
 - **Showcase mode** is the single flag `IS_SHOWCASE` in `src/config/releases.ts`.
-- **Privacy:** no cookies, no third-party requests, no tracking. Download analytics exist but are off (`src/config/analytics.ts`), respect Do Not Track and Global Privacy Control, and send only the chosen build.
+- **Privacy:** no cookies and no cross-site tracking. Cloudflare Web Analytics counts visits and page speed. Download analytics exist but are off (`src/config/analytics.ts`), respect Do Not Track and Global Privacy Control, and send only the chosen build.
 - **Errors:** a page that fails to render or load keeps the header and footer and shows a plain-language fallback; a root boundary covers the shell.
 
 ## Quality gates

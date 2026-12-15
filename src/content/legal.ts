@@ -1,7 +1,7 @@
 /**
  * Privacy and terms pages. These are drafts: they describe how the app and
  * this site actually behave (from the desktop docs and this codebase) but
- * have not been reviewed by a lawyer. Replace before a public launch.
+ * have not been reviewed by a lawyer.
  */
 export type LegalSection = { title: string; paragraphs: string[] };
 
@@ -19,7 +19,7 @@ export const privacy: LegalDocument = {
   title: 'Privacy',
   path: '/privacy',
   lead: 'MultiGravity is built to keep your work on your own computer. This page explains what the app and this website do with data.',
-  updated: '2026-12-13',
+  updated: '2026-12-16',
   sections: [
     {
       title: 'The desktop app',
@@ -40,7 +40,7 @@ export const privacy: LegalDocument = {
     {
       title: 'This website',
       paragraphs: [
-        'This site sets no cookies and uses no analytics or tracking. Fonts are served from this site, not from a third party.',
+        'This site sets no cookies and does not follow you across sites. It uses Cloudflare Web Analytics to count visits and measure how fast pages load: the page address, the referring site, the browser, device type and country. It uses no cookies or fingerprints to recognise you. Fonts are served from this site.',
         'Your browser’s local storage remembers if you dismissed the announcement bar. Nothing else is stored.',
         'The service that hosts this site may keep standard server logs, such as IP addresses and the pages requested.',
       ],
@@ -51,8 +51,8 @@ export const privacy: LegalDocument = {
 export const terms: LegalDocument = {
   title: 'Terms',
   path: '/terms',
-  lead: 'Terms of use for MultiGravity will be published here before the first public release.',
-  updated: '2026-12-13',
+  lead: 'What you agree to when you use MultiGravity.',
+  updated: '2026-12-16',
   sections: [
     {
       title: 'Your Google accounts',

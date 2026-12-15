@@ -17,19 +17,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outFile = path.join(root, 'src/config/releaseAssets.json');
 
 /**
- * The files the site links to for a version. Must match buildDownloads() in
+ * The files the site links to. Their names are the same in every release. Must match buildDownloads() in
  * src/config/downloads.ts (sync-downloads.test.mjs checks).
  */
-export function expectedFileNames(version) {
+export function expectedFileNames() {
   return [
-    `MultiGravity-${version}-arm64.dmg`,
-    `MultiGravity-${version}-x64.dmg`,
-    `MultiGravity-Setup-${version}-x64.exe`,
-    `MultiGravity-Setup-${version}-arm64.exe`,
-    `MultiGravity-${version}-x86_64.AppImage`,
-    `MultiGravity-${version}-arm64.AppImage`,
-    `multi-gravity_${version}_amd64.deb`,
-    `multi-gravity_${version}_arm64.deb`,
+    'MultiGravity-macos-arm64.dmg',
+    'MultiGravity-windows-x64.exe',
+    'MultiGravity-linux-x64.tar.gz',
   ];
 }
 
@@ -54,12 +49,12 @@ export function parseDigest(digest) {
  * contents and locally computed hashes) build the file → {size, sha256} map
  * for the expected files, and report what is missing.
  */
-export function buildAssetMap(release, version, { checksums = {}, hashed = {} } = {}) {
+export function buildAssetMap(release, { checksums = {}, hashed = {} } = {}) {
   const byName = new Map((release.assets ?? []).map((asset) => [asset.name, asset]));
   const assets = {};
   const missing = [];
   const unverified = [];
-  for (const name of expectedFileNames(version)) {
+  for (const name of expectedFileNames()) {
     const asset = byName.get(name);
     if (!asset) {
       missing.push(name);
@@ -112,7 +107,6 @@ async function main() {
   const tag = argValue(args, '--tag') ?? fallback.tag;
   const repo = argValue(args, '--repo') ?? fallback.repo;
   if (!tag || !repo) throw new Error('Could not work out the tag/repo; pass --tag and --repo.');
-  const version = tag.replace(/^v/, '');
   const token = process.env.GITHUB_TOKEN;
 
   const fromFile = argValue(args, '--from-file');
@@ -131,7 +125,7 @@ async function main() {
     if (response.ok) checksums = parseChecksumFile(await response.text());
   }
 
-  let result = buildAssetMap(release, version, { checksums });
+  let result = buildAssetMap(release, { checksums });
   if (args.includes('--hash-downloads') && result.unverified.length) {
     const hashed = {};
     for (const name of result.unverified) {
@@ -139,7 +133,7 @@ async function main() {
       console.log(`  hashing ${name} (${Math.round(asset.size / 1e6)} MB)…`);
       hashed[name] = await getBytesHash(asset.browser_download_url);
     }
-    result = buildAssetMap(release, version, { checksums, hashed });
+    result = buildAssetMap(release, { checksums, hashed });
   }
 
   console.log(`\n${repo} ${tag}`);

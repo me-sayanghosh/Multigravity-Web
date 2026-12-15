@@ -8,7 +8,7 @@ export type Prerequisite = {
 };
 
 /**
- * What MultiGravity needs on every OS. It ships its own runtime (Electron),
+ * What MultiGravity needs on every OS. It is a native program,
  * so Node.js is not one of them.
  */
 export const prerequisites: Prerequisite[] = [
@@ -32,6 +32,6 @@ export const prerequisites: Prerequisite[] = [
   {
     icon: 'check',
     title: 'No Node.js needed',
-    description: 'The app bundles its own runtime. Download, install and sign in.',
+    description: 'The app is a native program. Download, install and sign in.',
   },
 ];
