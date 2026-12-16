@@ -5,6 +5,7 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { securityHeaders } from './src/config/securityHeaders';
+import { render404Html, renderPageHtml } from './src/config/seo';
 import { renderRobots, renderSitemap, sitemapPaths } from './src/config/sitemap';
 
 /** Writes sitemap.xml and robots.txt into the build from src/config/sitemap.ts. */
@@ -20,10 +21,12 @@ function seoFiles(): Plugin {
 }
 
 /**
- * Writes a copy of index.html for every page, and 404.html. With a 404.html,
- * Cloudflare Pages answers 404 for anything unknown. Without one it sends
- * index.html, also for a script that is missing for a moment during a deploy,
- * and browsers would keep that for a year.
+ * Writes the HTML file of every page, and 404.html. Each has its own title,
+ * description, canonical URL, share tags and structured data (see
+ * src/config/seo.ts), so search engines get them without running any script.
+ * With a 404.html, Cloudflare Pages answers 404 for anything unknown. Without
+ * one it sends index.html, also for a script that is missing for a moment
+ * during a deploy, and browsers would keep that for a year.
  */
 function pageFiles(): Plugin {
   let outDir = 'dist';
@@ -35,11 +38,14 @@ function pageFiles(): Plugin {
     },
     closeBundle() {
       const index = path.join(outDir, 'index.html');
-      for (const page of [...sitemapPaths().filter((p) => p !== '/'), '/404']) {
+      const template = fs.readFileSync(index, 'utf8');
+      fs.writeFileSync(index, renderPageHtml(template, '/'));
+      for (const page of sitemapPaths().filter((p) => p !== '/')) {
         const file = path.join(outDir, `${page}.html`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.copyFileSync(index, file);
+        fs.writeFileSync(file, renderPageHtml(template, page));
       }
+      fs.writeFileSync(path.join(outDir, '404.html'), render404Html(template));
     },
   };
 }

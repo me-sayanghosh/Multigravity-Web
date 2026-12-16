@@ -1,0 +1,20 @@
+# MultiGravity
+
+> MultiGravity is a desktop app for macOS (Apple Silicon), Windows (x64) and Linux (x64) that runs Google Antigravity CLI agents in parallel, each task in its own git worktree, and continues a chat on your next Google account when one runs out of quota. It is an independent project, not affiliated with or endorsed by Google.
+
+## Pages
+
+- [Home](https://multigravity.space/): what MultiGravity is, features, FAQ
+- [Features](https://multigravity.space/product): parallel agents, git worktrees, diff review, approvals, task queues, account failover
+- [Download](https://multigravity.space/download): installers, install commands and SHA-256 checksums for macOS, Windows and Linux
+- [Use cases](https://multigravity.space/use-cases): solo developers, team leads, security-minded engineers
+- [Security](https://multigravity.space/security): isolated profile per account, folder boundaries, approvals
+- [Release notes](https://multigravity.space/releases): changelog of every version
+
+## Facts
+
+- Needs Git. Installs Google's Antigravity CLI (agy) with one click if it is missing.
+- Never reads or stores passwords or OAuth tokens: each account signs in through the CLI's own Google sign-in, in an isolated profile folder.
+- For your own Google accounts only.
+- Install on macOS or Linux: `curl -fsSL https://multigravity.space/install.sh | sh`
+- Install on Windows: `powershell -c "irm https://multigravity.space/install.ps1 | iex"`

@@ -8,11 +8,7 @@ import styles from './UseCasesPage.module.css';
 export function UseCasesPage() {
   return (
     <div className={styles.page}>
-      <Seo
-        title="Use cases"
-        description="How developers use MultiGravity to run several Antigravity agents at once, keep every change reviewable and stay in control."
-        path="/use-cases"
-      />
+      <Seo path="/use-cases" />
       <PageHeader
         eyebrow="Use cases"
         title="However you work, every agent keeps moving"

@@ -4,6 +4,10 @@ export type UseCase = {
   slug: string;
   /** Short persona name, used as the card title. */
   title: string;
+  /** Title for search results, without the site name. */
+  seoTitle: string;
+  /** Searches this page should answer. */
+  keywords: string[];
   summary: string;
   /** Longer intro for the detail page. */
   intro: string;
@@ -16,6 +20,12 @@ export const useCases: UseCase[] = [
   {
     slug: 'solo-developer',
     title: 'Solo developer',
+    seoTitle: 'Antigravity Agents for Solo Developers',
+    keywords: [
+      'Antigravity for solo developers',
+      'AI agents side projects',
+      'parallel coding agents',
+    ],
     summary: 'Keep several side projects moving at once, each task on its own branch.',
     intro:
       'You have more ideas than hours. Connect a folder for each project, start an agent in each, and review the results when you come back.',
@@ -38,6 +48,8 @@ export const useCases: UseCase[] = [
   {
     slug: 'team-lead',
     title: 'Team lead',
+    seoTitle: 'Parallel Antigravity Agents for Team Leads',
+    keywords: ['AI agents for team leads', 'parallel code investigations', 'AI refactoring agents'],
     summary: 'Run parallel investigations and refactors, then review every change in one place.',
     intro:
       'Split a large change into tasks and run them side by side. Queues keep agents busy, and a dot in the sidebar shows which chats need your attention.',
@@ -61,6 +73,8 @@ export const useCases: UseCase[] = [
   {
     slug: 'security-conscious',
     title: 'Security-minded engineer',
+    seoTitle: 'Secure Antigravity Agents with Approval Gates',
+    keywords: ['secure AI coding agents', 'AI agent approvals', 'AI agent permission modes'],
     summary: 'Agents with strict folder boundaries, approval gates and no credential sharing.',
     intro:
       'You want agents, but on your terms. MultiGravity keeps accounts isolated, folders scoped, and risky commands behind an explicit approval.',

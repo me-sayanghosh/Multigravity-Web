@@ -6,6 +6,21 @@ for those).
 
 ## Unreleased
 
+- Search: every page now has its own title, description, canonical URL, keywords and share
+  tags written into its HTML file at build time. Before, all pages shipped the home page's tags
+  until JavaScript ran. Titles and descriptions for every page are in `src/config/seo.ts`.
+- Structured data (JSON-LD) on every page: Organization, WebSite, breadcrumbs, and the app
+  (SoftwareApplication) on Home and Download, plus the FAQ on Home. No prices are stated, as
+  there is no checkout yet.
+- The built pages also carry a plain HTML copy of their heading and text for crawlers that do
+  not run JavaScript. The 404 is `noindex` and has no canonical URL.
+- Six new FAQ answers for what people search for (what it is, running several Antigravity
+  agents, several Google accounts, quota, installing, operating systems).
+- Added `llms.txt`, an Atom feed link in the head, social image alt text, and a place for
+  Google and Bing verification tokens (`site.seo.verification`). `docs/SEO.md` says what is
+  left to do outside the code.
+- The Product menu no longer says "end-to-end encryption", which left the app with the phone
+  companion.
 - On a phone the navbar is a plain light bar across the top, with a black logo, black
   "MultiGravity" text, a black Download button and menu icon, instead of the dark notch.
 - Brought up to date with desktop 0.1.6: releases 0.1.4 to 0.1.6 and their notes on the
