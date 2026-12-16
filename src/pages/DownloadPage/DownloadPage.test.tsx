@@ -42,14 +42,6 @@ describe('DownloadPage', () => {
     }
   });
 
-  it('explains that the phone companion is paired, not downloaded', () => {
-    renderDownload();
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'On your phone, nothing to install' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Pair Mobile Device/)).toBeInTheDocument();
-  });
-
   it('shows a thank-you after a download starts', () => {
     renderDownload('/download#linux');
     const build = downloadsFor('linux')[0]!;

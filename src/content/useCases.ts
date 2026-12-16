@@ -16,14 +16,13 @@ export const useCases: UseCase[] = [
   {
     slug: 'solo-developer',
     title: 'Solo developer',
-    summary: 'Keep several side projects moving at once, each with its own account and branch.',
+    summary: 'Keep several side projects moving at once, each task on its own branch.',
     intro:
-      'You have more ideas than hours. Give each project its own account and folder, start an agent on each, and review the results when you come back.',
+      'You have more ideas than hours. Connect a folder for each project, start an agent in each, and review the results when you come back.',
     workflow: [
       {
         title: 'Connect each project folder',
-        description:
-          'Attach a folder to the account you use for it. It stays there between sessions.',
+        description: 'Add each folder once. It stays in the sidebar between sessions.',
       },
       {
         title: 'Start agents in parallel',
@@ -41,7 +40,7 @@ export const useCases: UseCase[] = [
     title: 'Team lead',
     summary: 'Run parallel investigations and refactors, then review every change in one place.',
     intro:
-      'Split a large change into tasks and run them side by side. Queues keep each account busy, and the overview shows what needs your attention.',
+      'Split a large change into tasks and run them side by side. Queues keep agents busy, and a dot in the sidebar shows which chats need your attention.',
     workflow: [
       {
         title: 'Split the work',
@@ -52,11 +51,12 @@ export const useCases: UseCase[] = [
         description: 'Line up the next prompts so agents keep working while you are in meetings.',
       },
       {
-        title: 'Approve from anywhere',
-        description: 'Get a push notification and approve risky commands from your phone.',
+        title: 'Approve risky commands',
+        description:
+          'Get a desktop notification and approve or deny risky commands when you are ready.',
       },
     ],
-    media: 'overview',
+    media: 'diff-review',
   },
   {
     slug: 'security-conscious',
@@ -71,7 +71,8 @@ export const useCases: UseCase[] = [
       },
       {
         title: 'Scope the workspace',
-        description: 'Attach folders as editable or read-only, with your own ignore rules.',
+        description:
+          'Agents work only in folders you have trusted, each task on its own git worktree.',
       },
       {
         title: 'Export with secrets redacted',
@@ -79,7 +80,7 @@ export const useCases: UseCase[] = [
           'Save transcripts and diffs as Markdown or JSON with tokens and keys scrubbed.',
       },
     ],
-    media: 'diff-review',
+    media: 'approval',
   },
 ];
 

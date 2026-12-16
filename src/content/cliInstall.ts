@@ -13,6 +13,11 @@ export type CliSnippet = {
  */
 export function cliSnippets(os: OS): CliSnippet[] {
   return os === 'windows'
-    ? [{ title: 'PowerShell', code: `irm ${site.url}/install.ps1 | iex` }]
+    ? [
+        {
+          title: 'Command Prompt or PowerShell',
+          code: `powershell -c "irm ${site.url}/install.ps1 | iex"`,
+        },
+      ]
     : [{ title: 'Terminal', code: `curl -fsSL ${site.url}/install.sh | sh` }];
 }

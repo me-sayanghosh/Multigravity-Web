@@ -28,7 +28,7 @@ export function StayInSync({ endpoint = newsletter.endpoint }: StayInSyncProps) 
             <p className={styles.lead}>
               {endpoint
                 ? 'An email when a new version ships. Nothing else.'
-                : 'Follow new releases on GitHub or in your feed reader.'}
+                : 'Follow new releases in your feed reader.'}
             </p>
           </div>
           {endpoint ? <SignupForm endpoint={endpoint} /> : <ReleaseFeeds />}
@@ -41,12 +41,7 @@ export function StayInSync({ endpoint = newsletter.endpoint }: StayInSyncProps) 
 function ReleaseFeeds() {
   return (
     <div className={styles.feeds}>
-      <Button href={site.links.releases} iconStart={<Icon name="github" />}>
-        Watch releases on GitHub
-      </Button>
-      <Button href={`${site.repo.url}/releases.atom`} variant="secondary">
-        Release feed (Atom)
-      </Button>
+      <Button href={`${site.repo.url}/releases.atom`}>Release feed (Atom)</Button>
     </div>
   );
 }

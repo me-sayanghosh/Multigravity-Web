@@ -1,0 +1,536 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -64,3 +64,6 @@ strip = true
+ # Unoptimised layout and text shaping make debug builds feel frozen.
+ [profile.dev.package."*"]
+ opt-level = 2
++
++[patch.crates-io]
++iced_winit = { path = "../vendor_iced_winit" }
+--- a/crates/mg-desktop/src/app.rs
++++ b/crates/mg-desktop/src/app.rs
+@@ -237,6 +237,7 @@ pub struct SentPrompt {
+ 
+ #[derive(Debug, Clone)]
+ pub enum Message {
++    Film(crate::film::Event),
+     // Lifecycle
+     Booted(Box<Result<BootStatePayload, String>>),
+     Core(Box<AppEvent>),
+--- a/crates/mg-desktop/src/film.rs
++++ b/crates/mg-desktop/src/film.rs
+@@ -0,0 +1,232 @@
++//! Films the app's own window: plays a script and saves every frame it can.
++use crate::app::{App, Message, Screen};
++use crate::update::update;
++use crate::Desktop;
++use iced::widget::text_editor;
++use iced::{window, Task};
++use std::io::Write;
++use std::process::{Command, Stdio};
++use std::sync::mpsc::{sync_channel, SyncSender};
++use std::time::{Duration, Instant};
++
++#[derive(Debug, Clone)]
++pub enum Event { Tick, Shot(f64, window::Screenshot) }
++
++type Act = Box<dyn Fn(&mut App) -> Task<Message>>;
++enum Step {
++    Wait(u64),
++    Do(Act),
++    Type(&'static str, u64),
++    Until(fn(&App) -> bool),
++    Mark(&'static str),
++    Scroll(f32, u64),
++    Roll,
++    Cut,
++    /// Saves the window as `<name>.png`.
++    Still(&'static str),
++    Quit,
++}
++
++pub struct Film {
++    out: String,
++    steps: std::collections::VecDeque<Step>,
++    since: Instant,
++    typed: usize,
++    rolling: Option<Instant>,
++    busy: bool,
++    sink: Option<SyncSender<(f64, window::Screenshot)>>,
++    writer: Option<std::thread::JoinHandle<()>>,
++    marks: Vec<(f64, String)>,
++    still: Option<&'static str>,
++}
++
++fn msg(m: Message) -> Step { Step::Do(Box::new(move |app| update(app, m.clone()))) }
++
++fn save(path: &str, shot: &window::Screenshot) {
++    let mut ff = Command::new("ffmpeg")
++        .args(["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{}x{}", shot.size.width, shot.size.height), "-i", "-", "-frames:v", "1", "-pix_fmt", "rgb24", path])
++        .stdin(Stdio::piped()).spawn().unwrap();
++    ff.stdin.take().unwrap().write_all(&shot.bytes).unwrap();
++    ff.wait().unwrap();
++}
++
++/// The site's screenshots: the film's story, stopped at the moments that matter.
++fn stills(root: &str) -> Vec<Step> {
++    use Step::*;
++    let bg = |folder: String, prompt: &'static str| Do(Box::new(move |app: &mut App| {
++        crate::update::start_chat(app, prompt.into(), vec![], Some(folder.clone()))
++    }));
++    let queue = |prompt: &'static str| Do(Box::new(move |app: &mut App| {
++        app.set_composer(prompt);
++        update(app, Message::Submit)
++    }));
++    let no_toast = || Do(Box::new(|app: &mut App| { app.toast = None; Task::none() }));
++    vec![
++        Until(|a| a.booted && a.main_window.is_some() && !a.accounts.is_empty()),
++        Wait(1500),
++        bg(format!("{root}/docs-site"), "Rewrite the quickstart guide"), Wait(700),
++        bg(format!("{root}/mobile-app"), "Fix the cold-start crash"), Wait(4000),
++        Do(Box::new(|app| {
++            let id = app.tasks.iter().find(|t| t.title.starts_with("Fix the cold-start")).unwrap().id.clone();
++            update(app, Message::SelectTask(id))
++        })),
++        Wait(900),
++        queue("Add a regression test for the crash"), Wait(400),
++        queue("Profile startup on a slow phone"), Wait(400),
++        queue("Update the release notes"), Wait(1200),
++        no_toast(), Wait(400), Still("queues"),
++        // Off the list again, so the later shots show one story each.
++        Do(Box::new(|app| {
++            let queued: Vec<_> = app.queue.values().flatten().map(|q| (q.account_id.clone(), q.id.clone())).collect();
++            Task::batch(queued.into_iter().map(|(account, id)| update(app, Message::RemoveQueued(account, id))).collect::<Vec<_>>())
++        })),
++        msg(Message::NewChat(Some(format!("{root}/storefront")))), Wait(900),
++        queue("Retry failed card charges"),
++        Until(|a| !a.approvals.is_empty()), Wait(1500), no_toast(), Wait(400), Still("approval"),
++        Do(Box::new(|app| { let id = app.approvals[0].id.clone(); update(app, Message::Approve(id, true)) })),
++        Until(|a| a.messages.values().flatten().any(|m| m.content.contains("three billing tests pass"))),
++        Wait(2500), no_toast(), Wait(400), Still("workspace"),
++        msg(Message::OpenReview), Wait(2500), no_toast(), Wait(400), Still("diff-review"),
++        msg(Message::TogglePanel), msg(Message::Go(Screen::Accounts)), Wait(2000), Still("accounts"),
++        Quit,
++    ]
++}
++
++impl Film {
++    pub fn from_env() -> Option<Self> {
++        let out = std::env::var("MG_FILM").ok()?;
++        let root = std::env::var("MG_FILM_REPOS").unwrap();
++        let bg = |folder: String, prompt: &'static str| Step::Do(Box::new(move |app: &mut App| {
++            crate::update::start_chat(app, prompt.into(), vec![], Some(folder.clone()))
++        }));
++        let shop = format!("{root}/storefront");
++        use Step::*;
++        let steps = if std::env::var("MG_FILM_STILLS").is_ok() { stills(&root) } else { vec![
++            Until(|a| a.booted && a.main_window.is_some() && !a.accounts.is_empty()),
++            Wait(1500),
++            bg(format!("{root}/docs-site"), "Rewrite the quickstart guide"), Wait(700),
++            bg(format!("{root}/mobile-app"), "Fix the cold-start crash"), Wait(900),
++            msg(Message::NewChat(Some(shop))), Wait(900),
++            Roll, Mark("start"), Wait(3200),
++            Mark("type"), Type("Retry failed card charges", 62), Mark("typed"),
++            Wait(700), Mark("send"), msg(Message::Submit),
++            Until(|a| a.messages.values().flatten().any(|m| m.content.starts_with("Quota reached"))), Mark("failover"),
++            Until(|a| !a.approvals.is_empty()), Mark("approval"), Wait(2600), Mark("approve"),
++            Do(Box::new(|app| { let id = app.approvals[0].id.clone(); update(app, Message::Approve(id, true)) })),
++            Until(|a| a.messages.values().flatten().any(|m| m.content.contains("three billing tests pass"))), Mark("answered"),
++            Wait(1800), Mark("review"), msg(Message::OpenReview), Wait(1900), Scroll(400.0, 1900), Wait(1500), Mark("apply"),
++            Do(Box::new(|app| {
++                let id = app.active_task.clone().unwrap();
++                let cs = app.changes.get(&id).unwrap().id.clone();
++                update(app, Message::DiffReview(cs, mg_domain::ChangeReviewState::Approved))
++            })),
++            Wait(3500), Cut,
++        ] };
++        Some(Self { out, steps: steps.into(), since: Instant::now(), typed: 0, rolling: None, busy: false, sink: None, writer: None, marks: vec![], still: None })
++    }
++
++    fn now(&self) -> f64 { self.rolling.map_or(0.0, |r| r.elapsed().as_secs_f64()) }
++
++    fn roll(&mut self) {
++        let (tx, rx) = sync_channel::<(f64, window::Screenshot)>(48);
++        let out = self.out.clone();
++        self.writer = Some(std::thread::spawn(move || {
++            let mut ff = None;
++            let mut times = Vec::new();
++            for (t, shot) in rx {
++                let ff = ff.get_or_insert_with(|| Command::new("ffmpeg")
++                    .args(["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{}x{}", shot.size.width, shot.size.height), "-r", "60", "-i", "-", "-c:v", "libx264rgb", "-preset", "ultrafast", "-crf", "0"])
++                    .arg(format!("{out}/raw.mkv")).stdin(Stdio::piped()).spawn().unwrap());
++                ff.stdin.as_mut().unwrap().write_all(&shot.bytes).unwrap();
++                times.push(t);
++            }
++            if let Some(mut ff) = ff { drop(ff.stdin.take()); ff.wait().unwrap(); }
++            std::fs::write(format!("{out}/times.json"), serde_json::to_string(&times).unwrap()).unwrap();
++        }));
++        self.sink = Some(tx);
++        self.rolling = Some(Instant::now());
++    }
++}
++
++pub fn handle(desktop: &mut Desktop, event: Event) -> Task<Message> {
++    let Some(mut film) = desktop.film.take() else { return Task::none() };
++    let mut task = Task::none();
++    match event {
++        Event::Shot(t, shot) => {
++            film.busy = false;
++            if let Some(name) = film.still.take() {
++                save(&format!("{}/{name}.png", film.out), &shot);
++                film.steps.pop_front();
++                film.since = Instant::now();
++            }
++            if let Some(sink) = &film.sink { let _ = sink.send((t, shot)); }
++        }
++        Event::Tick => {
++            task = step(&mut film, &mut desktop.app);
++        }
++    }
++    if film.rolling.is_some() && !film.busy {
++        if let Some(id) = desktop.app.main_window {
++            film.busy = true;
++            let t = film.now();
++            task = Task::batch([task, window::screenshot(id).map(move |s| Message::Film(Event::Shot(t, s)))]);
++        }
++    }
++    desktop.film = Some(film);
++    task
++}
++
++fn step(film: &mut Film, app: &mut App) -> Task<Message> {
++    let mut tasks = vec![];
++    loop {
++        let waited = film.since.elapsed();
++        let t = film.now();
++        let finished = match film.steps.front() {
++            None => break,
++            Some(Step::Wait(n)) => waited >= Duration::from_millis(*n),
++            Some(Step::Until(f)) => f(app),
++            Some(Step::Do(f)) => { tasks.push(f(app)); true }
++            Some(Step::Mark(name)) => { eprintln!("{t:.2} {name}"); film.marks.push((t, name.to_string())); true }
++            Some(Step::Type(text, pace)) => {
++                let due = ((waited.as_millis() as u64 / pace) as usize).min(text.chars().count());
++                for c in text.chars().skip(film.typed).take(due.saturating_sub(film.typed)) {
++                    tasks.push(update(app, Message::Compose(text_editor::Action::Edit(text_editor::Edit::Insert(c)))));
++                }
++                film.typed = due.max(film.typed);
++                due == text.chars().count()
++            }
++            Some(Step::Scroll(to, over)) => {
++                let x = (waited.as_millis() as f32 / *over as f32).min(1.0);
++                let eased = if x < 0.5 { 4.0 * x * x * x } else { 1.0 - (-2.0 * x + 2.0).powi(3) / 2.0 };
++                tasks.push(iced::widget::scrollable::scroll_to(
++                    iced::widget::scrollable::Id::new("diff-scroll"),
++                    iced::widget::scrollable::AbsoluteOffset { x: 0.0, y: to * eased },
++                ));
++                x >= 1.0
++            }
++            Some(Step::Still(name)) => {
++                if !film.busy {
++                    film.busy = true;
++                    film.still = Some(*name);
++                    tasks.push(window::screenshot(app.main_window.unwrap()).map(|s| Message::Film(Event::Shot(0.0, s))));
++                    break;
++                }
++                // Busy until the shot is in; `handle` then clears it and moves on.
++                false
++            }
++            Some(Step::Quit) => std::process::exit(0),
++            Some(Step::Roll) => { film.roll(); true }
++            Some(Step::Cut) => {
++                film.sink = None;
++                film.rolling = None;
++                if let Some(w) = film.writer.take() { w.join().unwrap(); }
++                std::fs::write(format!("{}/marks.json", film.out), serde_json::to_string(&film.marks).unwrap()).unwrap();
++                std::process::exit(0);
++            }
++        };
++        if !finished { break; }
++        film.steps.pop_front();
++        film.since = Instant::now();
++    }
++    Task::batch(tasks)
++}
+--- a/crates/mg-desktop/src/main.rs
++++ b/crates/mg-desktop/src/main.rs
+@@ -6,6 +6,7 @@ mod app;
+ mod dictation;
+ mod diff;
+ mod edits;
++mod film;
+ mod highlight;
+ mod icons;
+ mod markdown;
+@@ -48,6 +49,9 @@ fn default_data_dir() -> PathBuf {
+ 
+ fn adapter() -> Arc<dyn AgentEngineAdapter> {
+     let flag = |name: &str| std::env::var(name).as_deref() == Ok("1");
++    if std::env::var("MG_FILM").is_ok() {
++        return Arc::new(mg_engine::FilmAdapter::default());
++    }
+     if !flag("MG_E2E_MOCK") {
+         return Arc::new(AgyCliAdapter::new());
+     }
+@@ -126,6 +130,7 @@ struct Desktop {
+     app: App,
+     runtime: tokio::runtime::Handle,
+     headless: bool,
++    film: Option<film::Film>,
+     tray: Option<tray::TrayHandle>,
+ }
+ 
+@@ -214,13 +219,17 @@ fn main() -> iced::Result {
+             native::listen_to_menus();
+             native::init(move || quit_runtime.block_on(quit_core.shutdown()));
+             let mut app = App::new(boot_core.clone());
+-            app.frame = Frame::load(&boot_core.data_dir).fit(&native::screens());
++            app.frame = Frame::load(&boot_core.data_dir);
++            if std::env::var("MG_FILM").is_err() {
++                app.frame = app.frame.fit(&native::screens());
++            }
+             let (main, open) = iced::window::open(main_window(app.frame));
+             app.main_window = Some(main);
+             let desktop = Desktop {
+                 app,
+                 runtime: handle,
+                 headless,
++                film: film::Film::from_env(),
+                 tray: None,
+             };
+             let load = Task::perform(
+@@ -239,7 +248,11 @@ fn main() -> iced::Result {
+ }
+ 
+ fn update(desktop: &mut Desktop, message: Message) -> Task<Message> {
+-    let _guard = desktop.runtime.enter();
++    let handle = desktop.runtime.clone();
++    let _guard = handle.enter();
++    if let Message::Film(event) = message {
++        return film::handle(desktop, event);
++    }
+     // The tray must be created on the running event loop. Linux has none here: the
+     // tray library needs a GTK loop, and the app runs on winit.
+     if matches!(&message, Message::Booted(r) if r.is_ok())
+@@ -308,6 +321,9 @@ fn subscription(desktop: &Desktop) -> Subscription<Message> {
+         iced::event::listen_with(pointer::window_events),
+         iced::time::every(Duration::from_secs(60)).map(|_| Message::Tick),
+     ];
++    if desktop.film.is_some() {
++        subs.push(iced::time::every(Duration::from_millis(8)).map(|_| Message::Film(film::Event::Tick)));
++    }
+     // Redraws the recording timer.
+     if desktop.app.recording.is_some() {
+         subs.push(iced::time::every(Duration::from_millis(250)).map(|_| Message::Noop));
+--- a/crates/mg-desktop/src/update.rs
++++ b/crates/mg-desktop/src/update.rs
+@@ -1009,6 +1009,7 @@ fn after(app: &mut App) -> Task<Message> {
+ 
+ pub fn handle(app: &mut App, message: Message) -> Task<Message> {
+     match message {
++        Message::Film(_) => {}
+         Message::Booted(result) => match *result {
+             Ok(boot) => {
+                 app.booted = true;
+--- a/crates/mg-engine/src/film_adapter.rs
++++ b/crates/mg-engine/src/film_adapter.rs
+@@ -0,0 +1,181 @@
++//! Demo engine for the product film: scripted turns that really edit the worktree.
++use crate::adapter::*;
++use crate::mock_adapter::MockEngineAdapter;
++use async_trait::async_trait;
++use mg_domain::{ApprovalKind, ApprovalRiskLevel, EffortLevel, EngineHealthStatus, LocalPermissionMode, ModelDescriptor, PromptAttachment, UsageLimit};
++use std::collections::HashMap;
++use std::path::{Path, PathBuf};
++use std::sync::{Arc, Mutex};
++use std::time::Duration;
++use tokio::sync::{broadcast, oneshot};
++
++const RETRY: &str = r#"const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
++
++/** Runs `fn`, doubling the pause after every failure. */
++export async function withRetry<T>(fn: () => Promise<T>, attempts = 4): Promise<T> {
++  for (let attempt = 1; ; attempt++) {
++    try {
++      return await fn();
++    } catch (error) {
++      if (attempt >= attempts) throw error;
++      await wait(2 ** attempt * 100);
++    }
++  }
++}
++"#;
++const BILLING: &str = r#"import { gateway } from './gateway';
++import { withRetry } from './retry';
++
++export type Charge = { id: string; amount: number; currency: string };
++
++export async function chargeCard(amount: number, currency = 'usd'): Promise<Charge> {
++  if (amount <= 0) throw new Error('Amount must be positive');
++  return withRetry(() => gateway.charge({ amount, currency }));
++}
++"#;
++const TESTS: &str = r#"import { expect, test, vi } from 'vitest';
++import { chargeCard } from './billing';
++import { gateway } from './gateway';
++
++test('charges the card once when the gateway is healthy', async () => {
++  await chargeCard(4200);
++  expect(gateway.charge).toHaveBeenCalledTimes(1);
++});
++
++test('retries with backoff until the gateway recovers', async () => {
++  vi.mocked(gateway.charge).mockRejectedValueOnce(new Error('503'));
++  await expect(chargeCard(4200)).resolves.toMatchObject({ amount: 4200 });
++});
++
++test('gives up after four attempts', async () => {
++  vi.mocked(gateway.charge).mockRejectedValue(new Error('503'));
++  await expect(chargeCard(4200)).rejects.toThrow('503');
++});
++"#;
++
++pub struct FilmSession {
++    id: String,
++    cwd: PathBuf,
++    events: broadcast::Sender<EngineEvent>,
++    perms: Mutex<HashMap<String, oneshot::Sender<bool>>>,
++}
++
++async fn ms(n: u64) { tokio::time::sleep(Duration::from_millis(n)).await }
++
++impl FilmSession {
++    fn emit(&self, e: EngineEvent) { let _ = self.events.send(e); }
++    async fn tool(&self, n: &str, title: &str, hold: u64, output: Option<&str>) {
++        let call = |status| EngineEvent::ToolCall { tool_call_id: n.into(), title: title.into(), status, output: None };
++        self.emit(call(ToolCallStatus::Running));
++        ms(hold).await;
++        let mut done = call(ToolCallStatus::Done);
++        if let EngineEvent::ToolCall { output: o, .. } = &mut done { *o = output.map(Into::into); }
++        self.emit(done);
++    }
++    async fn say(&self, text: &str, pace: u64) {
++        for word in text.split_inclusive(' ') {
++            self.emit(EngineEvent::TextDelta { delta: word.into() });
++            ms(pace).await;
++        }
++    }
++    fn done(&self) {
++        let usage = EngineUsageSnapshot { tokens_in: 8200, tokens_out: 1450, thinking_tokens: 620, cache_read_tokens: 5100, total_tokens: 10270 };
++        self.emit(EngineEvent::Usage { usage: usage.clone() });
++        self.emit(EngineEvent::TurnDone { stop_reason: "end_turn".into(), usage: Some(usage) });
++    }
++    fn write(&self, rel: &str, body: &str) { let _ = std::fs::write(self.cwd.join(rel), body); }
++    fn at(&self, rel: &str) -> &Path { let _ = rel; &self.cwd }
++}
++
++#[async_trait]
++impl EngineSessionHandle for FilmSession {
++    fn session_id(&self) -> &str { &self.id }
++    fn pid(&self) -> Option<u32> { None }
++    async fn send_prompt(&self, prompt: &str, _a: &[PromptAttachment]) -> anyhow::Result<()> {
++        if !prompt.contains("card charges") {
++            // Other agents, busy in the background. For the stills they stay busy, on something to look at.
++            if std::env::var("MG_FILM_STILLS").is_ok() {
++                if prompt.contains("quickstart") { self.tool("s0", "Read src/index.ts", 3_600_000, None).await; }
++                self.say("I'll reproduce the crash first, then trace what runs before the first screen.\n\n", 5).await;
++                self.tool("s1", "Read src/boot.ts", 300, None).await;
++                self.tool("s2", "Search openStore in src", 300, None).await;
++                self.tool("s3", "Run npm run start:cold", 300, Some("TypeError: store is undefined")).await;
++                self.say("Found it. The home screen reads the cart before the store has opened, so a cold start crashes while a warm one works. I'm moving `openStore()` ahead of the first render.\n\n", 5).await;
++                self.tool("s4", "Edit src/boot.ts", 3_600_000, None).await;
++            }
++            let turns = if prompt.contains("quickstart") { 7 } else { 9 };
++            for i in 0..turns { self.tool(&format!("bg{i}"), "Read src/index.ts", 900, None).await; ms(300).await; }
++            self.say("Done. The guide is shorter and every command in it was run.", 20).await;
++            self.done();
++            return Ok(());
++        }
++        // The second account finds the first one's edits already in the worktree.
++        if !self.at("src").join("src/retry.ts").exists() {
++            ms(900).await;
++            self.tool("t1", "Read src/billing.ts", 650, None).await;
++            ms(120).await;
++            self.tool("t2", "Search chargeCard in src", 600, None).await;
++            ms(120).await;
++            self.tool("t3", "Read src/gateway.ts", 550, None).await;
++            ms(250).await;
++            self.tool("t4", "Create src/retry.ts", 850, None).await;
++            self.write("src/retry.ts", RETRY);
++            ms(120).await;
++            self.tool("t5", "Edit src/billing.ts", 900, None).await;
++            self.write("src/billing.ts", BILLING);
++            ms(500).await;
++            self.emit(EngineEvent::QuotaHit { message: "Quota exhausted (429 RESOURCE_EXHAUSTED). Retry-After: 9000".into() });
++            anyhow::bail!("Quota exhausted");
++        }
++        ms(1500).await;
++        self.tool("u1", "Edit src/billing.test.ts", 1000, None).await;
++        self.write("src/billing.test.ts", TESTS);
++        ms(400).await;
++        let (tx, rx) = oneshot::channel();
++        self.perms.lock().unwrap().insert("p1".into(), tx);
++        self.emit(EngineEvent::PermissionRequest { request: RawPermissionRequest {
++            id: "p1".into(), title: "Run the billing tests in this task's worktree".into(), kind: ApprovalKind::Execute,
++            risk_level: ApprovalRiskLevel::Medium, command_or_path: "npm test -- src/billing.test.ts".into(),
++            created_at: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64,
++        }});
++        let _ = rx.await;
++        self.tool("u2", "Run npm test -- src/billing.test.ts", 1500, Some("3 passed")).await;
++        ms(350).await;
++        self.say("`chargeCard` now retries failed charges with exponential backoff.\n\n- **Backoff:** up to four attempts, waiting 200, 400, then 800 ms\n- **Reusable:** the logic lives in `src/retry.ts`, so refunds can use it too\n- **Covered:** all three billing tests pass", 34).await;
++        ms(200).await;
++        self.done();
++        Ok(())
++    }
++    async fn respond_to_permission(&self, id: &str, approved: bool) -> anyhow::Result<()> {
++        if let Some(tx) = self.perms.lock().unwrap().remove(id) { let _ = tx.send(approved); }
++        Ok(())
++    }
++    async fn set_model_and_effort(&self, _: &str, _: EffortLevel) -> anyhow::Result<()> { Ok(()) }
++    async fn set_permission_mode(&self, _: LocalPermissionMode) -> anyhow::Result<()> { Ok(()) }
++    async fn stop(&self) -> anyhow::Result<()> {
++        self.emit(EngineEvent::Exit { code: Some(0), signal: None });
++        Ok(())
++    }
++    fn subscribe(&self) -> broadcast::Receiver<EngineEvent> { self.events.subscribe() }
++}
++
++#[derive(Default)]
++pub struct FilmAdapter { base: MockEngineAdapter }
++
++#[async_trait]
++impl AgentEngineAdapter for FilmAdapter {
++    fn name(&self) -> &str { "film" }
++    async fn check_health(&self) -> EngineHealthStatus { self.base.check_health().await }
++    async fn authenticate_interactive(&self, p: &str, o: AuthInteractiveOptions) -> AuthInteractiveResult { self.base.authenticate_interactive(p, o).await }
++    async fn list_models(&self, p: &str) -> anyhow::Result<Vec<ModelDescriptor>> { self.base.list_models(p).await }
++    async fn get_usage_limits(&self, profile: &str) -> anyhow::Result<Vec<UsageLimit>> {
++        let left = if profile.ends_with("maya") { 6 } else if profile.ends_with("studio") { 88 } else { 100 };
++        let mut limits = self.base.get_usage_limits(profile).await?;
++        for l in &mut limits { if l.name.starts_with("Five") { l.remaining_percent = left; } else { l.remaining_percent = 40 + left / 2; } }
++        Ok(limits)
++    }
++    async fn start_session(&self, o: EngineSessionOptions) -> anyhow::Result<Arc<dyn EngineSessionHandle>> {
++        let (events, _) = broadcast::channel(8192);
++        Ok(Arc::new(FilmSession { id: format!("film-{}", o.task_id), cwd: o.cwd.into(), events, perms: Default::default() }))
++    }
++}
+--- a/crates/mg-engine/src/lib.rs
++++ b/crates/mg-engine/src/lib.rs
+@@ -2,6 +2,7 @@ pub mod adapter;
+ pub mod agy_adapter;
+ pub mod direct_google_signin;
+ pub mod install_cli;
++pub mod film_adapter;
+ pub mod mock_adapter;
+ pub mod model_catalog;
+ pub mod profile_manager;
+@@ -12,6 +13,7 @@ pub use adapter::*;
+ pub use agy_adapter::*;
+ pub use direct_google_signin::*;
+ pub use install_cli::*;
++pub use film_adapter::*;
+ pub use mock_adapter::*;
+ pub use model_catalog::*;
+ pub use profile_manager::*;

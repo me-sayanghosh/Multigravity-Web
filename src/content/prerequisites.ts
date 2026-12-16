@@ -15,13 +15,13 @@ export const prerequisites: Prerequisite[] = [
   {
     icon: 'terminal',
     title: `${engineRequirement.name} ${engineRequirement.minVersion}+`,
-    description: `MultiGravity runs Google's own CLI for every account (supported range ${engineRequirement.range}). It looks in ~/.local/bin and on your PATH, or you can set a custom path in the app.`,
+    description: `MultiGravity runs Google's own CLI for every account (supported range ${engineRequirement.range}). If it is missing, the app installs it for you with one click.`,
   },
   {
     icon: 'branch',
     title: 'Git',
     description:
-      'Each task gets its own git worktree, so parallel agents never touch your checkout. Read-only folders work without it.',
+      'Each task gets its own git worktree, so parallel agents never touch your checkout.',
   },
   {
     icon: 'lock',

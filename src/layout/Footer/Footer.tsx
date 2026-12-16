@@ -7,9 +7,8 @@ import styles from './Footer.module.css';
 
 type Social = { label: string; href: string; icon: IconName };
 
-/** GitHub plus any social profiles that are configured (empty ones are skipped). */
+/** Any social profiles that are configured (empty ones are skipped). */
 const candidates: { label: string; href: string | null; icon: IconName }[] = [
-  { label: 'GitHub', href: site.links.github, icon: 'github' },
   { label: 'X', href: site.social.x, icon: 'x' },
   { label: 'YouTube', href: site.social.youtube, icon: 'youtube' },
 ];

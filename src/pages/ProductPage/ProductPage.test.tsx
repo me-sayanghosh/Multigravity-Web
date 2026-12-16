@@ -22,11 +22,6 @@ describe('ProductPage', () => {
     }
   });
 
-  it('keeps the nav’s /product#mobile link working', () => {
-    renderPage();
-    expect(document.getElementById('mobile')).not.toBeNull();
-  });
-
   it('lists the smaller capabilities', () => {
     renderPage();
     for (const item of capabilities) {

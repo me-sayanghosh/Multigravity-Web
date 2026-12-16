@@ -12,15 +12,15 @@ export const capabilities: Capability[] = [
   },
   {
     icon: 'check',
-    title: 'Approvals you can edit',
+    title: 'Approvals at a key press',
     description:
-      'Risky commands, deletions and out-of-folder actions pause for you. Approve with Y, reject with N, or edit the command first.',
+      'Risky commands, deletions and out-of-folder actions pause for you. You see the whole command, then approve with Y or deny with N.',
   },
   {
     icon: 'terminal',
     title: 'Model and effort picker',
     description:
-      'Choose the model and thinking effort for each task, and see token usage per task and per account.',
+      'Choose the model and thinking effort for each task, and see how much of each account’s limit is left.',
   },
   {
     icon: 'branch',
@@ -32,7 +32,7 @@ export const capabilities: Capability[] = [
     icon: 'lock',
     title: 'Workspace trust',
     description:
-      'New folders show their size and file count before you trust them, and take your own ignore rules on top of .gitignore.',
+      'New folders show their size and file count before you trust them, and nothing runs in them until you do.',
   },
   {
     icon: 'download',

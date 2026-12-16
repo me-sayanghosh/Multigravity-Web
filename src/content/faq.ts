@@ -4,7 +4,7 @@ export const faq: FaqItem[] = [
   {
     question: 'What do I need before installing MultiGravity?',
     answer:
-      'Install the Antigravity CLI (agy) 1.5.19 or later and Git. MultiGravity drives the official CLI you already have; it does not replace it.',
+      'Only Git. MultiGravity drives Google’s official Antigravity CLI and installs it with one click if you do not have it yet.',
   },
   {
     question: 'Does MultiGravity see my passwords or tokens?',
@@ -20,11 +20,6 @@ export const faq: FaqItem[] = [
     question: 'Will parallel agents overwrite each other’s changes?',
     answer:
       'No. Every task that edits a folder works on its own git worktree branch. Changes reach your checkout only when you approve them.',
-  },
-  {
-    question: 'How does the mobile companion stay private?',
-    answer:
-      'Your phone and desktop pair with a QR code and share keys directly. Messages are end-to-end encrypted, and the relay only forwards ciphertext. You can also skip the relay and connect over Tailscale.',
   },
   {
     question: 'Which build should I download?',

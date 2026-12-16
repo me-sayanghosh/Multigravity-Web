@@ -1,6 +1,6 @@
 /**
- * App screenshots, captured from the desktop app's mock mode (sample repo,
- * no real accounts) by scripts/capture-screenshots.mjs and converted by
+ * App screenshots, captured from the desktop app with sample accounts and
+ * projects by scripts/film/stills.mjs and converted by
  * scripts/optimize-screenshots.mjs. Each is 1440×900 at full size.
  */
 // Every optimized file, keyed by path: './overview-960.avif' → its URL.
@@ -49,23 +49,26 @@ function screenshot(name: string, alt: string): Screenshot {
 }
 
 export const screenshots = {
-  overview: screenshot(
-    'overview',
-    'MultiGravity overview: three accounts side by side, one waiting for approval with three queued tasks',
+  accounts: screenshot(
+    'accounts',
+    'The Accounts page: Maya, Studio and Lab in priority order, with Maya out of quota and Studio next in line',
   ),
   workspace: screenshot(
     'workspace',
-    'A task asking for approval before running a command, with the sidebar listing every account',
+    'A finished task with its summary and three changed files, while agents in two other projects are still working',
+  ),
+  approval: screenshot(
+    'approval',
+    'An agent waiting for approval to run the billing tests, with Deny and Approve buttons under the command',
   ),
   'diff-review': screenshot(
     'diff-review',
-    'Diff review of a change on its own worktree branch, with Reject, Request Changes and Approve & Apply',
+    'The Review panel beside a chat: changed files, a line-by-line diff, and Approve & apply, Request changes and Reject',
   ),
   queues: screenshot(
     'queues',
-    'A task queue with three follow-up prompts waiting behind the running task',
+    'An agent fixing a crash, with three more prompts queued above the message box',
   ),
-  shortcuts: screenshot('shortcuts', 'The keyboard shortcuts sheet'),
 } satisfies Record<string, Screenshot>;
 
 export type ScreenshotKey = keyof typeof screenshots;

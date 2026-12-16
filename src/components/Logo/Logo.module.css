@@ -19,25 +19,10 @@
   transition: transform var(--duration-normal) var(--ease-out-cubic);
 }
 
-/* Subtle orbital precession and ascending lift when the logo (or a link around it) is hovered. */
-:is(a, button):hover .orbitOuter,
-.logo:hover .orbitOuter {
-  transform: translate(-2%, 2%);
-}
-
-:is(a, button):hover .orbitInner,
-.logo:hover .orbitInner {
-  transform: translate(2%, -2%);
-}
-
-:is(a, button):hover .core,
-.logo:hover .core {
-  transform: scale(1.06);
-}
-
-:is(a, button):hover .satellite,
-.logo:hover .satellite {
-  transform: translate(6%, -6%);
+/* A small lift when the logo (or a link around it) is hovered. */
+:is(a, button):hover .body,
+.logo:hover .body {
+  transform: translateY(-3%);
 }
 
 .wordmark {

@@ -7,7 +7,7 @@ export const site = {
   name: 'MultiGravity',
   tagline: 'One command center for every agent.',
   description:
-    'MultiGravity runs parallel Antigravity agents across all of your own accounts, each in an isolated profile and git worktree, from one desktop app for macOS, Windows and Linux.',
+    'MultiGravity runs Antigravity agents in parallel, each in its own git worktree, and moves to your next account when one runs out of quota. One desktop app for macOS, Windows and Linux.',
   /** Canonical origin of the deployed site, without a trailing slash. */
   url: 'https://multigravity.space',
   locale: 'en',

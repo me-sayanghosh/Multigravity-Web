@@ -20,15 +20,8 @@ describe('Logo', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
-  it('gives each instance its own gradient ids', () => {
-    const { container } = render(
-      <>
-        <Logo />
-        <Logo />
-      </>,
-    );
-    const ids = Array.from(container.querySelectorAll('linearGradient'), (el) => el.id);
-    expect(ids.length).toBeGreaterThanOrEqual(2);
-    expect(new Set(ids).size).toBe(ids.length);
+  it('draws the mark in the surrounding text colour', () => {
+    const { container } = render(<Logo variant="mark" />);
+    expect(container.querySelector('path')).toHaveAttribute('fill', 'currentColor');
   });
 });

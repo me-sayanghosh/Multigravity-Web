@@ -19,13 +19,13 @@ export function ProductPage() {
     <div className={styles.page}>
       <Seo
         title="Product"
-        description="Run Antigravity agents for each of your Google accounts side by side, with a git worktree per task, diff review, task queues and an encrypted phone companion."
+        description="Run Antigravity agents in parallel, with a git worktree per task, diff review, task queues, and failover between your own Google accounts."
         path="/product"
       />
       <PageHeader
         eyebrow="Product overview"
         title="A command center for every account you own"
-        lead="MultiGravity runs Antigravity agents for each of your Google accounts side by side, keeps their work on separate branches, and lets you follow along from your phone."
+        lead="MultiGravity runs Antigravity agents in parallel, keeps their work on separate branches, and moves to your next Google account when one runs out of quota."
       >
         <DownloadCta os={os} size="lg" />
         <Button href="/security" variant="secondary" size="lg">

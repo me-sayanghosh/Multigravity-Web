@@ -2,21 +2,23 @@ import { expect, test } from '@playwright/test';
 import { platforms, spoofPlatform } from './platform';
 
 const desktops = [
-  { os: 'mac', label: 'Download for macOS', tab: 'macOS' },
-  { os: 'windows', label: 'Download for Windows', tab: 'Windows' },
-  { os: 'linux', label: 'Download for Linux', tab: 'Linux' },
+  { os: 'mac', label: 'Download for macOS', command: 'install.sh' },
+  { os: 'windows', label: 'Download for Windows', command: 'install.ps1' },
+  { os: 'linux', label: 'Download for Linux', command: 'install.sh' },
 ] as const;
 
-for (const { os, label, tab } of desktops) {
-  test(`visitor on ${os}: hero offers “${label}” and lands on that tab`, async ({ page }) => {
+for (const { os, label, command } of desktops) {
+  test(`visitor on ${os}: hero offers “${label}”, then the plans and the install pop-up`, async ({
+    page,
+  }) => {
     await spoofPlatform(page, platforms[os]);
     await page.goto('/');
-    const cta = page.getByRole('main').getByRole('link', { name: label }).first();
-    await expect(cta).toBeVisible();
-    await expect(cta).toHaveAttribute('href', `/download#${os}`);
-    await cta.click();
-    await expect(page).toHaveURL(new RegExp(`/download#${os}$`));
-    await expect(page.getByRole('tab', { name: tab, selected: true })).toBeVisible();
+    await page.getByRole('main').getByRole('button', { name: label }).first().click();
+    await expect(page).toHaveURL(/\/#download$/);
+    await expect(page.getByRole('heading', { name: /free for 48 hours/i })).toBeInViewport();
+
+    await page.getByRole('button', { name: 'Download free' }).click();
+    await expect(page.getByRole('dialog')).toContainText(command);
   });
 }
 
@@ -25,11 +27,9 @@ test('visitor on a phone is not offered a desktop installer in the hero or nav',
 }) => {
   await spoofPlatform(page, platforms.iphone);
   await page.goto('/');
-  // The "Which builds should I download?" section lists every OS on purpose;
-  // the personalised buttons (hero, nav) fall back to a plain "Download".
-  const plain = page.getByRole('link', { name: 'Download', exact: true });
-  await expect(plain.first()).toHaveAttribute('href', '/download');
+  // The personalised buttons (hero, nav) fall back to a plain "Download".
   await expect(
-    page.getByRole('main').getByRole('link', { name: 'Download', exact: true }).first(),
+    page.getByRole('main').getByRole('button', { name: 'Download', exact: true }).first(),
   ).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Download for/ })).toHaveCount(0);
 });

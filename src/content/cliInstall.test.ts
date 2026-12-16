@@ -7,7 +7,7 @@ describe('cliSnippets', () => {
     expect(cliSnippets('mac').map((s) => s.code)).toEqual([install]);
     expect(cliSnippets('linux').map((s) => s.code)).toEqual([install]);
     expect(cliSnippets('windows').map((s) => s.code)).toEqual([
-      'irm https://multigravity.space/install.ps1 | iex',
+      'powershell -c "irm https://multigravity.space/install.ps1 | iex"',
     ]);
   });
 });

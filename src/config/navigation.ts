@@ -31,17 +31,12 @@ export const mainNav: NavItem[] = [
       {
         label: 'Overview',
         href: '/product',
-        description: 'Parallel agents across all your accounts',
+        description: 'Parallel agents and account failover',
       },
       {
         label: 'Security',
         href: '/security',
         description: 'Isolated profiles and end-to-end encryption',
-      },
-      {
-        label: 'Mobile companion',
-        href: '/product#mobile',
-        description: 'Approve and follow tasks from your phone',
       },
       { label: 'Download', href: '/download', description: 'macOS, Windows and Linux' },
     ],
@@ -49,10 +44,7 @@ export const mainNav: NavItem[] = [
   { label: 'Use cases', href: '/use-cases' },
   {
     label: 'Resources',
-    links: [
-      { label: 'Releases', href: '/releases', description: 'What changed in each version' },
-      { label: 'GitHub', href: site.links.github, description: 'Downloads and issues' },
-    ],
+    links: [{ label: 'Releases', href: '/releases', description: 'What changed in each version' }],
   },
 ];
 

@@ -1,0 +1,142 @@
+.backdrop {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.55);
+  animation: fade-in var(--duration-normal) var(--ease-standard);
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  width: min(600px, 100%);
+  padding: var(--space-xl);
+  border-radius: var(--shape-corner-lg);
+  background: var(--theme-surface);
+  color: var(--theme-on-surface);
+  box-shadow: 0 24px 80px -16px rgba(0, 0, 0, 0.5);
+  animation: dialog-in var(--duration-slow) var(--ease-out-expo);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .dialog {
+    animation: none;
+  }
+}
+
+.close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--theme-surface-container);
+  color: var(--theme-on-surface-variant);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--theme-surface-container-high);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  color: var(--theme-on-surface-muted);
+  font-size: var(--sm-size);
+}
+
+.lead {
+  margin: 0;
+  color: var(--theme-on-surface-variant);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--theme-surface-container-high);
+  font-size: var(--sm-size);
+  font-weight: var(--font-weight-medium);
+}
+
+.stepTitle,
+.stepText {
+  margin: 0;
+}
+
+.stepTitle {
+  font-weight: var(--font-weight-medium);
+}
+
+.stepText {
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+}
+
+.script {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  align-self: flex-start;
+  color: var(--theme-accent);
+  font-size: var(--sm-size);
+}
+
+.alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--theme-surface-container-high);
+}
+
+.alt p {
+  margin: 0;
+  color: var(--theme-on-surface-variant);
+  font-size: var(--sm-size);
+}

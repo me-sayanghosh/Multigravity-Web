@@ -4,6 +4,26 @@ All notable changes to the MultiGravity website. This is the site's own
 history, separate from the desktop app's releases (see `src/content/changelog.ts`
 for those).
 
+## Unreleased
+
+- The tour under the hero is now a 30-second recording of the current app (0.1.6) instead
+  of four screenshots of the old one. It plays silently while on screen and can be paused
+  by clicking it. `scripts/film` records and renders it again for a new release.
+- New screenshots of the current app in Features, Use cases and Product, with the film's
+  sample accounts. `npm run screenshots:capture` takes them; the old Electron script is gone.
+- Copy no longer mentions what the current app does not have: the Overview page, workspace
+  presets, reordering a queue, side-by-side diffs, editing a command before approving it,
+  read-only folders, and custom ignore rules.
+- The site no longer says accounts run in parallel: agents do, and the next account takes
+  over when one runs out of quota. Share image included.
+- The platform links under the hero are at least 24px tall, so they are easier to tap.
+- Install pop-up (one command, script link, installer fallback) and a plans section
+  on the home page that every Download button scrolls to.
+- Free for 48 hours, then Pro: $3 a month, or $19 once (shown against a struck-through
+  $39). Front end only for now: no checkout is connected.
+- Removed the phone companion everywhere (feature, FAQ, security and legal copy,
+  diagram, download-page block, nav link) and the GitHub buttons.
+
 ## 1.0.0
 
 First complete version of the site, in showcase mode: the download links use
