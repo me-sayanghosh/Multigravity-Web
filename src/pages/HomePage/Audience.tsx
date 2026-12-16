@@ -17,7 +17,7 @@ const options: [Option, Option] = [
     icon: 'download',
     title: 'Just the desktop app',
     description:
-      'Install it, sign in once per account, and start. Everything runs on your machine; the phone companion is optional.',
+      'Install it, sign in once per account, and start. Everything runs on your machine.',
     points: [
       'macOS, Windows and Linux',
       'Works with the Antigravity CLI you already have',
@@ -26,13 +26,13 @@ const options: [Option, Option] = [
   },
   {
     icon: 'terminal',
-    title: 'Your phone, on your terms',
+    title: 'Stay up to date',
     description:
-      'Coming soon: run a small relay yourself that only ever forwards ciphertext, or skip it and connect over Tailscale.',
+      'Updates install from inside the app, and only with a valid signature. Read what changed in every version.',
     points: [
-      'Zero plaintext on the relay, nothing stored',
-      'Or go direct over Tailscale, no relay at all',
-      'Follow the releases to hear when it is public',
+      'Signed, checksum-verified updates',
+      'Release notes for every version',
+      'Nothing to configure',
     ],
   },
 ];

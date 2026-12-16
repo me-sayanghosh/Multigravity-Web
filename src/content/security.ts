@@ -33,36 +33,12 @@ export const securityTopics: SecurityTopic[] = [
     ],
   },
   {
-    id: 'remote',
-    title: 'The phone link is end-to-end encrypted',
-    lead: 'Remote access is off until you turn it on. When it is on, the relay passes along messages it cannot read.',
-    points: [
-      'X25519 key exchange, HKDF-SHA256 key derivation and AES-256-GCM encryption, with separate keys each way',
-      'Sequence numbers and a replay window drop repeated or stale messages',
-      'Pairing uses a single-use QR code signed with Ed25519; its keys never touch the relay',
-      'The relay rejects plaintext, rate-limits, and sends push notifications without account names, prompts or diffs',
-      'By default the desktop only connects outward; a direct link is allowed only to private, Tailscale or loopback addresses',
-    ],
-  },
-  {
-    id: 'phone-limits',
-    title: 'Your phone can do less than your desktop',
-    lead: 'A paired phone can follow tasks and answer approvals, but security-sensitive actions stay on the desktop.',
-    points: [
-      'A phone cannot add or remove accounts, pair or revoke devices, or change security settings',
-      'It cannot attach folders outside the ones already attached, or skip an approval',
-      'Destructive prompts sent from the phone still need confirming on the desktop',
-      'The phone app is locked by a passkey or PIN, and sessions expire on a timer you set',
-      'Revoking a device disconnects it at once and invalidates its keys',
-    ],
-  },
-  {
     id: 'data',
     title: 'What leaves your machine',
-    lead: 'Code, chats, diffs and usage stay on your computer. Only two kinds of traffic go out.',
+    lead: 'Code, chats, diffs and usage stay on your computer. Only a little traffic goes out.',
     points: [
       'The Antigravity CLI talking to Google, for each of your accounts',
-      'Encrypted messages to your relay, only while remote access is on',
+      'Update checks, and the download of a new version when you install it',
       'The CLI runs with its telemetry disabled, and the app collects no background analytics',
     ],
   },

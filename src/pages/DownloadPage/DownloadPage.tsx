@@ -11,7 +11,6 @@ import { recommendDownload } from '@/lib/recommendDownload';
 import { JsonLd, Seo, softwareApplication } from '@/components/Seo';
 import { OsPanel } from './OsPanel';
 import { DownloadToast } from './DownloadToast';
-import { MobileCompanion } from './MobileCompanion';
 import { PlatformTabs } from './PlatformTabs';
 import { Prerequisites } from './Prerequisites';
 import styles from './DownloadPage.module.css';
@@ -81,8 +80,6 @@ export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
       </section>
 
       <Prerequisites />
-
-      <MobileCompanion />
 
       {downloaded && <DownloadToast asset={downloaded} preview={showcase} onClose={closeToast} />}
     </div>

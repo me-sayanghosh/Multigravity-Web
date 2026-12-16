@@ -37,12 +37,16 @@ describe('HomePage', () => {
   it('has a free download section that opens the install pop-up', async () => {
     const user = userEvent.setup();
     renderHome();
-    const section = screen.getByRole('region', { name: /Free for good/ });
+    const section = screen.getByRole('region', { name: /Try it free for 48 hours/ });
     expect(section).toHaveAttribute('id', 'download');
     expect(within(section).getByText('MultiGravity Pro')).toBeInTheDocument();
     const cta = within(section).getByRole('button', { name: /^Get Pro for \$\d+ a month$/ });
+    expect(within(section).queryByText('$39')).not.toBeInTheDocument();
     await user.click(within(section).getByRole('button', { name: 'Once' }));
-    expect(within(section).getByRole('button', { name: /^Get Pro for \$\d+ once$/ })).toBe(cta);
+    expect(within(section).getByRole('button', { name: 'Get Pro for $19 once' })).toBe(cta);
+    expect(within(section).getByText('$39').tagName).toBe('S');
+    expect(within(section).getByText('Save $20')).toBeInTheDocument();
+    expect(within(section).getByText('for 48 hours')).toBeInTheDocument();
     await user.click(cta);
     expect(within(section).getByText(/Checkout is not open yet/)).toBeInTheDocument();
     await user.click(within(section).getByRole('button', { name: 'Download free' }));
@@ -56,7 +60,6 @@ describe('HomePage', () => {
     const section = screen.getByRole('region', { name: /many agents at once/ });
     const shown = within(section).getAllByRole('heading', { level: 3 });
     expect(shown).toHaveLength(features.length);
-    expect(within(section).getByRole('img', { name: /Illustration: a phone/ })).toBeInTheDocument();
     shown.forEach((heading, i) => expect(heading).toHaveTextContent(features[i]!.title));
   });
 

@@ -27,6 +27,7 @@ to `src/config/securityHeaders.ts`.
 
 - The legal pages (`src/content/legal.ts`) are drafts and need review by someone
   qualified.
-- The phone companion is marked "Coming soon": its relay is not public yet.
+- The Pro plan is front end only. Its button is not connected to a checkout, and the
+  app does not enforce the 48-hour free period yet (`src/config/pricing.ts`).
 - `IS_SHOWCASE` in `src/config/releases.ts` turns the download links off again,
   for showing a version before it is published.

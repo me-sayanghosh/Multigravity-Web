@@ -38,11 +38,6 @@ export const mainNav: NavItem[] = [
         href: '/security',
         description: 'Isolated profiles and end-to-end encryption',
       },
-      {
-        label: 'Mobile companion',
-        href: '/product#mobile',
-        description: 'Approve and follow tasks from your phone',
-      },
       { label: 'Download', href: '/download', description: 'macOS, Windows and Linux' },
     ],
   },

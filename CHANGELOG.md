@@ -4,6 +4,15 @@ All notable changes to the MultiGravity website. This is the site's own
 history, separate from the desktop app's releases (see `src/content/changelog.ts`
 for those).
 
+## Unreleased
+
+- Install pop-up (one command, script link, installer fallback) and a plans section
+  on the home page that every Download button scrolls to.
+- Free for 48 hours, then Pro: $3 a month, or $19 once (shown against a struck-through
+  $39). Front end only for now: no checkout is connected.
+- Removed the phone companion everywhere (feature, FAQ, security and legal copy,
+  diagram, download-page block, nav link) and the GitHub buttons.
+
 ## 1.0.0
 
 First complete version of the site, in showcase mode: the download links use

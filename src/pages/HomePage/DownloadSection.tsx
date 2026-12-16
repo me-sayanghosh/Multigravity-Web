@@ -3,14 +3,14 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { useInstallDialog } from '@/components/InstallDialog';
 import type { OS } from '@/config/downloads';
-import { pricing, proCtaLabel, type Billing } from '@/config/pricing';
+import { pricing, proCtaLabel, savings, type Billing, type BillingPlan } from '@/config/pricing';
 import { requirements } from '@/config/requirements';
 import { latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
 import styles from './DownloadSection.module.css';
 
 /**
- * "Free for good." Where every Download button on the site lands: a Free card
+ * Plans and download. Where every Download button on the site lands: a Free card
  * (the main download, which opens the install pop-up) and a Pro card.
  * Pro is front end only: its button is not connected to any checkout yet.
  */
@@ -20,7 +20,8 @@ export function DownloadSection() {
   const os: OS = detected ?? 'mac';
   const [billing, setBilling] = useState<Billing>('monthly');
   const [notice, setNotice] = useState(false);
-  const plan = pricing.pro.prices[billing];
+  const plan: BillingPlan = pricing.pro.prices[billing];
+  const saved = savings(plan);
 
   return (
     <section
@@ -32,8 +33,8 @@ export function DownloadSection() {
     >
       <div className="container">
         <h2 id="download-title" className={`t-5xl ${styles.title}`}>
-          Free for good.
-          <span className={styles.muted}>Pro when you want more.</span>
+          Try it free for 48 hours.
+          <span className={styles.muted}>Then go Pro to keep going.</span>
         </h2>
 
         <div className={styles.ticket}>
@@ -42,7 +43,7 @@ export function DownloadSection() {
             <p className={styles.price}>
               <span className={styles.currency}>$</span>
               <span className={styles.amount}>{pricing.free.price}</span>
-              <span className={styles.per}>for good</span>
+              <span className={styles.per}>{pricing.free.per}</span>
             </p>
             <p className={styles.note}>{pricing.free.note}</p>
             <ul className={styles.list} role="list">
@@ -95,6 +96,13 @@ export function DownloadSection() {
               <span className={styles.currency}>$</span>
               <span className={styles.amount}>{plan.amount}</span>
               <span className={styles.per}>{plan.per}</span>
+              {plan.was !== undefined && (
+                <span className={styles.was}>
+                  <span className="visually-hidden">Regular price </span>
+                  <s>${plan.was}</s>
+                </span>
+              )}
+              {saved !== null && <span className={styles.badge}>Save ${saved}</span>}
             </p>
             <p className={styles.note}>{plan.note}</p>
             <ul className={`${styles.list} ${styles.twoColumns}`} role="list">
@@ -112,7 +120,7 @@ export function DownloadSection() {
               <p className={styles.requirement}>
                 {notice
                   ? 'Checkout is not open yet. Pro is coming soon.'
-                  : 'Every Pro feature is on for your first 48 hours.'}
+                  : 'Keep every feature after your 48 free hours.'}
               </p>
             </div>
           </div>

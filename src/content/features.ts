@@ -53,19 +53,6 @@ export const features: Feature[] = [
     ],
     media: 'queues',
   },
-  {
-    id: 'mobile',
-    eyebrow: 'Mobile companion · Coming soon',
-    title: 'Follow and approve from your phone',
-    description:
-      'Pair your phone with a QR code and watch live output, approve commands and review diffs from anywhere. Everything is end-to-end encrypted; the relay only ever sees ciphertext.',
-    points: [
-      'Installable web app, no app store needed',
-      'Passkey or PIN lock on the device',
-      'Push notifications that open the exact task',
-    ],
-    media: 'mobile',
-  },
 ];
 
 /** Security highlights for the dark band on the home page. */
@@ -76,14 +63,14 @@ export const securityHighlights: { title: string; description: string }[] = [
       'MultiGravity never reads, copies or stores your passwords or OAuth tokens. Each account signs in through its own isolated profile.',
   },
   {
-    title: 'End-to-end encrypted remote',
+    title: 'Signed updates',
     description:
-      'X25519 key exchange and AES-256-GCM between desktop and phone. The relay is blind and keeps nothing.',
+      'Updates are installed from inside the app only with a valid signature over the version and the file’s checksum.',
   },
   {
-    title: 'Outbound only',
+    title: 'You stay in control',
     description:
-      'The desktop app opens no public ports. Remote access connects outward, or over your private Tailscale network.',
+      'Risky commands such as rm -rf, sudo or a force push pause until you approve them.',
   },
   {
     title: 'Local first',
