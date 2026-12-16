@@ -82,9 +82,9 @@ await sharp(path.join(tmp, '00000.png'))
 const h264 = (crf) => ['-c:v', 'libx264', '-preset', 'slow', '-crf', `${crf}`, '-g', '240'];
 const av1 = (crf) => ['-c:v', 'libsvtav1', '-preset', '5', '-crf', `${crf}`, '-g', '240'];
 for (const [name, width, fps, codec] of [
-  ['film-av1', 2560, 60, av1(34)],
+  ['film-av1', 2560, 60, av1(46)],
   ['film', 1920, 60, h264(23)],
-  ['film-small', 1280, 30, h264(23)],
+  ['film-small', 1280, 30, h264(27)],
 ]) {
   execFileSync('ffmpeg', [
     ...['-y', '-loglevel', 'error', '-framerate', `${FPS}`, '-i', path.join(tmp, '%05d.png')],

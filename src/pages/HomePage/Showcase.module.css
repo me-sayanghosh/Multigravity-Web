@@ -4,12 +4,6 @@
   padding-bottom: var(--section-gap);
 }
 
-/* Wider than the text column: the film nearly fills the window. */
-.stage {
-  width: min(100% - 2 * clamp(8px, 1.2vw, 20px), 1680px);
-  margin-inline: auto;
-}
-
 /*
  * Scroll-linked entrance: the frame starts a little smaller and tilted back,
  * and settles to full size by the time it is in the upper part of the screen.

@@ -7,12 +7,18 @@ import { isExternal, isNavGroup, mainNav, type NavLink as NavLinkItem } from '@/
 import { site } from '@/config/site';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { usePlatform } from '@/hooks/usePlatform';
+import { useScrolled } from '@/hooks/useScrolled';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import styles from './NavBar.module.css';
 import { MobileNav } from './MobileNav';
 import { NavDropdown } from './NavDropdown';
+import { useNotchMorph } from './useNotchMorph';
 
-/** Top navigation: logo, primary links, and the GitHub and Download actions. */
+/**
+ * Top navigation: logo, primary links and the Download action. At the top of a
+ * page it is a notch in the screen's bezel; once the page scrolls, it lets go
+ * and floats as a pill. An open mobile menu docks it again.
+ */
 export function NavBar() {
   const { pathname } = useLocation();
   // Same pattern as the dropdowns: the menu belongs to the page it was opened
@@ -21,8 +27,19 @@ export function NavBar() {
   const menuOpen = menuOpenOn === pathname;
   const drawerId = `mobile-nav-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const rootRef = useRef<HTMLDivElement>(null);
+  const outlineRef = useRef<SVGPathElement>(null);
+  const notchRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { os } = usePlatform();
+  const scrolled = useScrolled(24);
+
+  useNotchMorph(scrolled && !menuOpen, {
+    bar: rootRef,
+    outline: outlineRef,
+    notch: notchRef,
+    pill: pillRef,
+  });
 
   // While the drawer is open, keep keyboard focus in the header + drawer and
   // stop the page behind it from scrolling.
@@ -45,14 +62,12 @@ export function NavBar() {
 
   return (
     <div ref={rootRef} className={styles.bar} data-menu-open={menuOpen || undefined}>
-      <div className={styles.bezel} aria-hidden="true">
-        <NotchCorner className={`${styles.bezelCorner} ${styles.bezelLeft}`} />
-        <NotchCorner side="right" className={`${styles.bezelCorner} ${styles.bezelRight}`} />
-      </div>
+      <div ref={pillRef} className={styles.pill} aria-hidden="true" />
+      <svg className={styles.shape} aria-hidden="true" focusable="false">
+        <path ref={outlineRef} className={styles.outline} />
+      </svg>
 
-      <div className={styles.notch} data-theme="inverse">
-        <NotchCorner side="right" className={`${styles.ear} ${styles.earLeft}`} />
-        <NotchCorner className={`${styles.ear} ${styles.earRight}`} />
+      <div ref={notchRef} className={styles.notch} data-theme="inverse">
         <div className={styles.inner}>
           <Link to="/" className={styles.brand} aria-label={`${site.name} home`}>
             <Logo label="" size={21} className={styles.logo} />
@@ -91,35 +106,6 @@ export function NavBar() {
 
       <MobileNav id={drawerId} open={menuOpen} onNavigate={() => setMenuOpenOn(null)} />
     </div>
-  );
-}
-
-function NotchCorner({
-  className,
-  side = 'left',
-}: {
-  className?: string;
-  /** "left" fills top-left (for viewport top-left corner and notch right shoulder); "right" fills top-right. */
-  side?: 'left' | 'right';
-}) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d={
-          side === 'left'
-            ? 'M0 0H24C10.745 0 0 10.745 0 24V0Z'
-            : 'M24 0H0C13.255 0 24 10.745 24 24V0Z'
-        }
-        fill="currentColor"
-      />
-    </svg>
   );
 }
 
