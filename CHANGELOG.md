@@ -6,6 +6,9 @@ for those).
 
 ## Unreleased
 
+- The tour under the hero is now a 36-second film of the current app (0.1.6) instead of
+  four screenshots of the old one. It plays silently while on screen, can be paused, and
+  each chapter can be picked. `scripts/film` records and renders it again for a new release.
 - Install pop-up (one command, script link, installer fallback) and a plans section
   on the home page that every Download button scrolls to.
 - Free for 48 hours, then Pro: $3 a month, or $19 once (shown against a struck-through

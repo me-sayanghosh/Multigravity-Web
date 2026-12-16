@@ -1,0 +1,441 @@
+<!doctype html>
+<!--
+  The product film's composition, 1920 x 1200. render.mjs fills in the data and
+  calls window.seek(t) for every frame, so nothing here may depend on the clock.
+-->
+<html lang="en">
+  <meta charset="utf-8" />
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('http://film/font.woff2') format('woff2');
+      font-weight: 100 900;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    body {
+      width: 1920px;
+      height: 1200px;
+      overflow: hidden;
+      position: relative;
+      font-family: 'Inter Tight';
+      color: #121317;
+      -webkit-font-smoothing: antialiased;
+    }
+    #silk {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      font-size: 124px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+    .lockup svg {
+      width: 148px;
+      height: 148px;
+    }
+    #outro .lockup {
+      font-size: 56px;
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+    #outro .lockup svg {
+      width: 66px;
+      height: 66px;
+    }
+    #outro .tag {
+      font-size: 148px;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 450;
+    }
+    #outro .url {
+      margin-top: 60px;
+      padding: 26px 52px;
+      border-radius: 99px;
+      background: #121317;
+      color: #fff;
+      font-size: 44px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    #captions {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 236px;
+    }
+    .caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 88px;
+      font-weight: 450;
+      letter-spacing: -0.028em;
+      line-height: 1;
+      gap: 0.23em;
+    }
+    .caption span {
+      display: inline-block;
+    }
+    #stage {
+      position: absolute;
+      inset: 0;
+      perspective: 2400px;
+    }
+    #frame {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 26px;
+      background: #050505;
+      transform-origin: 50% 100%;
+      box-shadow:
+        0 0 0 1.5px rgba(15, 23, 42, 0.5),
+        0 60px 120px -30px rgba(30, 27, 75, 0.55),
+        0 24px 48px -16px rgba(15, 23, 42, 0.35);
+    }
+    #frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.13);
+    }
+    #world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1280px;
+      height: 800px;
+      transform-origin: 0 0;
+    }
+    #app {
+      width: 1280px;
+      height: 800px;
+      display: block;
+    }
+    .light {
+      position: absolute;
+      top: 10px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .ring {
+      position: absolute;
+      border-radius: 12px;
+      border: 1.5px solid #8fa2ff;
+      box-shadow:
+        0 0 0 4px rgba(129, 140, 248, 0.22),
+        0 0 26px rgba(129, 140, 248, 0.5);
+    }
+    #cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      overflow: visible;
+      transform-origin: 0 0;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+    }
+    #ripple {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin: -22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+  </style>
+  <body>
+    <canvas id="silk" width="1280" height="800"></canvas>
+    <div id="stage">
+      <div id="frame">
+        <div id="world">
+          <img id="app" alt="" />
+          <i class="light" style="left: 14px; background: #ff5f57"></i>
+          <i class="light" style="left: 34px; background: #febc2e"></i>
+          <i class="light" style="left: 54px; background: #28c840"></i>
+          <div id="rings"></div>
+          <div id="ripple"></div>
+          <svg id="cursor" viewBox="0 0 22 22">
+            <path
+              d="M1 1v16.2l4.3-4.1 2.7 6.3 3-1.3-2.7-6.2h5.9z"
+              fill="#000"
+              stroke="#fff"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div id="captions"></div>
+    <div id="intro" class="center">
+      <div class="lockup"><b class="mark"></b><span>MultiGravity</span></div>
+    </div>
+    <div id="outro" class="center">
+      <div class="lockup item"><b class="mark"></b><span>MultiGravity</span></div>
+      <div class="tag item">One command center<br />for every agent.</div>
+      <div class="url item">multigravity.space</div>
+    </div>
+    <script>
+      const { marks, times, shader, logo } = window.DATA;
+      const $ = (id) => document.getElementById(id);
+      const at = Object.fromEntries(marks.map(([t, name]) => [name, t]));
+      for (const el of document.querySelectorAll('.mark')) el.outerHTML = logo;
+
+      // ---- time. The take starts as the window comes up, and runs at full speed.
+      const OPEN = 1.75;
+      const v = (take) => take + OPEN;
+      const END = v(at.apply + 2.9);
+      const DURATION = END + 4.6;
+      window.DURATION = DURATION;
+
+      // ---- easing
+      const clamp = (x) => Math.min(1, Math.max(0, x));
+      const span = (t, from, length) => clamp((t - from) / length);
+      const out = (x) => 1 - Math.pow(1 - x, 4);
+      const inOut = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2);
+      const lerp = (a, b, x) => a + (b - a) * x;
+
+      // ---- camera: what part of the 1280 x 800 window shows, and the frame it shows in.
+      const WIDE = { frame: [243, 236, 1434], view: [0, 0, 1280] };
+      const CLOSE = (x, y, w) => ({ frame: [110, 236, 1700], view: [x, y, w] });
+      const MAX_HEIGHT = 930;
+      const shots = [
+        [0, WIDE],
+        [v(at.type) - 0.75, CLOSE(330, 250, 910)],
+        [v(at.send) - 0.1, CLOSE(300, 0, 980)],
+        [v(at.approval) - 0.1, CLOSE(300, 262, 980)],
+        [v(at.approve) + 0.45, CLOSE(300, 0, 980)],
+        [v(at.apply) - 1.5, CLOSE(300, 262, 980)],
+        [v(at.apply) + 0.35, WIDE],
+      ];
+      const MOVE = 1.0;
+      function camera(t) {
+        let i = shots.length - 1;
+        while (i > 0 && t < shots[i][0]) i--;
+        const [start, to] = shots[i];
+        const from = i ? shots[i - 1][1] : to;
+        const x = i ? inOut(span(t, start, MOVE)) : 1;
+        const mix = (key) => to[key].map((n, k) => lerp(from[key][k], n, x));
+        const view = mix('view');
+        // A slow push in, so a held shot never looks frozen.
+        const next = shots[i + 1]?.[0] ?? END;
+        const push = (k, p) => (shots[k][1] === WIDE ? 0.012 : 0.016) * p;
+        const p = lerp(i ? push(i - 1, 1) : 0, push(i, span(t, start, next - start)), x);
+        const w = view[2] * (1 - p);
+        return {
+          frame: mix('frame'),
+          view: [view[0] + (view[2] - w) / 2, view[1] + (view[2] - w) * 0.25, w],
+        };
+      }
+
+      // ---- captions, over the window
+      const captions = [
+        [v(0) + 0.55, v(at.type) - 0.7, 'Every project. One window.'],
+        [v(at.type) - 0.45, v(at.send) + 0.2, 'A fresh branch for every task.'],
+        [v(at.send) + 0.5, v(at.failover) - 0.35, 'Watch every step.'],
+        [v(at.failover) - 0.1, v(at.approval) - 0.1, 'Out of quota? The next account steps in.'],
+        [v(at.approval) + 0.15, v(at.answered) - 1.2, 'Risky commands wait for you.'],
+        [v(at.answered) - 0.95, v(at.review) - 0.55, 'Then you get the summary.'],
+        [v(at.review) - 0.3, v(at.apply) + 0.35, 'Review every line. Then apply.'],
+        [v(at.apply) + 0.6, END - 0.1, 'Applied to your project.'],
+      ].map(([from, to, text]) => {
+        const el = document.createElement('div');
+        el.className = 'caption';
+        const words = text.split(' ').map((word) => {
+          const s = document.createElement('span');
+          s.textContent = word;
+          el.append(s);
+          return s;
+        });
+        $('captions').append(el);
+        return { from, to, el, words };
+      });
+      const rise = (el, x, y = 34) => {
+        el.style.opacity = x;
+        el.style.transform = x < 1 ? `translateY(${(1 - x) * y}px)` : '';
+        el.style.filter = x < 1 ? `blur(${(1 - x) * 10}px)` : '';
+      };
+
+      // ---- pointer: [take time, x, y], in window pixels, and the clicks
+      const path = [
+        [at.typed - 0.55, 980, 720],
+        [at.send - 0.12, 1131, 590],
+        [at.send + 0.5, 1131, 590],
+        [at.approve - 1.15, 1010, 560],
+        [at.approve - 0.12, 1119, 641],
+        [at.approve + 0.6, 1119, 641],
+        [at.review - 1.2, 960, 330],
+        [at.review - 0.12, 1104, 459],
+        [at.review + 0.6, 1104, 459],
+        [at.apply - 1.25, 960, 560],
+        [at.apply - 0.12, 792, 776],
+        [at.apply + 0.6, 792, 776],
+      ];
+      const visits = [0, 3, 6, 9].map((i) => [path[i][0], path[i + 2][0]]);
+      const clicks = [at.send, at.approve, at.review, at.apply];
+
+      // ---- rings around what matters: [take from, take to, x, y, w, h]
+      const rings = [
+        [at.type - 0.1, at.send - 0.55, 702, 478, 176, 30],
+        [at.failover + 0.35, at.failover + 2.2, 1086, 8, 78, 32],
+      ].map(([from, to, x, y, w, h]) => {
+        const el = document.createElement('div');
+        el.className = 'ring';
+        Object.assign(el.style, {
+          left: x + 'px',
+          top: y + 'px',
+          width: w + 'px',
+          height: h + 'px',
+        });
+        $('rings').append(el);
+        return { from, to, el };
+      });
+
+      // ---- the site's own hero backdrop
+      const gl = $('silk').getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+      const program = gl.createProgram();
+      for (const [type, source] of [
+        [gl.VERTEX_SHADER, shader.vertex],
+        [gl.FRAGMENT_SHADER, shader.fragment],
+      ]) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, source);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        gl.attachShader(program, s);
+      }
+      gl.linkProgram(program);
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+        gl.STATIC_DRAW,
+      );
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const uniform = (name) => gl.getUniformLocation(program, name);
+      gl.uniform2f(uniform('uResolution'), 1280, 800);
+      gl.uniform3fv(
+        uniform('uColors'),
+        [0.22, 0.74, 0.97, 0.51, 0.55, 0.97, 0.2, 0.83, 0.6, 0.98, 0.75, 0.14, 0.96, 0.45, 0.71],
+      );
+      function silk(t) {
+        // Out and back, so the last frame meets the first when the film loops.
+        gl.uniform1f(uniform('uTime'), 3 + 2.6 * Math.sin((Math.PI * t) / DURATION));
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      let shown = -1;
+      async function app(take) {
+        let i = times.findIndex((x) => x > take) - 1;
+        if (i === -2) i = times.length - 1;
+        i = Math.max(0, i);
+        if (i === shown) return;
+        shown = i;
+        $('app').src = `http://film/frames/${String(i + 1).padStart(4, '0')}.png`;
+        await $('app').decode();
+      }
+
+      window.seek = async (t) => {
+        silk(t);
+        const take = t - OPEN;
+        await app(take);
+
+        // Opening: the lockup settles, then lifts away as the window comes up.
+        const lift = inOut(span(t, OPEN - 0.45, 0.8));
+        rise($('intro').firstElementChild, out(span(t, 0.05, 0.8)), 40);
+        $('intro').style.opacity = 1 - clamp(lift * 1.6);
+        $('intro').style.transform = `translateY(${-260 * lift}px) scale(${1 - 0.25 * lift})`;
+
+        const { frame, view } = camera(t);
+        const enter = out(span(t, OPEN - 0.15, 1.5));
+        const leave = inOut(span(t, END - 0.25, 0.95));
+        const scale = frame[2] / view[2];
+        const height = Math.min(frame[2] * 0.625, MAX_HEIGHT);
+        Object.assign($('frame').style, {
+          left: frame[0] + 'px',
+          top: frame[1] + 'px',
+          width: frame[2] + 'px',
+          height: height + 'px',
+          opacity: enter > 0 && leave < 1 ? 1 : 0,
+          transform: `translateY(${(1 - enter) * 1050 + leave * 1100}px) rotateX(${(1 - enter) * 24 - leave * 14}deg) scale(${lerp(0.9, 1, enter) - leave * 0.08})`,
+        });
+        $('world').style.transform = `scale(${scale}) translate(${-view[0]}px, ${-view[1]}px)`;
+
+        for (const c of captions) {
+          const gone = inOut(span(t, c.to, 0.35));
+          c.el.style.visibility = t >= c.from && gone < 1 ? 'visible' : 'hidden';
+          c.el.style.opacity = 1 - gone;
+          c.el.style.transform = `translateY(${-24 * gone}px)`;
+          c.words.forEach((word, i) => rise(word, out(span(t, c.from + i * 0.055, 0.7))));
+        }
+
+        for (const r of rings) {
+          const x = out(span(take, r.from, 0.5)) * (1 - inOut(span(take, r.to, 0.4)));
+          r.el.style.opacity = x;
+          r.el.style.transform = `scale(${lerp(1.18, 1, x)})`;
+        }
+
+        const visit = visits.find(([a, b]) => take >= a && take <= b);
+        $('cursor').style.opacity = visit
+          ? out(span(take, visit[0], 0.3)) * (1 - span(take, visit[1] - 0.25, 0.25))
+          : 0;
+        let k = path.findIndex((p) => p[0] > take);
+        if (k > 0) {
+          const [a, b] = [path[k - 1], path[k]];
+          const x = inOut(span(take, a[0], b[0] - a[0]));
+          // A slight arc, as a hand would move it.
+          const bow = a[1] === b[1] ? 0 : Math.sin(Math.PI * x) * 14;
+          const press = clicks.reduce((m, c) => Math.max(m, 1 - Math.abs(take - c) / 0.12), 0);
+          $('cursor').style.transform =
+            `translate(${lerp(a[1], b[1], x) + bow}px, ${lerp(a[2], b[2], x) - bow}px) scale(${1 - 0.16 * clamp(press)})`;
+        }
+        const click = clicks.findIndex((c) => take >= c && take < c + 0.55);
+        $('ripple').style.opacity = 0;
+        if (click >= 0) {
+          const x = out(span(take, clicks[click], 0.55));
+          const [, left, top] = path[click * 3 + 1];
+          Object.assign($('ripple').style, {
+            left: left + 'px',
+            top: top + 'px',
+            opacity: (1 - x) * 0.8,
+            transform: `scale(${lerp(0.2, 1.15, x)})`,
+          });
+        }
+
+        // Closing, and a fade back to the backdrop the film opened on.
+        const away = inOut(span(t, DURATION - 0.5, 0.45));
+        $('outro').style.opacity = 1 - away;
+        [...document.querySelectorAll('#outro .item')].forEach((el, i) =>
+          rise(el, out(span(t, END + 0.35 + i * 0.16, 1))),
+        );
+        await new Promise(requestAnimationFrame);
+      };
+    </script>
+  </body>
+</html>
