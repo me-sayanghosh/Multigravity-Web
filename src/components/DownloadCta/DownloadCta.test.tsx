@@ -1,27 +1,38 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { InstallDialogProvider } from '@/components/InstallDialog';
 import { DownloadCta } from './DownloadCta';
 
-const renderCta = (ui: ReactNode) => render(<MemoryRouter>{ui}</MemoryRouter>);
+const renderCta = (ui: ReactNode) =>
+  render(
+    <MemoryRouter>
+      <InstallDialogProvider>{ui}</InstallDialogProvider>
+    </MemoryRouter>,
+  );
 
 describe('DownloadCta', () => {
-  it('links to the download page with a plain label when the OS is unknown', () => {
+  it('has a plain label when the OS is unknown', () => {
     renderCta(<DownloadCta />);
-    expect(screen.getByRole('link', { name: 'Download' })).toHaveAttribute('href', '/download');
+    expect(screen.getByRole('button', { name: 'Download' })).toBeInTheDocument();
   });
 
-  it('names the OS and deep-links to its tab when known', () => {
-    renderCta(<DownloadCta os="linux" />);
-    expect(screen.getByRole('link', { name: 'Download for Linux' })).toHaveAttribute(
-      'href',
-      '/download#linux',
+  it('takes the visitor to the download section of the home page', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    render(
+      <MemoryRouter initialEntries={['/#download']}>
+        <section id="download" />
+        <DownloadCta os="linux" />
+      </MemoryRouter>,
     );
+    fireEvent.click(screen.getByRole('button', { name: 'Download for Linux' }));
+    expect(scrollIntoView).toHaveBeenCalled();
   });
 
   it('keeps the full accessible name in compact mode', () => {
     renderCta(<DownloadCta os="mac" compact />);
-    expect(screen.getByRole('link', { name: 'Download for macOS' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Download for macOS' })).toBeInTheDocument();
   });
 });

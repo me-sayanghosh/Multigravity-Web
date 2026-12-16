@@ -23,10 +23,17 @@ export type OsPanelProps = {
   /** Whether that recommendation is certain (see recommendDownload). */
   certain?: boolean;
   onDownload?: DownloadOptionProps['onDownload'];
+  onInstall?: DownloadOptionProps['onInstall'];
 };
 
 /** Every build for one operating system. */
-export function OsPanel({ os, recommendedId = null, certain = true, onDownload }: OsPanelProps) {
+export function OsPanel({
+  os,
+  recommendedId = null,
+  certain = true,
+  onDownload,
+  onInstall,
+}: OsPanelProps) {
   const assets = downloadsFor(os);
   const headingId = `panel-title-${os}`;
   const formats = [...new Set(assets.map((asset) => asset.format))];
@@ -48,6 +55,7 @@ export function OsPanel({ os, recommendedId = null, certain = true, onDownload }
               recommended={asset.id === recommendedId}
               certain={certain}
               onDownload={onDownload}
+              onInstall={onInstall}
             />
           ))}
         </div>
@@ -71,6 +79,7 @@ export function OsPanel({ os, recommendedId = null, certain = true, onDownload }
                     recommended={asset.id === recommendedId}
                     certain={certain}
                     onDownload={onDownload}
+                    onInstall={onInstall}
                   />
                 ))}
             </div>

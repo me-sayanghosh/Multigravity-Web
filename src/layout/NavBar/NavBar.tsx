@@ -73,15 +73,6 @@ export function NavBar() {
           </nav>
 
           <div className={styles.actions}>
-            <a
-              href={site.links.github}
-              className={styles.iconLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon name="github" size={19} />
-              <span className="visually-hidden">GitHub (opens in a new tab)</span>
-            </a>
             <DownloadCta os={os} size="sm" compact />
             <button
               type="button"

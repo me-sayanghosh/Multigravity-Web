@@ -3,6 +3,7 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { isExternal, isNavGroup, mainNav, type NavLink } from '@/config/navigation';
 import { site } from '@/config/site';
+import { useGoToDownload } from '@/hooks/useGoToDownload';
 import styles from './MobileNav.module.css';
 
 type MobileNavProps = {
@@ -12,9 +13,10 @@ type MobileNavProps = {
 };
 
 /** Full-screen menu for narrow screens. Every group is listed open. */
-export function MobileNav({ id, open, onNavigate }: MobileNavProps) {
+export function MobileNav({ id, open: menuOpen, onNavigate }: MobileNavProps) {
+  const goToDownload = useGoToDownload();
   return (
-    <div id={id} className={styles.drawer} hidden={!open}>
+    <div id={id} className={styles.drawer} hidden={!menuOpen}>
       <nav aria-label="Main menu" className={styles.nav}>
         {mainNav.map((item) =>
           isNavGroup(item) ? (
@@ -39,17 +41,16 @@ export function MobileNav({ id, open, onNavigate }: MobileNavProps) {
       </nav>
 
       <div className={styles.footer}>
-        <Button href="/download" size="lg" fullWidth iconEnd={<Icon name="download" />}>
-          Download {site.name}
-        </Button>
         <Button
-          href={site.links.github}
-          variant="secondary"
           size="lg"
           fullWidth
-          iconStart={<Icon name="github" />}
+          iconEnd={<Icon name="download" />}
+          onClick={() => {
+            onNavigate();
+            goToDownload();
+          }}
         >
-          View on GitHub
+          Download {site.name}
         </Button>
       </div>
     </div>

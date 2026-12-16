@@ -3,6 +3,7 @@ import { useCallback, useState, type MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/Badge';
 import { Icon } from '@/components/Icon';
+import { useInstallDialog } from '@/components/InstallDialog';
 import type { DownloadAsset } from '@/config/downloads';
 import { formatReleaseDate, IS_SHOWCASE, latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
@@ -27,6 +28,7 @@ export type DownloadPageProps = {
 export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
   const recommendation = recommendDownload(usePlatform());
   const [downloaded, setDownloaded] = useState<DownloadAsset | null>(null);
+  const { open: openInstall } = useInstallDialog();
   const closeToast = useCallback(() => setDownloaded(null), []);
   const handleDownload = (asset: DownloadAsset, event: MouseEvent<HTMLAnchorElement>) => {
     // Placeholder links would open a GitHub 404; stay on the page instead.
@@ -72,6 +74,7 @@ export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
               recommendedId={recommendation?.primary.id ?? null}
               certain={recommendation?.certain ?? false}
               onDownload={handleDownload}
+              onInstall={(asset) => openInstall(asset.os)}
             />
           )}
         />

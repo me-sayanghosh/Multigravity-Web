@@ -49,10 +49,7 @@ export const mainNav: NavItem[] = [
   { label: 'Use cases', href: '/use-cases' },
   {
     label: 'Resources',
-    links: [
-      { label: 'Releases', href: '/releases', description: 'What changed in each version' },
-      { label: 'GitHub', href: site.links.github, description: 'Downloads and issues' },
-    ],
+    links: [{ label: 'Releases', href: '/releases', description: 'What changed in each version' }],
   },
 ];
 

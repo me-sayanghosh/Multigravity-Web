@@ -18,10 +18,7 @@ describe('StayInSync', () => {
   it('offers the release feeds and collects no email without an endpoint', () => {
     renderWith(null);
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Watch releases on GitHub/ })).toHaveAttribute(
-      'href',
-      site.links.releases,
-    );
+    expect(screen.queryByText(/GitHub/)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Release feed/ })).toHaveAttribute(
       'href',
       `${site.repo.url}/releases.atom`,

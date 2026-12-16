@@ -2,7 +2,6 @@ import { Button } from '@/components/Button';
 import { DownloadCta } from '@/components/DownloadCta';
 import { Icon, type IconName } from '@/components/Icon';
 import { Reveal } from '@/components/Reveal';
-import { site } from '@/config/site';
 import { usePlatform } from '@/hooks/usePlatform';
 import styles from './Audience.module.css';
 
@@ -69,9 +68,9 @@ export function Audience() {
                   <DownloadCta os={os} />
                 ) : (
                   <Button
-                    href={site.links.releases}
+                    href="/releases"
                     variant="secondary"
-                    iconEnd={<Icon name="arrow-up-right" />}
+                    iconEnd={<Icon name="arrow-right" />}
                   >
                     Watch releases
                   </Button>

@@ -1,6 +1,7 @@
 import { Button, type ButtonSize, type ButtonVariant } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { osLabels, type OS } from '@/config/downloads';
+import { useGoToDownload } from '@/hooks/useGoToDownload';
 import { osIcons } from './osIcons';
 import styles from './DownloadCta.module.css';
 
@@ -15,9 +16,10 @@ export type DownloadCtaProps = {
 };
 
 /**
- * "Download for macOS"-style call to action that links to the download page.
- * The OS comes from usePlatform(); when it is unknown (phones, ChromeOS,
- * unrecognised browsers) the label is just "Download".
+ * "Download for macOS"-style call to action. It takes the visitor to the
+ * download section of the home page, where "Download free" opens the install
+ * pop-up. When the OS is unknown (phones, ChromeOS, unrecognised browsers)
+ * the label is just "Download".
  */
 export function DownloadCta({
   os = null,
@@ -26,11 +28,11 @@ export function DownloadCta({
   compact = false,
   className,
 }: DownloadCtaProps) {
-  const href = os ? `/download#${os}` : '/download';
+  const goToDownload = useGoToDownload();
 
   return (
     <Button
-      href={href}
+      onClick={goToDownload}
       size={size}
       variant={variant}
       className={className}
