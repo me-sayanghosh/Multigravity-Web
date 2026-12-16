@@ -8,8 +8,9 @@ import styles from './OsPanel.module.css';
 /** How to choose between this OS's builds. */
 const guidance: Partial<Record<OS, string>> = {
   mac: 'For Macs with an M-series chip. Not sure? Apple menu → About This Mac shows the chip. There is no Intel build yet.',
-  windows: 'For 64-bit (x64) PCs, which is most of them.',
-  linux: 'For 64-bit (x64) distributions as recent as Ubuntu 24.04.',
+  windows:
+    'For 64-bit (x64) PCs. The install command below is the easiest way: Windows warns about a downloaded .exe, because the program is not signed by Microsoft yet.',
+  linux: 'For 64-bit (x64) distributions from 2022 or later, such as Ubuntu 22.04.',
 };
 
 /** Packages that need a word of explanation when an OS offers more than one. */

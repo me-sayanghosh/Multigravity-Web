@@ -39,7 +39,9 @@ describe('ReleasesPage', () => {
     renderPage(true);
     expect(screen.getByText(/not published on GitHub yet/)).toBeInTheDocument();
     const [asset] = buildDownloads(latestRelease);
-    expect(screen.getByText(asset!.fileName).closest('a')).toBeNull();
+    for (const name of screen.getAllByText(asset!.fileName)) {
+      expect(name.closest('a')).toBeNull();
+    }
   });
 
   it('has release notes for every release', () => {

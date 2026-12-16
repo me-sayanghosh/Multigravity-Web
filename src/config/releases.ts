@@ -17,7 +17,11 @@ export type Release = {
 export const IS_SHOWCASE: boolean = false;
 
 /** Every published release, newest first. Versions come from the desktop CHANGELOG.md. */
-export const releases: Release[] = [{ version: '0.1.0', date: '2026-12-15', tag: 'v0.1.0' }];
+export const releases: Release[] = [
+  { version: '0.1.2', date: '2026-12-16', tag: 'v0.1.2' },
+  { version: '0.1.1', date: '2026-12-16', tag: 'v0.1.1' },
+  { version: '0.1.0', date: '2026-12-15', tag: 'v0.1.0' },
+];
 
 export const latestRelease: Release = releases[0] as Release;
 

@@ -4,7 +4,7 @@ export const faq: FaqItem[] = [
   {
     question: 'What do I need before installing MultiGravity?',
     answer:
-      'Install the Antigravity CLI (agy) 1.5.19 or later and Git. MultiGravity drives the official CLI you already have; it does not replace it.',
+      'Only Git. MultiGravity drives Google’s official Antigravity CLI and installs it with one click if you do not have it yet.',
   },
   {
     question: 'Does MultiGravity see my passwords or tokens?',
