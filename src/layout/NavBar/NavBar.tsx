@@ -6,6 +6,7 @@ import { Logo } from '@/components/Logo';
 import { isExternal, isNavGroup, mainNav, type NavLink as NavLinkItem } from '@/config/navigation';
 import { site } from '@/config/site';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { usePlatform } from '@/hooks/usePlatform';
 import { useScrolled } from '@/hooks/useScrolled';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -17,7 +18,8 @@ import { useNotchMorph } from './useNotchMorph';
 /**
  * Top navigation: logo, primary links and the Download action. At the top of a
  * page it is a notch in the screen's bezel; once the page scrolls, it lets go
- * and floats as a pill. An open mobile menu docks it again.
+ * and floats as a pill. An open mobile menu docks it again. On a phone it is
+ * instead a plain, light bar.
  */
 export function NavBar() {
   const { pathname } = useLocation();
@@ -33,6 +35,8 @@ export function NavBar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { os } = usePlatform();
   const scrolled = useScrolled(24);
+  // On a phone the bar is a plain light strip, with black text and a black button.
+  const phone = useMediaQuery('(max-width: 767px)');
 
   useNotchMorph(scrolled && !menuOpen, {
     bar: rootRef,
@@ -67,7 +71,7 @@ export function NavBar() {
         <path ref={outlineRef} className={styles.outline} />
       </svg>
 
-      <div ref={notchRef} className={styles.notch} data-theme="inverse">
+      <div ref={notchRef} className={styles.notch} data-theme={phone ? undefined : 'inverse'}>
         <div className={styles.inner}>
           <Link to="/" className={styles.brand} aria-label={`${site.name} home`}>
             <Logo label="" size={21} className={styles.logo} />

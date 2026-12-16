@@ -6,6 +6,8 @@ for those).
 
 ## Unreleased
 
+- On a phone the navbar is a plain light bar across the top, with a black logo, black
+  "MultiGravity" text, a black Download button and menu icon, instead of the dark notch.
 - Brought up to date with desktop 0.1.6: releases 0.1.4 to 0.1.6 and their notes on the
   Releases page (0.1.3 was never published), the download sizes and checksums, and the
   announcement bar. The sign-in step no longer mentions "Use Business Account", which the
