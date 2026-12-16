@@ -4,7 +4,7 @@ import styles from './ArchitectureDiagram.module.css';
 const accounts = ['Account 1', 'Account 2', 'Account 3'];
 
 /**
- * Desktop ↔ relay ↔ phone, plus the per-account profiles talking to Google.
+ * The desktop app and its per-account profiles talking to Google.
  * Drawn in SVG with theme colours; scrolls sideways on narrow screens.
  */
 export function ArchitectureDiagram() {
@@ -76,67 +76,14 @@ export function ArchitectureDiagram() {
           </text>
 
           {/* Google */}
-          <rect x="540" y="20" width="400" height="72" rx="16" className={styles.node} />
-          <text x="740" y="52" className={styles.nodeTitle} textAnchor="middle">
+          <rect x="540" y="178" width="400" height="72" rx="16" className={styles.node} />
+          <text x="740" y="210" className={styles.nodeTitle} textAnchor="middle">
             Google Antigravity
           </text>
-          <text x="740" y="74" className={styles.nodeNote} textAnchor="middle">
+          <text x="740" y="232" className={styles.nodeNote} textAnchor="middle">
             each account signs in with Google’s own OAuth
           </text>
-          <path d="M 416 238 H 470 V 56 H 534" className={styles.link} markerEnd="url(#arrow)" />
-
-          {/* Relay and phone */}
-          <rect x="540" y="176" width="170" height="104" rx="16" className={styles.node} />
-          <text x="625" y="214" className={styles.nodeTitle} textAnchor="middle">
-            Relay
-          </text>
-          <text x="625" y="236" className={styles.nodeNote} textAnchor="middle">
-            sees ciphertext only
-          </text>
-          <text x="625" y="256" className={styles.nodeNote} textAnchor="middle">
-            your own, or hosted
-          </text>
-
-          <rect x="790" y="140" width="150" height="240" rx="28" className={styles.phone} />
-          <text x="865" y="214" className={styles.nodeTitle} textAnchor="middle">
-            Phone
-          </text>
-          <text x="865" y="236" className={styles.nodeNote} textAnchor="middle">
-            web app
-          </text>
-          <text x="865" y="256" className={styles.nodeNote} textAnchor="middle">
-            PIN or passkey
-          </text>
-
-          <line
-            x1="440"
-            y1="214"
-            x2="534"
-            y2="214"
-            className={styles.secure}
-            markerEnd="url(#arrow)"
-          />
-          <line
-            x1="710"
-            y1="214"
-            x2="784"
-            y2="214"
-            className={styles.secure}
-            markerEnd="url(#arrow)"
-          />
-          <text x="625" y="306" className={styles.secureLabel} textAnchor="middle">
-            WSS out · AES-256-GCM end to end
-          </text>
-
-          <path
-            d="M 440 370 H 784"
-            className={styles.direct}
-            markerStart="url(#arrow)"
-            markerEnd="url(#arrow)"
-          />
-          <text x="612" y="358" className={styles.note} textAnchor="middle">
-            or direct over Tailscale / private network
-          </text>
+          <path d="M 416 238 H 470 V 214 H 534" className={styles.link} markerEnd="url(#arrow)" />
         </svg>
       </div>
       <figcaption className={styles.caption}>

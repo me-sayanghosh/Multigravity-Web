@@ -83,12 +83,6 @@ export const icons = {
       <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
     </>,
   ),
-  phone: stroke(
-    <>
-      <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
-      <path d="M11 18.5h2" />
-    </>,
-  ),
   branch: stroke(
     <>
       <circle cx="6" cy="5.5" r="2" />

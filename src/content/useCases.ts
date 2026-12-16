@@ -52,8 +52,9 @@ export const useCases: UseCase[] = [
         description: 'Line up the next prompts so agents keep working while you are in meetings.',
       },
       {
-        title: 'Approve from anywhere',
-        description: 'Get a push notification and approve risky commands from your phone.',
+        title: 'Approve risky commands',
+        description:
+          'Get a desktop notification and approve or deny risky commands when you are ready.',
       },
     ],
     media: 'overview',

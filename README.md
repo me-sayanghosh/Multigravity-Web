@@ -19,7 +19,7 @@ The marketing and download site for the **MultiGravity** desktop app: a parallel
 | Product       | `/product`           | Capabilities and an architecture diagram                        |
 | Use cases     | `/use-cases`, `/:id` | Index and one page per use case                                 |
 | Releases      | `/releases`          | Changelog and every release's downloads                         |
-| Security      | `/security`          | How accounts, tokens and the phone relay are kept apart         |
+| Security      | `/security`          | How accounts and tokens are kept apart                          |
 | Privacy/Terms | `/privacy`, `/terms` | Drafts, marked as such                                          |
 | 404           | anything else        | Friendly, `noindex`                                             |
 

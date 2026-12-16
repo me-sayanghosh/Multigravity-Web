@@ -40,21 +40,15 @@ describe('NavBar', () => {
     }
   });
 
-  it('has a home link, a GitHub link and a Download call to action', () => {
+  it('has a home link and a Download call to action, and no GitHub link', () => {
     renderLayout();
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('link', { name: `${site.name} home` })).toHaveAttribute(
       'href',
       '/',
     );
-    expect(within(header).getByText('GitHub (opens in a new tab)').closest('a')).toHaveAttribute(
-      'href',
-      site.links.github,
-    );
-    expect(within(header).getByRole('link', { name: 'Download' })).toHaveAttribute(
-      'href',
-      '/download',
-    );
+    expect(within(header).queryByText(/GitHub/)).not.toBeInTheDocument();
+    expect(within(header).getByRole('button', { name: /^Download/ })).toBeInTheDocument();
   });
 });
 

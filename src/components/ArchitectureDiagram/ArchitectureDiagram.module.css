@@ -45,14 +45,9 @@
   font-size: 12px;
 }
 
-.node,
-.phone {
+.node {
   fill: var(--theme-surface);
   stroke: var(--theme-outline);
-}
-
-.phone {
-  stroke-width: 2;
 }
 
 .nodeTitle {
@@ -73,31 +68,13 @@
   stroke-width: 1.5;
 }
 
-.secure {
-  stroke: var(--palette-brand-mint);
-  stroke-width: 3;
-}
-
-.secureLabel {
-  fill: var(--theme-on-surface);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.direct {
-  fill: none;
-  stroke: var(--theme-outline);
-  stroke-width: 1.5;
-  stroke-dasharray: 6 6;
-}
-
 .arrowHead {
   fill: var(--theme-outline);
 }
 
 .caption ol {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-lg);
   margin: 0;
   padding-left: 1.2em;

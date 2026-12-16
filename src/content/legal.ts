@@ -30,14 +30,6 @@ export const privacy: LegalDocument = {
       ],
     },
     {
-      title: 'The mobile companion and relay',
-      paragraphs: [
-        'Remote access is off until you enable it. When it is on, messages between your desktop and phone are end-to-end encrypted; the relay forwards them without being able to read them and does not store them.',
-        'Push notifications sent through the relay do not include account names, task titles, prompts or diffs.',
-        'If you run your own relay, you control its logs. If you connect directly over a private network or Tailscale, no relay is involved.',
-      ],
-    },
-    {
       title: 'This website',
       paragraphs: [
         'This site sets no cookies and does not follow you across sites. It uses Cloudflare Web Analytics to count visits and measure how fast pages load: the page address, the referring site, the browser, device type and country. It uses no cookies or fingerprints to recognise you. Fonts are served from this site.',

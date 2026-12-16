@@ -15,7 +15,7 @@ const chips: IconName[] = [
   'play',
   'github',
   'arrow-up-right',
-  'phone',
+  'lock',
   'branch',
   'terminal',
   'copy',

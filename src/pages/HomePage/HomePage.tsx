@@ -1,5 +1,5 @@
 import { Audience } from './Audience';
-import { ClosingDownload } from './ClosingDownload';
+import { DownloadSection } from './DownloadSection';
 import { Faq } from './Faq';
 import { Features } from './Features';
 import { Hero } from './Hero';
@@ -15,7 +15,7 @@ import { JsonLd, Seo, softwareApplication } from '@/components/Seo';
 /**
  * Home page. Sections, top to bottom:
  *   hero · showcase · icon arc · intro · features · security · use cases ·
- *   shortcuts · audience · faq · newsletter · closing download
+ *   shortcuts · audience · faq · newsletter · download
  * Each section lives in its own file in this folder.
  */
 export function HomePage() {
@@ -34,7 +34,7 @@ export function HomePage() {
       <Audience />
       <Faq />
       <StayInSync />
-      <ClosingDownload />
+      <DownloadSection />
     </div>
   );
 }

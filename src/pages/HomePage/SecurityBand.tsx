@@ -16,7 +16,7 @@ export function SecurityBand() {
         id="security-title"
         eyebrow="Security"
         title="Your accounts stay yours"
-        lead="MultiGravity drives the official CLI from isolated profiles. It never sees a password or token, and the link to your phone is end-to-end encrypted."
+        lead="MultiGravity drives the official CLI from isolated profiles. It never sees a password or token, and updates are installed only when signed."
         actions={
           <Button href="/security" variant="secondary" iconEnd={<Icon name="arrow-right" />}>
             How it works

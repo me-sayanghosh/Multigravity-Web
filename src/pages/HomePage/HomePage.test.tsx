@@ -1,5 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
+import { InstallDialogProvider } from '@/components/InstallDialog';
 import { describe, expect, it } from 'vitest';
 import { site } from '@/config/site';
 import { faq } from '@/content/faq';
@@ -10,7 +12,9 @@ import { HomePage } from './HomePage';
 function renderHome() {
   return render(
     <MemoryRouter>
-      <HomePage />
+      <InstallDialogProvider>
+        <HomePage />
+      </InstallDialogProvider>
     </MemoryRouter>,
   );
 }
@@ -23,28 +27,32 @@ describe('HomePage', () => {
     expect(headings[0]).toHaveTextContent(site.tagline);
   });
 
-  it('offers a download and the GitHub repository from the hero', () => {
+  it('offers a download from the hero and no GitHub button', () => {
     renderHome();
     const hero = screen.getByRole('region', { name: site.tagline });
-    expect(within(hero).getByRole('link', { name: /^Download/ })).toHaveAttribute(
-      'href',
-      expect.stringMatching(/^\/download/),
-    );
-    expect(within(hero).getByRole('link', { name: /View on GitHub/ })).toHaveAttribute(
-      'href',
-      site.links.github,
-    );
+    expect(within(hero).getByRole('button', { name: /^Download/ })).toBeInTheDocument();
+    expect(within(hero).queryByText(/GitHub/)).not.toBeInTheDocument();
   });
 
-  it('links each supported OS to its download tab', () => {
+  it('has a free download section that opens the install pop-up', async () => {
+    const user = userEvent.setup();
     renderHome();
-    for (const [name, hash] of [
-      ['macOS', 'mac'],
-      ['Windows', 'windows'],
-      ['Linux', 'linux'],
-    ]) {
-      expect(screen.getByRole('link', { name })).toHaveAttribute('href', `/download#${hash}`);
-    }
+    const section = screen.getByRole('region', { name: /Try it free for 48 hours/ });
+    expect(section).toHaveAttribute('id', 'download');
+    expect(within(section).getByText('MultiGravity Pro')).toBeInTheDocument();
+    const cta = within(section).getByRole('button', { name: /^Get Pro for \$\d+ a month$/ });
+    expect(within(section).queryByText('$39')).not.toBeInTheDocument();
+    await user.click(within(section).getByRole('button', { name: 'Once' }));
+    expect(within(section).getByRole('button', { name: 'Get Pro for $19 once' })).toBe(cta);
+    expect(within(section).getByText('$39').tagName).toBe('S');
+    expect(within(section).getByText('Save $20')).toBeInTheDocument();
+    expect(within(section).getByText('for 48 hours')).toBeInTheDocument();
+    await user.click(cta);
+    expect(within(section).getByText(/Checkout is not open yet/)).toBeInTheDocument();
+    await user.click(within(section).getByRole('button', { name: 'Download free' }));
+    expect(screen.getByRole('dialog', { name: 'Install MultiGravity' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('describes each feature with its own heading', () => {
@@ -52,7 +60,6 @@ describe('HomePage', () => {
     const section = screen.getByRole('region', { name: /many agents at once/ });
     const shown = within(section).getAllByRole('heading', { level: 3 });
     expect(shown).toHaveLength(features.length);
-    expect(within(section).getByRole('img', { name: /Illustration: a phone/ })).toBeInTheDocument();
     shown.forEach((heading, i) => expect(heading).toHaveTextContent(features[i]!.title));
   });
 
