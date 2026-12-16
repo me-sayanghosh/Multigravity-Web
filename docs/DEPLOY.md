@@ -13,3 +13,5 @@ project `multigravity-web` on every push to `main` (or by hand: Actions > Deploy
 3. Run the Deploy workflow once to check it.
 
 By hand, the same thing is `npm run build && npx wrangler pages deploy dist --project-name multigravity-web`.
+
+If a run fails with a missing-secret error, re-check both secret names exactly as above.
