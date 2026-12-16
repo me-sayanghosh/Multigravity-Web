@@ -1,6 +1,6 @@
 # MultiGravity Web
 
-The marketing and download site for the **MultiGravity** desktop app: a parallel multi-account command center for the Antigravity CLI. It presents the app and offers installers for macOS, Windows and Linux.
+The marketing and download site for the **MultiGravity** desktop app: a command center for running Antigravity CLI agents in parallel, with failover between your own accounts. It presents the app and offers installers for macOS, Windows and Linux.
 
 ![The home page](docs/images/home.png)
 
@@ -65,7 +65,7 @@ The dev server runs at http://localhost:5173.
 | `npm run og:render`          | Re-render `public/og-image.png`                               |
 | `npm run readme:screenshots` | Re-take the screenshots above                                 |
 
-`axe`, `keyboard` and `lighthouse` expect a served build: `npm run build && npx vite preview --port 4173`. `axe`, `keyboard`, `og:render` and `screenshots:capture` borrow Playwright or the app from the desktop repository, expected at `../Multigravity` (override with `MG_DESKTOP_REPO`); the E2E suite and `readme:screenshots` use this repo's own `@playwright/test`.
+`axe`, `keyboard` and `lighthouse` expect a served build: `npm run build && npx vite preview --port 4173`. `axe`, `keyboard`, `og:render` and `screenshots:capture` borrow Playwright or the app's source from the desktop repository, expected at `../Multigravity` (override with `MG_DESKTOP_REPO`); the E2E suite and `readme:screenshots` use this repo's own `@playwright/test`.
 
 ## How it's put together
 
@@ -131,7 +131,7 @@ See [docs/RELEASE_LINKS.md](docs/RELEASE_LINKS.md): publish the release, `npm ru
 
 ## Screenshots of the app
 
-The product screenshots under `src/assets/screenshots/` are produced by the desktop app's mock mode, so no real account or token ever appears. `npm run screenshots:capture` drives that app (it expects the desktop repository next to this one) and `npm run screenshots:optimize` converts them to AVIF and WebP at 640, 960 and 1440px.
+The product screenshots under `src/assets/screenshots/` show the real desktop app with the same sample accounts and projects as the film, so no real account or token ever appears. `npm run screenshots:capture` builds a patched copy of the app and saves the shots to `assets-src/screenshots/` (macOS, with Rust and ffmpeg; it expects the desktop repository next to this one), and `npm run screenshots:optimize` converts them to AVIF and WebP at 640, 960 and 1440px. Which moments are shot is decided by `stills()` in [`scripts/film/capture/app.patch`](scripts/film/README.md).
 
 ## Conventions
 

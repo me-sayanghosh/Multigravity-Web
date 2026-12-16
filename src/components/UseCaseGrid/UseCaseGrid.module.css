@@ -20,7 +20,7 @@
 
 .media {
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--palette-grey-1200);
 }

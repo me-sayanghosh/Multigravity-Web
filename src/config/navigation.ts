@@ -31,7 +31,7 @@ export const mainNav: NavItem[] = [
       {
         label: 'Overview',
         href: '/product',
-        description: 'Parallel agents across all your accounts',
+        description: 'Parallel agents and account failover',
       },
       {
         label: 'Security',

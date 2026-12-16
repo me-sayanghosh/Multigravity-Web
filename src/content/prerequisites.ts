@@ -21,7 +21,7 @@ export const prerequisites: Prerequisite[] = [
     icon: 'branch',
     title: 'Git',
     description:
-      'Each task gets its own git worktree, so parallel agents never touch your checkout. Read-only folders work without it.',
+      'Each task gets its own git worktree, so parallel agents never touch your checkout.',
   },
   {
     icon: 'lock',

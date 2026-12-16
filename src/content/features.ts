@@ -16,39 +16,39 @@ export type Feature = {
 export const features: Feature[] = [
   {
     id: 'parallel-accounts',
-    eyebrow: 'Parallel accounts',
-    title: 'Every account you own, running side by side',
+    eyebrow: 'Your accounts',
+    title: 'When one account runs out, the next takes over',
     description:
-      'Sign in with each of your Google accounts once. MultiGravity gives each one its own isolated profile, so their agents run at the same time without ever sharing a token.',
+      'Sign in with each of your Google accounts once and put them in order. Chats use the first one with quota left, and the next picks up the same chat when it runs out. Each account has its own isolated profile and never shares a token.',
     points: [
-      'One sidebar for every account, project folder and conversation',
-      'Several conversations per account can run in parallel',
-      'Live status on each account: running, needs approval, done',
+      'One sidebar for every project folder and conversation',
+      'Several agents can work at the same time, in different projects',
+      'How much of each account’s limit is used, at a glance',
     ],
-    media: 'workspace',
+    media: 'accounts',
   },
   {
     id: 'worktrees',
     eyebrow: 'Safe by default',
     title: 'Each task gets its own git worktree',
     description:
-      'Editable folders are checked out on a separate branch for every task. Parallel agents never overwrite each other, and your own checkout stays untouched until you approve.',
+      'Git projects are checked out on a separate branch for every task. Parallel agents never overwrite each other, and your own checkout stays untouched until you approve.',
     points: [
-      'Side-by-side or inline diff review with a built-in editor',
+      'Line-by-line diff review, with a built-in editor',
       'Approve and apply, request changes, or reject',
-      'Read-only folders that agents cannot modify',
+      'A trust check on every folder before an agent can touch it',
     ],
     media: 'diff-review',
   },
   {
     id: 'queues',
     eyebrow: 'Flow',
-    title: 'Queue the next prompt. Save whole workspaces.',
+    title: 'Queue the next prompt. Keep agents busy.',
     description:
-      'Line up follow-up prompts per account and let them run in order. Save a multi-account layout of folders, models and effort, then reopen it in one click.',
+      'Type the next prompt while an agent is still working. It waits in the queue and starts by itself when the turn finishes, in the same conversation.',
     points: [
-      'Per-account task queues you can reorder',
-      'Workspace presets for your usual setups',
+      'Line up several prompts, and remove any you change your mind about',
+      'Or send a message straight away, if you prefer',
       'Hourly, daily or weekly automations while the app is open',
     ],
     media: 'queues',
@@ -81,9 +81,9 @@ export const securityHighlights: { title: string; description: string }[] = [
 /** Keyboard shortcuts strip (from the desktop USER_GUIDE). Keys in Mac notation, space-separated; "or" separates alternatives. */
 export const shortcuts: { keys: string; action: string }[] = [
   { keys: '⌘ N', action: 'New conversation' },
-  { keys: '⌘ ⇧ O', action: 'Overview of all accounts' },
+  { keys: '⌘ 1–9', action: 'Switch account' },
   { keys: '⌘ D', action: 'Review the diff' },
   { keys: 'Y or N', action: 'Approve or deny' },
-  { keys: '⌘ ,', action: 'Accounts and settings' },
+  { keys: '⌘ ⇧ A', action: 'Accounts' },
   { keys: '⌘ /', action: 'All shortcuts' },
 ];

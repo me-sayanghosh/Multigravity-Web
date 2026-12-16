@@ -5,7 +5,7 @@ import styles from './Intro.module.css';
 
 const lead = 'MultiGravity is a desktop command center for the Antigravity CLI.';
 const rest =
-  'It runs agents on every account you own at the same time, never shares a token, and keeps each change on its own branch until you approve it.';
+  'It runs many agents at the same time, moves to your next account when one runs out of quota, and keeps each change on its own branch until you approve it.';
 
 const leadWords = lead.split(' ');
 const restWords = rest.split(' ');

@@ -10,13 +10,13 @@ export function UseCasesPage() {
     <div className={styles.page}>
       <Seo
         title="Use cases"
-        description="How developers use MultiGravity to run several Antigravity accounts at once, keep every change reviewable and stay in control."
+        description="How developers use MultiGravity to run several Antigravity agents at once, keep every change reviewable and stay in control."
         path="/use-cases"
       />
       <PageHeader
         eyebrow="Use cases"
         title="However you work, every agent keeps moving"
-        lead="See how developers use MultiGravity to run several accounts at once, keep changes reviewable and stay in control."
+        lead="See how developers use MultiGravity to run several agents at once, keep changes reviewable and stay in control."
       />
       <div className="container">
         <UseCaseGrid useCases={useCases} />

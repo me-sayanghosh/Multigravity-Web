@@ -13,4 +13,3 @@ test-results
 .vscode/*
 !.vscode/extensions.json
 .idea
-assets-src/screenshots/raw/

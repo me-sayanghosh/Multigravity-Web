@@ -15,46 +15,32 @@ import sharp from 'sharp';
 
 const FPS = 60;
 const WORKERS = 4;
-const POSTER_AT = 4.2;
 
 const root = path.resolve(import.meta.dirname, '../..');
 const take = path.resolve(process.argv[2] ?? 'take');
 const stills = process.argv.slice(3).map(Number);
 const out = path.join(root, 'src/assets/film');
 
-const read = (file) => fs.readFile(path.join(root, file), 'utf8');
 const json = async (file) => JSON.parse(await fs.readFile(path.join(take, file), 'utf8'));
-const silk = await read('src/components/IridescentSilk/IridescentSilk.tsx');
-const glsl = (name) => silk.match(new RegExp(`const ${name} = \`([^\`]+)\``))[1];
-const elephant = (await read('src/components/Logo/Logo.tsx')).match(/\sd="([^"]+)"/)[1];
-const data = {
-  marks: await json('marks.json'),
-  times: await json('times.json'),
-  shader: { vertex: glsl('VERTEX'), fragment: glsl('FRAGMENT') },
-  logo: `<svg viewBox="0 0 364 368"><path fill="currentColor" fill-rule="evenodd" d="${elephant}"/></svg>`,
-};
-
-const html = await read('scripts/film/film.html');
-const font = path.join(
-  root,
-  'node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2',
-);
+const data = { marks: await json('marks.json'), times: await json('times.json') };
+const html = await fs.readFile(path.join(root, 'scripts/film/film.html'), 'utf8');
 const browser = await chromium.launch({ channel: 'chrome' });
 
 async function open() {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1200 } });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 800 },
+    deviceScaleFactor: 2,
+  });
   page.on('pageerror', (error) => console.error(error));
   await page.route('http://film/**', (route) => {
     const { pathname } = new URL(route.request().url());
     if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: html });
-    if (pathname === '/font.woff2') return route.fulfill({ path: font });
     return route.fulfill({ path: path.join(take, pathname) });
   });
   await page.addInitScript((value) => {
     globalThis.DATA = value;
   }, data);
   await page.goto('http://film/');
-  await page.evaluate(() => globalThis.document.fonts.load('500 20px "Inter Tight"'));
   return page;
 }
 
@@ -86,9 +72,9 @@ await Promise.all(
 );
 
 await fs.mkdir(out, { recursive: true });
-await shoot(pages[0], POSTER_AT, path.join(tmp, 'poster.png'));
 await browser.close();
-await sharp(path.join(tmp, 'poster.png'))
+await sharp(path.join(tmp, '00000.png'))
+  .resize(1920)
   .webp({ quality: 82, effort: 6 })
   .toFile(path.join(out, 'poster.webp'));
 
@@ -96,9 +82,9 @@ await sharp(path.join(tmp, 'poster.png'))
 const h264 = (crf) => ['-c:v', 'libx264', '-preset', 'slow', '-crf', `${crf}`, '-g', '240'];
 const av1 = (crf) => ['-c:v', 'libsvtav1', '-preset', '5', '-crf', `${crf}`, '-g', '240'];
 for (const [name, width, fps, codec] of [
-  ['film-av1', 1920, 60, av1(36)],
-  ['film', 1920, 60, h264(25)],
-  ['film-small', 960, 30, h264(23)],
+  ['film-av1', 2560, 60, av1(34)],
+  ['film', 1920, 60, h264(23)],
+  ['film-small', 1280, 30, h264(23)],
 ]) {
   execFileSync('ffmpeg', [
     ...['-y', '-loglevel', 'error', '-framerate', `${FPS}`, '-i', path.join(tmp, '%05d.png')],
