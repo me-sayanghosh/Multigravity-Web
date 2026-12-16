@@ -3,7 +3,7 @@ import { DownloadSection } from './DownloadSection';
 import { Faq } from './Faq';
 import { Features } from './Features';
 import { Hero } from './Hero';
-import { IconArc } from './IconArc';
+import { IconWave } from './IconWave';
 import { Intro } from './Intro';
 import { SecurityBand } from './SecurityBand';
 import { Shortcuts } from './Shortcuts';
@@ -14,7 +14,7 @@ import { JsonLd, Seo, softwareApplication } from '@/components/Seo';
 
 /**
  * Home page. Sections, top to bottom:
- *   hero · showcase · icon arc · intro · features · security · use cases ·
+ *   hero · showcase · icon wave · intro · features · security · use cases ·
  *   shortcuts · audience · faq · newsletter · download
  * Each section lives in its own file in this folder.
  */
@@ -25,7 +25,7 @@ export function HomePage() {
       <JsonLd data={softwareApplication()} />
       <Hero />
       <Showcase />
-      <IconArc />
+      <IconWave />
       <Intro />
       <Features />
       <SecurityBand />

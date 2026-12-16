@@ -57,7 +57,7 @@ export function Showcase() {
 
   return (
     <section ref={sectionRef} className={styles.showcase} aria-labelledby="showcase-title">
-      <div className="container">
+      <div className={styles.stage}>
         <h2 id="showcase-title" className="visually-hidden">
           See MultiGravity in action
         </h2>

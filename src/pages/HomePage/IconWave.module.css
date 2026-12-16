@@ -1,0 +1,28 @@
+/* IconWave.tsx moves the chips; the strip leaves room for the crest and trough. */
+.wave {
+  --chip: clamp(52px, 5vw, 72px);
+  position: relative;
+  height: calc(var(--chip) * 2);
+  margin-bottom: var(--section-gap);
+  overflow: hidden;
+}
+
+.chip {
+  position: absolute;
+  top: calc(var(--chip) / 2);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--chip);
+  height: var(--chip);
+  border: 1px solid var(--theme-outline-variant);
+  border-radius: 50%;
+  background: var(--theme-surface-container);
+  color: var(--theme-on-surface);
+  will-change: transform;
+}
+
+.chip svg {
+  width: 34%;
+  height: 34%;
+}

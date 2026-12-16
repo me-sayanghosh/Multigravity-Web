@@ -9,6 +9,9 @@ for those).
 - The tour under the hero is now a 30-second recording of the current app (0.1.6) instead
   of four screenshots of the old one. It plays silently while on screen and can be paused
   by clicking it. `scripts/film` records and renders it again for a new release.
+- The film is larger: it nearly fills the window, wider than the text column.
+- The arc of icons under the film is now a wave of icons across the full width of the page. It
+  drifts by itself, moves with the scroll, and stands still with reduced motion.
 - New screenshots of the current app in Features, Use cases and Product, with the film's
   sample accounts. `npm run screenshots:capture` takes them; the old Electron script is gone.
 - Copy no longer mentions what the current app does not have: the Overview page, workspace
