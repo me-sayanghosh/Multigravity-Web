@@ -18,7 +18,7 @@ function formatDate(iso: string): string {
 export function LegalPage({ document }: { document: LegalDocument }) {
   return (
     <div className={styles.page}>
-      <Seo title={document.title} description={document.lead} path={document.path} />
+      <Seo path={document.path} />
       <PageHeader
         eyebrow={
           <>

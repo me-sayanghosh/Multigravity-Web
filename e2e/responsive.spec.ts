@@ -88,7 +88,7 @@ test('with reduced motion, hero content is there at once (no delayed fade-in)', 
   await page.getByRole('heading', { level: 1 }).first().waitFor();
   const cta = page
     .getByRole('main')
-    .getByRole('link', { name: /^Download/ })
+    .getByRole('button', { name: /^Download/ })
     .first();
   const opacity = await cta.evaluate((el) => {
     let lowest = 1;

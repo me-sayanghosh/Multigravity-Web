@@ -1,7 +1,7 @@
 {
   "name": "MultiGravity",
   "short_name": "MultiGravity",
-  "description": "Run parallel Antigravity agents across all your accounts from one desktop command center.",
+  "description": "Run Antigravity agents in parallel, each in its own git worktree, and move to your next account when quota runs out.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

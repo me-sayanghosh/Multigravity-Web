@@ -11,7 +11,7 @@ export type UseCaseGridProps = {
   className?: string;
 };
 
-/** Cards linking to /use-cases/:slug, each with a screenshot crop. */
+/** Cards linking to /use-cases/:slug, each with a screenshot. */
 export function UseCaseGrid({ useCases, className }: UseCaseGridProps) {
   return (
     <ul className={[styles.grid, className].filter(Boolean).join(' ')} role="list">

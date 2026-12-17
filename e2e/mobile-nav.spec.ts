@@ -35,11 +35,13 @@ test.describe('mobile navigation', () => {
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
   });
 
-  test('the drawer’s Download button leads to the download page', async ({ page }) => {
+  test('the drawer’s Download button leads to the plans on the home page', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Open menu' }).click();
-    await page.getByRole('link', { name: /^Download MultiGravity/ }).click();
-    await expect(page).toHaveURL(/\/download$/);
+    await page.getByRole('button', { name: 'Download MultiGravity' }).click();
+    await expect(page).toHaveURL(/\/#download$/);
+    await expect(page.getByRole('navigation', { name: 'Main menu' })).toBeHidden();
+    await expect(page.getByRole('heading', { name: /free for 48 hours/i })).toBeInViewport();
   });
 
   test('the page does not scroll sideways', async ({ page }) => {

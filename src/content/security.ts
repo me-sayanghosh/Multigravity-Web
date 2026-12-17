@@ -26,8 +26,8 @@ export const securityTopics: SecurityTopic[] = [
     title: 'Agents stay inside the folders you choose',
     lead: 'Work happens in the folders you attach, on its own branch, and anything risky waits for you.',
     points: [
-      'Editable folders get a separate git worktree per task; read-only folders cannot be written to',
-      'New folders are scanned and must be trusted; .gitignore and your own ignore rules apply',
+      'Git projects get a separate worktree per task, unless you turn that off',
+      'New folders are scanned, and must be trusted before an agent works in them',
       'Commands like rm -rf, sudo, git push --force, DROP, or anything outside the folder pause for approval',
       'The app is a native program with no embedded browser, and the code editor loads nothing from the internet',
     ],
@@ -48,7 +48,7 @@ export const securityTopics: SecurityTopic[] = [
 export const guardrails: string[] = [
   'All agent work runs through the official agy CLI you install. MultiGravity does not call Google’s services directly.',
   'Tokens stay with the CLI and your system. MultiGravity never extracts or replays them.',
-  'Each task starts on the account you picked. When that account runs out of quota, the chat can continue on another account you own; you can turn this off in Settings.',
+  'Each task starts on the first account in your list that has quota left. When that account runs out, the chat can continue on another account you own; you can turn this off in Settings.',
   'Only accounts you own. No credential sharing, and nothing to resell.',
 ];
 

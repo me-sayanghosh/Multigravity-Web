@@ -56,6 +56,33 @@
   padding: var(--space-2xl);
 }
 
+/*
+ * Side by side, both plans share the same five rows (name, price, note, list,
+ * button), so each part lines up across them whatever the other one holds.
+ */
+@media (min-width: 900px) {
+  .ticket {
+    grid-template-rows: repeat(3, auto) 1fr auto;
+    row-gap: var(--space-lg);
+  }
+
+  .free,
+  .pro {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+
+  .free > h3 {
+    align-self: center;
+  }
+
+  /* From the top of the row, so the text under a button never moves it. */
+  .ticket .actionRow {
+    margin-top: 0;
+  }
+}
+
 .price {
   display: flex;
   align-items: baseline;
@@ -86,6 +113,7 @@
 
 .list {
   display: grid;
+  align-content: start;
   gap: var(--space-sm);
   margin: 0;
   padding: var(--space-lg) 0 0;
@@ -106,9 +134,9 @@
 
 .actionRow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-lg);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
   margin-top: auto;
   padding-top: var(--space-lg);
   border-top: 1px solid var(--theme-outline-variant);

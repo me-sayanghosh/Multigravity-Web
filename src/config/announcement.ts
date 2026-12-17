@@ -11,9 +11,9 @@ export type Announcement = {
 };
 
 export const announcement: Announcement | null = {
-  id: 'v0.1.2',
+  id: 'v0.1.6',
   badge: 'New',
-  text: 'MultiGravity 0.1.2 sets itself up with one click, on Windows, macOS and Linux',
+  text: 'MultiGravity 0.1.6: a welcome screen that moves, and one-button sign-in',
   linkLabel: 'See what’s new',
   href: '/releases',
 };

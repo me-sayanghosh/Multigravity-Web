@@ -4,6 +4,10 @@ export type UseCase = {
   slug: string;
   /** Short persona name, used as the card title. */
   title: string;
+  /** Title for search results, without the site name. */
+  seoTitle: string;
+  /** Searches this page should answer. */
+  keywords: string[];
   summary: string;
   /** Longer intro for the detail page. */
   intro: string;
@@ -16,14 +20,19 @@ export const useCases: UseCase[] = [
   {
     slug: 'solo-developer',
     title: 'Solo developer',
-    summary: 'Keep several side projects moving at once, each with its own account and branch.',
+    seoTitle: 'Antigravity Agents for Solo Developers',
+    keywords: [
+      'Antigravity for solo developers',
+      'AI agents side projects',
+      'parallel coding agents',
+    ],
+    summary: 'Keep several side projects moving at once, each task on its own branch.',
     intro:
-      'You have more ideas than hours. Give each project its own account and folder, start an agent on each, and review the results when you come back.',
+      'You have more ideas than hours. Connect a folder for each project, start an agent in each, and review the results when you come back.',
     workflow: [
       {
         title: 'Connect each project folder',
-        description:
-          'Attach a folder to the account you use for it. It stays there between sessions.',
+        description: 'Add each folder once. It stays in the sidebar between sessions.',
       },
       {
         title: 'Start agents in parallel',
@@ -39,9 +48,11 @@ export const useCases: UseCase[] = [
   {
     slug: 'team-lead',
     title: 'Team lead',
+    seoTitle: 'Parallel Antigravity Agents for Team Leads',
+    keywords: ['AI agents for team leads', 'parallel code investigations', 'AI refactoring agents'],
     summary: 'Run parallel investigations and refactors, then review every change in one place.',
     intro:
-      'Split a large change into tasks and run them side by side. Queues keep each account busy, and the overview shows what needs your attention.',
+      'Split a large change into tasks and run them side by side. Queues keep agents busy, and a dot in the sidebar shows which chats need your attention.',
     workflow: [
       {
         title: 'Split the work',
@@ -57,11 +68,13 @@ export const useCases: UseCase[] = [
           'Get a desktop notification and approve or deny risky commands when you are ready.',
       },
     ],
-    media: 'overview',
+    media: 'diff-review',
   },
   {
     slug: 'security-conscious',
     title: 'Security-minded engineer',
+    seoTitle: 'Secure Antigravity Agents with Approval Gates',
+    keywords: ['secure AI coding agents', 'AI agent approvals', 'AI agent permission modes'],
     summary: 'Agents with strict folder boundaries, approval gates and no credential sharing.',
     intro:
       'You want agents, but on your terms. MultiGravity keeps accounts isolated, folders scoped, and risky commands behind an explicit approval.',
@@ -72,7 +85,8 @@ export const useCases: UseCase[] = [
       },
       {
         title: 'Scope the workspace',
-        description: 'Attach folders as editable or read-only, with your own ignore rules.',
+        description:
+          'Agents work only in folders you have trusted, each task on its own git worktree.',
       },
       {
         title: 'Export with secrets redacted',
@@ -80,7 +94,7 @@ export const useCases: UseCase[] = [
           'Save transcripts and diffs as Markdown or JSON with tokens and keys scrubbed.',
       },
     ],
-    media: 'diff-review',
+    media: 'approval',
   },
 ];
 

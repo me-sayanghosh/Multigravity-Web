@@ -1,43 +1,38 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { STEP_MS, tour } from '@/content/tour';
 import { Showcase } from './Showcase';
 
-beforeEach(() => vi.useFakeTimers());
-afterEach(() => vi.useRealTimers());
+// jsdom has no media playback, so stand in for the two calls that matter.
+beforeEach(() => {
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (
+    this: HTMLMediaElement,
+  ) {
+    fireEvent.play(this);
+    return Promise.resolve();
+  });
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function (
+    this: HTMLMediaElement,
+  ) {
+    fireEvent.pause(this);
+  });
+});
+afterEach(() => vi.restoreAllMocks());
 
-const current = () => screen.getByRole('button', { current: 'step' });
+const film = () => screen.getByLabelText(/silent film/i) as HTMLVideoElement;
 
 describe('Showcase', () => {
-  it('shows the first step with alt text on every screenshot', () => {
+  it('starts silent, with a poster and nothing preloaded', () => {
     render(<Showcase />);
-    expect(current()).toHaveTextContent(tour[0]!.title);
-    expect(screen.getAllByRole('img')).toHaveLength(tour.length);
-    expect(screen.getByText(tour[0]!.caption)).toBeInTheDocument();
+    expect(film().muted).toBe(true);
+    expect(film()).toHaveAttribute('preload', 'none');
+    expect(film().poster).toMatch(/poster/);
   });
 
-  it('advances while playing and stops when paused', () => {
+  it('plays and pauses', () => {
     render(<Showcase />);
-    fireEvent.click(screen.getByRole('button', { name: 'Play the tour' }));
-    act(() => vi.advanceTimersByTime(STEP_MS));
-    expect(current()).toHaveTextContent(tour[1]!.title);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Pause the tour' }));
-    act(() => vi.advanceTimersByTime(STEP_MS * 3));
-    expect(current()).toHaveTextContent(tour[1]!.title);
-  });
-
-  it('wraps around after the last step', () => {
-    render(<Showcase />);
-    fireEvent.click(screen.getByRole('button', { name: 'Play the tour' }));
-    act(() => vi.advanceTimersByTime(STEP_MS * tour.length));
-    expect(current()).toHaveTextContent(tour[0]!.title);
-  });
-
-  it('jumps to a step when it is picked', () => {
-    render(<Showcase />);
-    fireEvent.click(screen.getByRole('button', { name: tour[2]!.title }));
-    expect(current()).toHaveTextContent(tour[2]!.title);
-    expect(screen.getByText(tour[2]!.caption)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Play the film' }));
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce();
+    fireEvent.click(screen.getByRole('button', { name: 'Pause the film' }));
+    expect(screen.getByRole('button', { name: 'Play the film' })).toBeInTheDocument();
   });
 });

@@ -4,7 +4,7 @@
   --grid-gutter: 64px;
   --page-margin: 72px;
   --page-max-width: 1600px;
-  --nav-height: 56px;
+  --nav-height: 70px;
 }
 
 @media (max-width: 1440px) {
@@ -27,6 +27,6 @@
     --grid-columns: 4;
     --grid-gutter: 16px;
     --page-margin: 20px;
-    --nav-height: 52px;
+    --nav-height: 62px;
   }
 }

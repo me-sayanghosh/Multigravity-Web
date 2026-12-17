@@ -92,6 +92,79 @@ export const icons = {
       <path d="M18 10c0 4-6 3-11.2 7" />
     </>,
   ),
+  'check-circle': stroke(
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12.3 2.8 2.7 5.2-5.5" />
+    </>,
+  ),
+  cube: stroke(
+    <>
+      <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+      <path d="m4 7.5 8 4.5 8-4.5" />
+      <path d="M12 12v9" />
+    </>,
+  ),
+  merge: stroke(
+    <>
+      <path d="M12 4v8.5" />
+      <path d="m8 7.5 4-4 4 4" />
+      <path d="M12 12.5 5 20" />
+      <path d="m12 12.5 7 7.5" />
+    </>,
+  ),
+  commit: stroke(
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M2.5 12H8" />
+      <path d="M16 12h5.5" />
+    </>,
+  ),
+  code: stroke(
+    <>
+      <path d="m8.5 6.5-5.5 5.5 5.5 5.5" />
+      <path d="m15.5 6.5 5.5 5.5-5.5 5.5" />
+    </>,
+  ),
+  nodes: stroke(
+    <>
+      <circle cx="12" cy="5" r="2" />
+      <circle cx="5" cy="18.5" r="2" />
+      <circle cx="19" cy="18.5" r="2" />
+      <path d="M12 7v5.5" />
+      <path d="m6.4 17 5.6-4.5 5.6 4.5" />
+    </>,
+  ),
+  command: stroke(
+    <path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V9Z" />,
+  ),
+  sparkle: fill(<path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z" />),
+  search: stroke(
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
+    </>,
+  ),
+  folder: stroke(
+    <path d="M3 7a2 2 0 0 1 2-2h4.5l2 2.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />,
+  ),
+  enter: stroke(
+    <>
+      <path d="M20 6v7H4" />
+      <path d="m8.5 8.5-4.5 4.5 4.5 4.5" />
+    </>,
+  ),
+  wand: stroke(
+    <>
+      <path d="m4 20 11-11" />
+      <path d="M17.5 3v5" />
+      <path d="M15 5.5h5" />
+      <path d="M19.5 13v3" />
+      <path d="M18 14.5h3" />
+      <path d="M8.5 4v3" />
+      <path d="M7 5.5h3" />
+    </>,
+  ),
 
   // OS and brand marks
   apple: fill(<path d={siApple.path} />),

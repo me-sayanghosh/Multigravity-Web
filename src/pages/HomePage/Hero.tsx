@@ -32,8 +32,8 @@ export function Hero() {
           <TypedText text={site.tagline} startDelay={450} />
         </h1>
         <p className={`t-xl ${styles.lead}`}>
-          Run Antigravity agents across all of your own accounts in parallel, each in its own
-          isolated profile and git worktree.
+          Run Antigravity agents in parallel, each in its own git worktree. When one of your
+          accounts runs out of quota, the next takes over.
         </p>
         <div className={styles.actions}>
           <DownloadCta os={os} size="lg" />

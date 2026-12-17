@@ -6,6 +6,43 @@ for those).
 
 ## Unreleased
 
+- Search: every page now has its own title, description, canonical URL, keywords and share
+  tags written into its HTML file at build time. Before, all pages shipped the home page's tags
+  until JavaScript ran. Titles and descriptions for every page are in `src/config/seo.ts`.
+- Structured data (JSON-LD) on every page: Organization, WebSite, breadcrumbs, and the app
+  (SoftwareApplication) on Home and Download, plus the FAQ on Home. No prices are stated, as
+  there is no checkout yet.
+- The built pages also carry a plain HTML copy of their heading and text for crawlers that do
+  not run JavaScript. The 404 is `noindex` and has no canonical URL.
+- Six new FAQ answers for what people search for (what it is, running several Antigravity
+  agents, several Google accounts, quota, installing, operating systems).
+- Added `llms.txt`, an Atom feed link in the head, social image alt text, and a place for
+  Google and Bing verification tokens (`site.seo.verification`). `docs/SEO.md` says what is
+  left to do outside the code.
+- The Product menu no longer says "end-to-end encryption", which left the app with the phone
+  companion.
+- On a phone the navbar is a plain light bar across the top, with a black logo, black
+  "MultiGravity" text, a black Download button and menu icon, instead of the dark notch.
+- Brought up to date with desktop 0.1.6: releases 0.1.4 to 0.1.6 and their notes on the
+  Releases page (0.1.3 was never published), the download sizes and checksums, and the
+  announcement bar. The sign-in step no longer mentions "Use Business Account", which the
+  app removed in 0.1.3, and now describes the one-button sign-in and the automatic CLI install.
+- The tour under the hero is now a 30-second recording of the current app (0.1.6) instead
+  of four screenshots of the old one. It plays silently while on screen and can be paused
+  by clicking it. `scripts/film` records and renders it again for a new release.
+- The navbar is one continuous outline: a notch with smooth shoulders that melts off the top
+  edge and springs into a floating pill as the page scrolls, and back again.
+- The arc of icons under the film is now a wave of icons across the full width of the page. It
+  drifts by itself, moves with the scroll, and stands still with reduced motion.
+- New screenshots of the current app in Features, Use cases and Product, with the film's
+  sample accounts. `npm run screenshots:capture` takes them; the old Electron script is gone.
+- Copy no longer mentions what the current app does not have: the Overview page, workspace
+  presets, reordering a queue, side-by-side diffs, editing a command before approving it,
+  read-only folders, and custom ignore rules.
+- The site no longer says accounts run in parallel: agents do, and the next account takes
+  over when one runs out of quota. Share image included.
+- The platform links under the hero are at least 24px tall, so they are easier to tap.
+- The two plans line up row by row: names, prices, notes, lists and buttons.
 - Install pop-up (one command, script link, installer fallback) and a plans section
   on the home page that every Download button scrolls to.
 - Free for 48 hours, then Pro: $3 a month, or $19 once (shown against a struck-through

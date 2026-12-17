@@ -22,7 +22,7 @@ export const pricing = {
     per: 'for 48 hours',
     note: 'Every feature is on for 48 hours. Then it expires and you need Pro to keep going.',
     features: [
-      'Parallel agents, each in its own profile and git worktree',
+      'Parallel agents, each in its own git worktree',
       'Failover between your accounts',
       'Diff review and approvals',
       'Task queues and automations',

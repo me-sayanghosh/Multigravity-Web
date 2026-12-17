@@ -39,6 +39,8 @@ async function settle(page: Page) {
 for (const { name, path } of pages) {
   test(`visual: ${name}`, async ({ page }) => {
     await spoofPlatform(page, platforms.mac);
+    // Without its file the film stays on the poster, the same in every run.
+    await page.route('**/*.mp4', (route) => route.abort());
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await settle(page);

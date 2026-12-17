@@ -7,10 +7,43 @@ export const site = {
   name: 'MultiGravity',
   tagline: 'One command center for every agent.',
   description:
-    'MultiGravity runs parallel Antigravity agents across all of your own accounts, each in an isolated profile and git worktree, from one desktop app for macOS, Windows and Linux.',
+    'Run Antigravity agents in parallel, each in its own git worktree, and move to your next account when quota runs out. Desktop app for macOS, Windows and Linux.',
   /** Canonical origin of the deployed site, without a trailing slash. */
   url: 'https://multigravity.space',
   locale: 'en',
+  /** What search engines read; the per-page parts are in config/seo.ts. */
+  seo: {
+    /** Title of the home page: the name and what it does, in about 60 characters. */
+    homeTitle: 'MultiGravity: Parallel Antigravity Agents, Multiple Accounts',
+    /** Searches the whole site answers. Only what the app really does. */
+    keywords: [
+      'MultiGravity',
+      'Antigravity',
+      'Google Antigravity',
+      'Antigravity CLI',
+      'Antigravity agents',
+      'multiple Antigravity accounts',
+      'Antigravity quota limit',
+      'parallel AI coding agents',
+      'AI agent orchestration',
+      'git worktree',
+      'AI coding agent desktop app',
+    ],
+    /** Shown in the structured data of the app. Each is on the site. */
+    features: [
+      'Run Antigravity agents in parallel',
+      'A git worktree for every task',
+      'Continue on your next Google account when one runs out of quota',
+      'Diff review and approvals before changes reach your checkout',
+      'Task queues and automations',
+      'Isolated profile folder for every account',
+    ],
+    /**
+     * Search Console and Bing Webmaster verification tokens. Paste the token
+     * from the tag they show; it is added to every page when the site is built.
+     */
+    verification: { google: null as string | null, bing: null as string | null },
+  },
   repo: {
     owner: 'me-sayanghosh',
     name: 'multigravity-releases',

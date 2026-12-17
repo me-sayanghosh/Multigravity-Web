@@ -12,6 +12,44 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.1.6',
+    highlights: 'A welcome screen that moves, and a simpler sign-in.',
+    added: [],
+    changed: [
+      'The logo, title and sign-in card fade in one after another, and the wave behind them ripples where your pointer comes near',
+      'Continue with Google opens your browser by itself and shows a spinner while it waits',
+      'Copy sign-in link is one quiet row: one click copies the link for another browser, and Esc cancels',
+      'With Reduce motion on in macOS Accessibility settings, the welcome screen stays still',
+    ],
+    fixed: [
+      'The Add Google account dialog no longer opens over the welcome card on first sign-in',
+      'The stray glow around the sign-in button is gone',
+      'The welcome screen is far lighter on computers without a graphics card',
+    ],
+  },
+  {
+    version: '0.1.5',
+    highlights: 'The new elephant logo, everywhere.',
+    added: [],
+    changed: [
+      'The new logo replaces the old mark in the app icon, the menu bar and tray, the welcome screen and the new-chat greeting',
+    ],
+    fixed: [],
+  },
+  {
+    version: '0.1.4',
+    highlights:
+      'One-button sign-in, and no phone companion. (0.1.3 was never published; this carries it.)',
+    added: [],
+    changed: [
+      'Sign-in is one Continue with Google button plus Copy sign-in link',
+      'The Antigravity CLI installs itself in the background, so the install panel is gone',
+      'The welcome backdrop is an animated, continuous wave',
+      'The phone companion is removed, with phone pairing and the Remote control tab',
+    ],
+    fixed: ['The Windows and Linux install tests, which stopped an earlier release build'],
+  },
+  {
     version: '0.1.2',
     highlights: 'The first start needs no terminal any more, above all on Windows.',
     added: ['Install the Antigravity CLI with one click, on the welcome screen or in Settings'],

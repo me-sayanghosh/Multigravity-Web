@@ -1,0 +1,18 @@
+--- a/src/program.rs
++++ b/src/program.rs
+@@ -1413,6 +1413,15 @@
+             }
+             window::Action::Screenshot(id, channel) => {
+                 if let Some(window) = window_manager.get_mut(id) {
++                    // Film patch: draw right before the capture.
++                    if let Some(ui) = interfaces.get_mut(&id) {
++                        let _ = ui.draw(
++                            &mut window.renderer,
++                            window.state.theme(),
++                            &core::renderer::Style { text_color: window.state.text_color() },
++                            window.state.cursor(),
++                        );
++                    }
+                     let bytes = compositor.screenshot(
+                         &mut window.renderer,
+                         &mut window.surface,

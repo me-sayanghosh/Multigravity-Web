@@ -31,12 +31,12 @@ export const mainNav: NavItem[] = [
       {
         label: 'Overview',
         href: '/product',
-        description: 'Parallel agents across all your accounts',
+        description: 'Parallel agents and account failover',
       },
       {
         label: 'Security',
         href: '/security',
-        description: 'Isolated profiles and end-to-end encryption',
+        description: 'Isolated profiles and folder boundaries',
       },
       { label: 'Download', href: '/download', description: 'macOS, Windows and Linux' },
     ],
