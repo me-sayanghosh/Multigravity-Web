@@ -7,11 +7,7 @@
   min-height: 100dvh;
 }
 
-/*
- * Edge-to-edge Apple frosted translucent navbar.
- * Sits seamlessly over the full-bleed hero at y=0 and firms into milk glass on scroll.
- * Backdrop-filter lives inside NavBar::before so MobileNav isn't trapped.
- */
+/* Stays over the page; the bar inside draws its own shape (see NavBar). */
 .header {
   position: fixed;
   top: 0;

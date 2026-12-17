@@ -1,130 +1,64 @@
-/* Apple MacBook-style Notch navbar that morphs smoothly into a floating pill on scroll */
+/*
+ * A notch that turns into a floating pill. The boxes here only say where each
+ * state is; notchShape.ts draws the outline between them and useNotchMorph.ts
+ * moves it, through --inset, --drop and --float.
+ */
 .bar {
-  --bezel-height: 8px;
-  --pill-height: 52px;
-  --notch-color: var(--palette-grey-1200);
-  --ease-morph: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   width: 100%;
-  height: calc(var(--bezel-height) + var(--pill-height));
+  height: 76px;
   pointer-events: none;
 }
 
-/* Top hardware bezel rail + rounded top-left / top-right screen corners */
-.bezel {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  height: var(--bezel-height);
-  background-color: var(--notch-color);
-  color: var(--notch-color);
-  pointer-events: auto;
-  transition:
-    transform 300ms var(--ease-morph),
-    opacity 220ms var(--ease-standard);
-}
-
-[data-scrolled] .bar:not([data-menu-open]) .bezel {
-  opacity: 0;
-  transform: translateY(-100%);
-  pointer-events: none;
-}
-
-.bezelCorner {
-  position: absolute;
-  top: calc(var(--bezel-height) - 1px);
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-}
-
-.bezelLeft {
-  left: 0;
-}
-
-.bezelRight {
-  right: 0;
-}
-
-/* Constant-height Apple Notch (overlaps top bezel at rest, glides down as a Pill on scroll) */
+/* Box of the docked notch. It holds the content, which moves by transform only. */
 .notch {
-  position: relative;
-  z-index: 2;
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 0;
+  z-index: 3;
   width: min(920px, calc(100% - 2 * var(--page-margin) - 88px));
-  height: var(--pill-height);
+  height: 66px;
   margin-inline: auto;
-  border-radius: 0px 0px 26px 26px;
-  transform: translateY(6px);
-  background-color: rgba(var(--palette-grey-1200-rgb), 1);
-  color: var(--notch-color);
-  box-shadow:
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    0 0 0 1px transparent,
-    0 0 0 0 rgba(15, 23, 42, 0);
-  pointer-events: auto;
-  will-change: transform, border-radius;
-  transition:
-    width 420ms var(--ease-morph),
-    border-radius 420ms var(--ease-morph),
-    transform 420ms var(--ease-morph),
-    background-color 320ms var(--ease-standard),
-    box-shadow 420ms var(--ease-morph);
+  /* The outline behind is the background. */
+  background: none;
+  transform: translateY(var(--drop, 0px));
 }
 
-/* Fill the 2px overlap seam cleanly behind the rounded top corners only while docked as Notch */
-.notch::before {
-  content: '';
+/* Box of the floating pill. Only its shadow shows, under the outline. */
+.pill {
   position: absolute;
-  inset: -6px 0 auto;
-  height: 8px;
-  background-color: var(--notch-color);
-  pointer-events: none;
-  transition: opacity 140ms var(--ease-standard);
-}
-
-[data-scrolled] .bar:not([data-menu-open]) .notch {
+  top: 12px;
+  right: 0;
+  left: 0;
+  z-index: 2;
   width: min(820px, calc(100% - 2 * var(--page-margin) - 48px));
-  border-radius: 26px;
-  transform: translateY(14px);
-  background-color: rgba(var(--palette-grey-1200-rgb), 0.88);
-  -webkit-backdrop-filter: saturate(190%) blur(24px);
-  backdrop-filter: saturate(190%) blur(24px);
+  height: 66px;
+  margin-inline: auto;
+  border-radius: var(--shape-corner-rounded);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 16px 40px -12px rgba(15, 23, 42, 0.36);
+    0 2px 6px -1px rgba(15, 23, 42, 0.18),
+    0 18px 40px -12px rgba(15, 23, 42, 0.4);
+  opacity: var(--float, 0);
 }
 
-[data-scrolled] .bar:not([data-menu-open]) .notch::before {
-  opacity: 0;
-}
-
-/* Concave Apple-notch shoulder fillets blending notch walls seamlessly into top bezel */
-.ear {
+.shape {
   position: absolute;
-  top: 1px;
-  width: 24px;
-  height: 24px;
-  color: var(--notch-color);
-  pointer-events: none;
-  transform-origin: top left;
-  transition:
-    opacity 140ms var(--ease-standard),
-    transform 220ms var(--ease-morph);
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  /* The floating pill reaches below the bar, but nothing is drawn past the sides of the page. */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
-.earLeft {
-  right: calc(100% - 1px);
-  transform-origin: top right;
-}
-
-.earRight {
-  left: calc(100% - 1px);
-}
-
-[data-scrolled] .bar:not([data-menu-open]) .ear {
-  opacity: 0;
-  transform: scale(0.65);
+.outline {
+  fill: var(--palette-grey-1200);
+  stroke: #fff;
+  stroke-opacity: calc(var(--float, 0) * 0.14);
+  /* Catches clicks, so they do not reach the page behind the bar. */
+  pointer-events: auto;
 }
 
 .inner {
@@ -133,7 +67,7 @@
   align-items: center;
   gap: var(--space-md);
   height: 100%;
-  padding-inline: 20px 8px;
+  padding-inline: 26px 15px;
 }
 
 .brand {
@@ -146,6 +80,13 @@
   border-radius: var(--shape-corner-rounded);
   color: var(--theme-on-surface);
   text-decoration: none;
+  transform: translateX(var(--inset, 0px));
+}
+
+.brand,
+.nav,
+.actions {
+  pointer-events: auto;
 }
 
 .logo {
@@ -215,8 +156,7 @@
 }
 
 .link:focus-visible,
-.brand:focus-visible,
-.iconLink:focus-visible {
+.brand:focus-visible {
   outline: 2px solid var(--theme-focus-ring);
   outline-offset: 2px;
 }
@@ -226,26 +166,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.iconLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--shape-corner-rounded);
-  color: var(--theme-on-surface-variant);
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-@media (hover: hover) {
-  .iconLink:hover {
-    color: var(--theme-on-surface);
-    background-color: rgba(255, 255, 255, 0.1);
-  }
+  transform: translateX(calc(-1 * var(--inset, 0px)));
 }
 
 /* Mobile menu button: only on narrow screens, where it replaces the links. */
@@ -276,18 +197,17 @@
     width: calc(100% - 2 * var(--page-margin));
   }
 
-  [data-scrolled] .bar:not([data-menu-open]) .notch {
+  .pill {
     width: calc(100% - 2 * var(--page-margin) - 32px);
   }
 
   .inner {
     grid-template-columns: auto auto;
     justify-content: space-between;
-    padding-inline: 20px 8px;
+    padding-inline: 26px 15px;
   }
 
-  .nav,
-  .iconLink {
+  .nav {
     display: none;
   }
 
@@ -300,54 +220,39 @@
   }
 }
 
-@media (max-width: 640px) {
-  .bezel {
+/*
+ * On a phone there is no room for a notch or a floating pill: the bar is a plain,
+ * light strip across the top of the screen. NavBar drops the dark theme here, so
+ * the logo, the menu icon and the Download button come out black. The outline and
+ * the pill are not drawn, and the content stays put, whatever useNotchMorph sets.
+ */
+@media (max-width: 767px) {
+  .bar {
+    height: var(--nav-height);
+  }
+
+  .shape,
+  .pill {
     display: none;
   }
 
   .notch {
+    top: 0;
     width: 100%;
     height: var(--nav-height);
-    transform: translateY(0);
-    border-radius: 0px 0px 18px 18px;
-  }
-
-  .notch::before {
-    display: none;
-  }
-
-  [data-scrolled] .bar:not([data-menu-open]) .notch {
-    width: calc(100% - 24px);
-    height: 50px;
-    border-radius: 25px;
-    transform: translateY(10px);
-  }
-
-  .bar[data-menu-open] .notch {
-    width: 100%;
-    border-radius: 0;
-    transform: translateY(0);
-  }
-
-  .ear {
-    display: none;
+    background: var(--theme-surface);
+    border-bottom: 1px solid var(--theme-outline-variant);
+    transform: none;
+    pointer-events: auto;
   }
 
   .inner {
     padding-inline: var(--page-margin) calc(var(--page-margin) - 6px);
   }
 
-  [data-scrolled] .bar:not([data-menu-open]) .inner {
-    padding-inline: 16px 7px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bezel,
-  .notch,
-  .ear,
-  .inner {
-    transition: none;
+  .brand,
+  .actions {
+    transform: none;
   }
 }
 
@@ -358,7 +263,7 @@
 
 .panel {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 24px);
   left: -12px;
   z-index: 10;
   min-width: 392px;
@@ -379,8 +284,8 @@
 .panel::before {
   content: '';
   position: absolute;
-  inset: -14px 0 auto;
-  height: 14px;
+  inset: -27px 0 auto;
+  height: 27px;
 }
 
 .panel[hidden] {

@@ -13,11 +13,7 @@ import styles from './SecurityPage.module.css';
 export function SecurityPage() {
   return (
     <div className={styles.page}>
-      <Seo
-        title="Security"
-        description="How MultiGravity keeps each Google account isolated, and keeps agents inside your folders."
-        path="/security"
-      />
+      <Seo path="/security" />
       <PageHeader
         eyebrow="Security"
         title="Your accounts stay yours"

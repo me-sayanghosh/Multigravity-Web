@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { InstallDialogProvider } from '@/components/InstallDialog';
-import { useScrolled } from '@/hooks/useScrolled';
 import { AnnouncementBar } from './AnnouncementBar';
 import { Footer } from './Footer';
 import { NavBar } from './NavBar';
@@ -16,7 +15,6 @@ import styles from './AppLayout.module.css';
  * Pages render inside <main id="main"> through the router <Outlet>.
  */
 export function AppLayout() {
-  const scrolled = useScrolled(24);
   const { pathname } = useLocation();
   const isHome = pathname === '/';
 
@@ -27,7 +25,7 @@ export function AppLayout() {
         <a className="skip-link no-print" href="#main">
           Skip to content
         </a>
-        <header className={`${styles.header} no-print`} data-scrolled={scrolled || undefined}>
+        <header className={`${styles.header} no-print`}>
           <NavBar />
         </header>
         {!isHome && (

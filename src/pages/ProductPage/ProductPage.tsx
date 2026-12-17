@@ -17,11 +17,7 @@ export function ProductPage() {
 
   return (
     <div className={styles.page}>
-      <Seo
-        title="Product"
-        description="Run Antigravity agents in parallel, with a git worktree per task, diff review, task queues, and failover between your own Google accounts."
-        path="/product"
-      />
+      <Seo path="/product" />
       <PageHeader
         eyebrow="Product overview"
         title="A command center for every account you own"

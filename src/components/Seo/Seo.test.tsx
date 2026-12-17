@@ -16,7 +16,15 @@ describe('Seo', () => {
     expect(meta('meta[property="og:url"]')).toBe(`${site.url}/download`);
     expect(meta('meta[property="og:image"]')).toBe(`${site.url}/og-image.png`);
     expect(meta('meta[name="twitter:card"]')).toBe('summary_large_image');
-    expect(meta('meta[name="robots"]')).toBe('index, follow');
+    expect(meta('meta[name="robots"]')).toContain('index, follow');
+    expect(meta('meta[name="keywords"]')).toContain('Antigravity');
+    expect(meta('meta[property="og:image:alt"]')).toBeTruthy();
+  });
+
+  it('takes the title and description of a known page from the shared SEO data', () => {
+    render(<Seo path="/download" />);
+    expect(document.title).toBe(`Download for macOS, Windows and Linux · ${site.name}`);
+    expect(meta('meta[name="description"]')).toContain('macOS');
   });
 
   it('updates tags in place rather than adding duplicates', () => {
@@ -30,6 +38,6 @@ describe('Seo', () => {
 
   it('uses the tagline on the home page', () => {
     render(<Seo path="/" />);
-    expect(document.title).toBe(`${site.name}: ${site.tagline}`);
+    expect(document.title).toBe(site.seo.homeTitle);
   });
 });

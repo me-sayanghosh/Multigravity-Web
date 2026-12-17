@@ -25,11 +25,7 @@ export function UseCaseDetailPage() {
 
   return (
     <div className={styles.page}>
-      <Seo
-        title={`${useCase.title} · Use cases`}
-        description={useCase.summary}
-        path={`/use-cases/${useCase.slug}`}
-      />
+      <Seo path={`/use-cases/${useCase.slug}`} />
       <PageHeader
         before={
           <Breadcrumbs

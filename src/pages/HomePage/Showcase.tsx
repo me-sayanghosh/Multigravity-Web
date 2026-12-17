@@ -57,6 +57,7 @@ export function Showcase() {
 
   return (
     <section ref={sectionRef} className={styles.showcase} aria-labelledby="showcase-title">
+      {/* The text column of every section, so the film starts and ends on the same lines. */}
       <div className="container">
         <h2 id="showcase-title" className="visually-hidden">
           See MultiGravity in action

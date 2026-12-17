@@ -8,7 +8,7 @@ import type { DownloadAsset } from '@/config/downloads';
 import { formatReleaseDate, IS_SHOWCASE, latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
 import { recommendDownload } from '@/lib/recommendDownload';
-import { JsonLd, Seo, softwareApplication } from '@/components/Seo';
+import { Seo } from '@/components/Seo';
 import { OsPanel } from './OsPanel';
 import { DownloadToast } from './DownloadToast';
 import { PlatformTabs } from './PlatformTabs';
@@ -38,12 +38,7 @@ export function DownloadPage({ showcase = IS_SHOWCASE }: DownloadPageProps) {
 
   return (
     <div className={styles.page}>
-      <Seo
-        title="Download"
-        description={`Download MultiGravity ${latestRelease.version} for macOS (Apple Silicon), Windows (x64) and Linux (x64).`}
-        path="/download"
-      />
-      <JsonLd data={softwareApplication()} />
+      <Seo path="/download" />
       <header className={`container ${styles.header}`}>
         <Badge tone="outline">
           Version {latestRelease.version} · {formatReleaseDate(latestRelease)}
