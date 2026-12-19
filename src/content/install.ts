@@ -16,7 +16,7 @@ export type InstallGuide = {
 const signIn: InstallStep = {
   title: 'Sign in',
   description:
-    'Choose Continue with Google. Your browser opens by itself to finish the sign-in, or use Copy sign-in link to finish in another browser. MultiGravity installs the Antigravity CLI in the background and opens your workspace. Add more accounts later from Accounts & Settings.',
+    'Choose Continue with Google. Your browser opens by itself to finish the sign-in, or use Copy sign-in link to finish in another browser. On Windows, Google then shows a code: paste it into MultiGravity. MultiGravity installs the Antigravity CLI in the background and opens your workspace. Add more accounts later from Accounts & Settings.',
 };
 
 /** Install steps for the downloaded file, per OS. */

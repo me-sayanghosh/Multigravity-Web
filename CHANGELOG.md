@@ -6,6 +6,9 @@ for those).
 
 ## Unreleased
 
+- Brought up to date with desktop 0.1.7: the release and its notes on the Releases page,
+  the download sizes and checksums, and the announcement bar. The sign-in step says that
+  Windows asks for the code Google shows.
 - Search: every page now has its own title, description, canonical URL, keywords and share
   tags written into its HTML file at build time. Before, all pages shipped the home page's tags
   until JavaScript ran. Titles and descriptions for every page are in `src/config/seo.ts`.

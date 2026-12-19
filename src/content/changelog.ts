@@ -12,6 +12,27 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.1.7',
+    highlights: 'Works properly on Windows: sign-in, a window that fits, and a smoother feel.',
+    added: [
+      'A Dock menu on the Mac with the chats waiting for you or running, the quota left on each account, New Conversation and Quick Prompt',
+      'A more native Mac menu bar: Open Recent, Show Folder in Finder, Open Folder in Terminal, Back and Forward, and entries greyed out when they would do nothing',
+      'Voice input on Windows, with its built-in speech recognition, and on Linux, offline (the app asks before downloading about 48 MB)',
+      'A log file, app.log, in the app’s data folder, for reporting problems',
+    ],
+    changed: [
+      'On Windows, sign-in opens Google’s page in your own browser; you then paste the code it shows into the welcome card',
+      'On Windows, the app draws with DirectX and responds sooner to typing, scrolling and resizing',
+    ],
+    fixed: [
+      'Windows: Google sign-in works; the browser no longer opens as if new, without your profile',
+      'Windows: the window fits the screen, also on laptops scaled to 125% or 150%',
+      'Windows: opening the app again brings it forward instead of starting a second copy at the welcome screen',
+      'Windows: setting up the Antigravity CLI no longer hangs',
+      'A finished chat no longer hides an account that has run out of quota',
+    ],
+  },
+  {
     version: '0.1.6',
     highlights: 'A welcome screen that moves, and a simpler sign-in.',
     added: [],
