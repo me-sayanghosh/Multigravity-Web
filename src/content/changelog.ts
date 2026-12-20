@@ -12,6 +12,20 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.1.8',
+    highlights: 'A usage monitor: every account’s quota, and where your tokens go.',
+    added: [
+      'A Usage page in the side panel, on macOS, Windows and Linux: open the panel and choose Usage, or View Usage > Open usage monitor in the model menu',
+      'The five-hour and weekly quota of every account, with what is left, when it resets, a mark for an even pace, and a warning when the pace so far would use it up before the reset',
+      'This conversation’s tokens, turns, output speed, time to first token and cache hit rate',
+      'Token history for today, 7 days, 30 days or all time, with a chart and the split by account, model, project and conversation',
+    ],
+    changed: [
+      'Each turn now records its model, how long it took and how soon the reply began; speed figures start with the turns you run after updating',
+    ],
+    fixed: [],
+  },
+  {
     version: '0.1.7',
     highlights: 'Works properly on Windows: sign-in, a window that fits, and a smoother feel.',
     added: [

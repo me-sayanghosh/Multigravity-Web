@@ -23,7 +23,7 @@ export const features: Feature[] = [
     points: [
       'One sidebar for every project folder and conversation',
       'Several agents can work at the same time, in different projects',
-      'How much of each account’s limit is used, at a glance',
+      'A usage monitor: each account’s quota, reset times and token history',
     ],
     media: 'accounts',
   },

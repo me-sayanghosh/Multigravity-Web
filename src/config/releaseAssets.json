@@ -1,17 +1,17 @@
 {
-  "tag": "v0.1.7",
+  "tag": "v0.1.8",
   "assets": {
     "MultiGravity-macos-arm64.dmg": {
-      "size": 11105320,
-      "sha256": "64b82f32ebb20f7afbe532dea644dd7d88516e6027b85a9fe3a9aabb9b07cbb5"
+      "size": 11182550,
+      "sha256": "be7895e7465629e79a98af00cae4899c5619b42474b0a72cd94408efc890c64e"
     },
     "MultiGravity-windows-x64.exe": {
-      "size": 28775936,
-      "sha256": "747f28e8903f9263edaca90c8f3737939aa53ad178f04d1572a23d9834d3742a"
+      "size": 29021184,
+      "sha256": "8d6cc8b21821df7f5c5c8eb951c5cc4457b3cdd99ad2ddee696b7cda2bf92cb0"
     },
     "MultiGravity-linux-x64.tar.gz": {
-      "size": 14993489,
-      "sha256": "7bc078477f93e73ad87b986b62b9b213862de09df4c12ff49d5bfce79e4a0016"
+      "size": 15076620,
+      "sha256": "ef34858a09c2de462a75d35c6dab9a21f5a55d23772d85c1be92803703a23dfb"
     }
   }
 }
