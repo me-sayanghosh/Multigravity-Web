@@ -12,6 +12,21 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.1.9',
+    highlights: 'Plugins install again, and the agent’s steps are easier to follow.',
+    added: [],
+    changed: [
+      'The files the agent reads, the commands it runs and the subagents it starts now appear where they happened, above the reply they led to',
+      'Each step is one row with an icon for its kind, what it did, the file name with its folder dimmed, and a short fact such as “65 lines” or “exit 101”; click a row for the full command and its output',
+      'Only the step in progress has a spinner; when the agent moves on, the steps fold into one line such as “Ran 3 commands, read 6 files and started 2 subagents”',
+      'A step that failed says what was tried and shows the error',
+    ],
+    fixed: [
+      'Installing a plugin from the Marketplace no longer fails with “Downloaded plugin failed its integrity check”: the app checks downloads against the current plugin catalog instead of an out-of-date copy, and still refuses any that do not match',
+      'The Plugins screen lists every plugin in the current catalog',
+    ],
+  },
+  {
     version: '0.1.8',
     highlights: 'A usage monitor: every account’s quota, and where your tokens go.',
     added: [
