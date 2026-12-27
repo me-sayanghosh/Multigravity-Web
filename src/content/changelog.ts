@@ -12,6 +12,31 @@ export type ChangelogEntry = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.1.10',
+    highlights: 'A release of fixes, from an audit of the whole app: dark mode, the side panel, the editor, the chat and the agent.',
+    added: [],
+    changed: [
+      'Turbo mode no longer turns the CLI’s permission checks off; the app approves Turbo’s requests itself, after its own safety checks',
+      'More dangerous commands are asked about, such as git reset --hard, git clean -f, PowerShell’s Remove-Item and downloads piped into a shell',
+    ],
+    fixed: [
+      'The System theme follows macOS again, and notices a change within a minute',
+      'Grey text, menus, tooltips and the side panel are easier to see in dark mode; sliders, switches and code comments in light mode',
+      'Buttons on a pale accent colour use dark text, and a custom theme’s text colour is used',
+      'The side panel can no longer squeeze the conversation to nothing, and side questions stay with their own conversation, with formatted answers',
+      'The terminal starts in the chat’s worktree and stops every process it started when a command times out',
+      'Files, usage, review comments and suggestions follow the conversation you switch to',
+      'Work the agent committed in its worktree now shows in Review and is applied when you approve it',
+      'Saving a file keeps its line endings and final newline; very long lines no longer stall the editor',
+      'Steps of a stopped turn stop spinning, and copying a reply leaves out the model’s thinking',
+      'With a request waiting, Y approves and N denies; Allow and Deny answer for that request only',
+      'If a chat cannot start or a message cannot be sent, what you typed and attached is put back; quitting with unsaved files or running chats asks first',
+      'Stop works while a chat switches to a backup account, and queued messages are sent after a turn is stopped or fails',
+      'The network allowlist can no longer be bypassed by leaving out https://',
+      'A chat whose conversation the CLI had lost starts a new one instead of failing every time',
+    ],
+  },
+  {
     version: '0.1.9',
     highlights: 'Plugins install again, and the agent’s steps are easier to follow.',
     added: [],

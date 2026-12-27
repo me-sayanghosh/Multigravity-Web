@@ -11,9 +11,9 @@ export type Announcement = {
 };
 
 export const announcement: Announcement | null = {
-  id: 'v0.1.9',
+  id: 'v0.1.10',
   badge: 'New',
-  text: 'MultiGravity 0.1.9: plugins install again, and clearer steps in every conversation',
+  text: 'MultiGravity 0.1.10: dozens of fixes to dark mode, the side panel, the editor and the agent',
   linkLabel: 'See what’s new',
   href: '/releases',
 };

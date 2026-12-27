@@ -18,6 +18,7 @@ export const IS_SHOWCASE: boolean = false;
 
 /** Every published release, newest first. Versions come from the desktop CHANGELOG.md (0.1.3 was never published; 0.1.4 carries it). */
 export const releases: Release[] = [
+  { version: '0.1.10', date: '2026-12-27', tag: 'v0.1.10' },
   { version: '0.1.9', date: '2026-12-21', tag: 'v0.1.9' },
   { version: '0.1.8', date: '2026-12-21', tag: 'v0.1.8' },
   { version: '0.1.7', date: '2026-12-19', tag: 'v0.1.7' },
