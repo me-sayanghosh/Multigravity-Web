@@ -1,0 +1,39 @@
+.page {
+  padding-bottom: var(--space-4xl);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-xl);
+  max-width: 760px;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.steps li {
+  display: grid;
+  gap: 2px;
+}
+
+.steps span,
+.facts {
+  color: var(--theme-on-surface-variant);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}

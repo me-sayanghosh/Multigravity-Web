@@ -382,12 +382,23 @@ export function renderPageHtml(template: string, path: string): string {
   );
 }
 
-/** The file for unknown URLs: kept out of search results, and with no canonical URL. */
-export function render404Html(template: string): string {
+/** Checkout pages: served as real pages, but kept out of search results. */
+export const privatePages: Record<string, string> = {
+  '/buy': 'Buy MultiGravity Pro',
+  '/thanks': 'Thank you',
+};
+
+/** The file for a page search engines should skip: its title, noindex, no canonical URL. */
+export function renderPrivatePageHtml(template: string, title: string): string {
   let html = template.replace(
     /<title>[^<]*<\/title>/,
-    () => `<title>${escapeText(documentTitle('Page not found'))}</title>`,
+    () => `<title>${escapeText(documentTitle(title))}</title>`,
   );
   html = html.replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, '');
   return setMeta(html, 'name', 'robots', 'noindex');
+}
+
+/** The file for unknown URLs: kept out of search results, and with no canonical URL. */
+export function render404Html(template: string): string {
+  return renderPrivatePageHtml(template, 'Page not found');
 }

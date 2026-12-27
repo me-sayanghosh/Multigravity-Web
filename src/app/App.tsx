@@ -26,6 +26,10 @@ const PrivacyPage = lazy(() =>
   import('@/pages/LegalPage').then((m) => ({ default: m.PrivacyPage })),
 );
 const TermsPage = lazy(() => import('@/pages/LegalPage').then((m) => ({ default: m.TermsPage })));
+const BuyPage = lazy(() => import('@/pages/CheckoutPages').then((m) => ({ default: m.BuyPage })));
+const ThanksPage = lazy(() =>
+  import('@/pages/CheckoutPages').then((m) => ({ default: m.ThanksPage })),
+);
 const NotFoundPage = lazy(() =>
   import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
@@ -50,6 +54,8 @@ function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/releases" element={<ReleasesPage />} />
+        <Route path="/buy" element={<BuyPage />} />
+        <Route path="/thanks" element={<ThanksPage />} />
         <Route path="/use-cases" element={<UseCasesPage />} />
         <Route path="/use-cases/:slug" element={<UseCaseDetailPage />} />
         {TokensPage && <Route path="/_tokens" element={<TokensPage />} />}

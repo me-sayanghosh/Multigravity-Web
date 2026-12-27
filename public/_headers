@@ -9,3 +9,7 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The license key arrives in this page's address: never send it on as a referrer.
+/thanks
+  Referrer-Policy: no-referrer

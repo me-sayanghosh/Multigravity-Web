@@ -1,18 +1,26 @@
 /**
- * Plans shown in the home page download section.
+ * The plans in the home page download section, and the Dodo Payments
+ * checkout behind the Pro button.
  *
- * FRONT END ONLY: nothing here is connected to a checkout or a licence
- * service, and the app does not enforce the 48-hour limit yet. Change the
- * numbers and lists in this file; the section reads everything from it.
+ * MultiGravity Pro is one payment for a lifetime license key. The product is
+ * priced at $20 in Dodo; while `launchOffer` is on, every Buy link carries the
+ * 50% code, so checkout charges $10. Dodo emails the license key and sends the
+ * buyer back to /thanks, which shows it.
+ *
+ * To open checkout, put the product ID from the Dodo dashboard in
+ * `checkout.productId`. Until then the button says checkout is not open yet.
+ * To end the offer: expire the code in Dodo and set `launchOffer` to false.
  */
-export type Billing = 'monthly' | 'once';
-
-export type BillingPlan = {
-  amount: number;
-  /** The usual price, shown struck through next to `amount` when there is one. */
-  was?: number;
-  per: string;
-  note: string;
+export const checkout = {
+  /** Dodo product ID (starts with `pdt_`). Empty: checkout is not open yet. */
+  productId: '',
+  /** Dodo's hosted checkout. Test-mode products use https://test.checkout.dodopayments.com. */
+  host: 'https://checkout.dodopayments.com',
+  /** The 50% discount code applied to every Buy link while the offer runs. */
+  discountCode: 'LAUNCH50',
+  launchOffer: true,
+  /** Where Dodo sends the buyer after paying; it adds `license_key` and `status`. */
+  returnPath: '/thanks',
 };
 
 export const pricing = {
@@ -30,33 +38,52 @@ export const pricing = {
   },
   pro: {
     name: 'MultiGravity Pro',
-    prices: {
-      monthly: { amount: 3, per: 'a month', note: 'Cancel anytime from the receipt email.' },
-      once: {
-        amount: 19,
-        was: 39,
-        per: 'once',
-        note: 'Pay once. Every update for the life of the app.',
-      },
-    } satisfies Record<Billing, BillingPlan>,
+    /** The regular price, charged once the launch offer ends. */
+    regular: 20,
+    /** The launch price, while `checkout.launchOffer` is on. */
+    offer: 10,
+    per: 'once',
+    offerLabel: 'Limited-time offer',
+    note: 'Pay once for a lifetime license key. Every update for the life of the app.',
     features: [
       'No 48-hour limit',
       'Unlimited accounts',
       'Automatic failover between accounts',
       'Task queues and automations',
-      'Priority support',
+      'Up to 3 of your computers',
       'Everything in Free',
     ],
   },
 };
 
-/** "Get Pro for $3 a month" / "Get Pro for $19 once". */
-export function proCtaLabel(billing: Billing): string {
-  const { amount, per } = pricing.pro.prices[billing];
-  return `Get Pro for $${amount} ${per}`;
+/** What Pro costs today: the offer price while it runs, otherwise the regular one. */
+export function proPrice(): { amount: number; was: number | null; percentOff: number | null } {
+  const { regular, offer } = pricing.pro;
+  if (!checkout.launchOffer || offer >= regular) {
+    return { amount: regular, was: null, percentOff: null };
+  }
+  return { amount: offer, was: regular, percentOff: Math.round((1 - offer / regular) * 100) };
 }
 
-/** Whole dollars saved against the struck-through price, or null when there is none. */
-export function savings(plan: BillingPlan): number | null {
-  return plan.was !== undefined && plan.was > plan.amount ? plan.was - plan.amount : null;
+/** "Get Pro for $10". */
+export function proCtaLabel(): string {
+  return `Get Pro for $${proPrice().amount}`;
+}
+
+/**
+ * The Dodo checkout link for Pro, or null while no product is set.
+ * `origin` is where the site runs, for the return address.
+ */
+export function checkoutUrl(origin: string, source: 'web' | 'app' = 'web'): string | null {
+  const productId = checkout.productId.trim();
+  if (!productId) return null;
+  const url = new URL(`/buy/${encodeURIComponent(productId)}`, checkout.host);
+  url.searchParams.set('quantity', '1');
+  if (checkout.launchOffer && checkout.discountCode) {
+    url.searchParams.set('discountCode', checkout.discountCode);
+    url.searchParams.set('showDiscounts', 'false');
+  }
+  url.searchParams.set('redirect_url', `${origin.replace(/\/$/, '')}${checkout.returnPath}`);
+  url.searchParams.set('metadata_source', source);
+  return url.toString();
 }

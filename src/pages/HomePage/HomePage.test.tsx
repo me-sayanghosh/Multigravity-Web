@@ -40,13 +40,14 @@ describe('HomePage', () => {
     const section = screen.getByRole('region', { name: /Try it free for 48 hours/ });
     expect(section).toHaveAttribute('id', 'download');
     expect(within(section).getByText('MultiGravity Pro')).toBeInTheDocument();
-    const cta = within(section).getByRole('button', { name: /^Get Pro for \$\d+ a month$/ });
-    expect(within(section).queryByText('$39')).not.toBeInTheDocument();
-    await user.click(within(section).getByRole('button', { name: 'Once' }));
-    expect(within(section).getByRole('button', { name: 'Get Pro for $19 once' })).toBe(cta);
-    expect(within(section).getByText('$39').tagName).toBe('S');
-    expect(within(section).getByText('Save $20')).toBeInTheDocument();
+    expect(within(section).getByText('Limited-time offer')).toBeInTheDocument();
+    expect(within(section).getByText('$20').tagName).toBe('S');
+    expect(within(section).getByText('50% off')).toBeInTheDocument();
+    expect(within(section).queryByRole('group', { name: 'Billing' })).not.toBeInTheDocument();
+    expect(within(section).queryByText(/a month/)).not.toBeInTheDocument();
     expect(within(section).getByText('for 48 hours')).toBeInTheDocument();
+    // No Dodo product is set yet, so the button explains instead of opening checkout.
+    const cta = within(section).getByRole('button', { name: 'Get Pro for $10' });
     await user.click(cta);
     expect(within(section).getByText(/Checkout is not open yet/)).toBeInTheDocument();
     await user.click(within(section).getByRole('button', { name: 'Download free' }));

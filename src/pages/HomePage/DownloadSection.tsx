@@ -3,7 +3,7 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { useInstallDialog } from '@/components/InstallDialog';
 import type { OS } from '@/config/downloads';
-import { pricing, proCtaLabel, savings, type Billing, type BillingPlan } from '@/config/pricing';
+import { checkoutUrl, pricing, proCtaLabel, proPrice } from '@/config/pricing';
 import { requirements } from '@/config/requirements';
 import { latestRelease } from '@/config/releases';
 import { usePlatform } from '@/hooks/usePlatform';
@@ -12,16 +12,16 @@ import styles from './DownloadSection.module.css';
 /**
  * Plans and download. Where every Download button on the site lands: a Free card
  * (the main download, which opens the install pop-up) and a Pro card.
- * Pro is front end only: its button is not connected to any checkout yet.
+ * Pro opens Dodo Payments checkout once a product is set in config/pricing.ts;
+ * until then its button says checkout is not open yet.
  */
 export function DownloadSection() {
   const { os: detected } = usePlatform();
   const { open } = useInstallDialog();
   const os: OS = detected ?? 'mac';
-  const [billing, setBilling] = useState<Billing>('monthly');
   const [notice, setNotice] = useState(false);
-  const plan: BillingPlan = pricing.pro.prices[billing];
-  const saved = savings(plan);
+  const price = proPrice();
+  const buyUrl = checkoutUrl(window.location.origin);
 
   return (
     <section
@@ -75,36 +75,23 @@ export function DownloadSection() {
           <div className={styles.pro}>
             <div className={styles.proHead}>
               <h3 className="t-xl">{pricing.pro.name}</h3>
-              <div className={styles.toggle} role="group" aria-label="Billing">
-                {(['once', 'monthly'] as const).map((value) => (
-                  <button
-                    key={value}
-                    type="button"
-                    className={styles.toggleButton}
-                    aria-pressed={billing === value}
-                    onClick={() => {
-                      setBilling(value);
-                      setNotice(false);
-                    }}
-                  >
-                    {value === 'once' ? 'Once' : 'Monthly'}
-                  </button>
-                ))}
-              </div>
+              {price.was !== null && <span className={styles.offer}>{pricing.pro.offerLabel}</span>}
             </div>
             <p className={styles.price}>
               <span className={styles.currency}>$</span>
-              <span className={styles.amount}>{plan.amount}</span>
-              <span className={styles.per}>{plan.per}</span>
-              {plan.was !== undefined && (
+              <span className={styles.amount}>{price.amount}</span>
+              <span className={styles.per}>{pricing.pro.per}</span>
+              {price.was !== null && (
                 <span className={styles.was}>
                   <span className="visually-hidden">Regular price </span>
-                  <s>${plan.was}</s>
+                  <s>${price.was}</s>
                 </span>
               )}
-              {saved !== null && <span className={styles.badge}>Save ${saved}</span>}
+              {price.percentOff !== null && (
+                <span className={styles.badge}>{price.percentOff}% off</span>
+              )}
             </p>
-            <p className={styles.note}>{plan.note}</p>
+            <p className={styles.note}>{pricing.pro.note}</p>
             <ul className={`${styles.list} ${styles.twoColumns}`} role="list">
               {pricing.pro.features.map((item) => (
                 <li key={item}>
@@ -114,13 +101,19 @@ export function DownloadSection() {
               ))}
             </ul>
             <div className={styles.actionRow}>
-              <Button size="lg" onClick={() => setNotice(true)} className={styles.proCta}>
-                {proCtaLabel(billing)}
-              </Button>
+              {buyUrl ? (
+                <Button size="lg" href={buyUrl} newTab={false} className={styles.proCta}>
+                  {proCtaLabel()}
+                </Button>
+              ) : (
+                <Button size="lg" onClick={() => setNotice(true)} className={styles.proCta}>
+                  {proCtaLabel()}
+                </Button>
+              )}
               <p className={styles.requirement}>
                 {notice
                   ? 'Checkout is not open yet. Pro is coming soon.'
-                  : 'Keep every feature after your 48 free hours.'}
+                  : 'Secure checkout by Dodo Payments. Your license key arrives by email.'}
               </p>
             </div>
           </div>

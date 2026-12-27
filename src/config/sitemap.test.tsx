@@ -28,6 +28,7 @@ describe('robots.txt', () => {
     const robots = renderRobots('https://example.com');
     expect(robots).toContain('Allow: /');
     expect(robots).toContain('Disallow: /_ui');
+    expect(robots).toContain('Disallow: /thanks');
     expect(robots).toContain('Sitemap: https://example.com/sitemap.xml');
   });
 });

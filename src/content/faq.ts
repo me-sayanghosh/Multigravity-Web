@@ -57,6 +57,21 @@ export const faq: FaqItem[] = [
       'There is one build per system: Apple Silicon for Macs, and x64 for Windows and Linux. Intel Macs and ARM PCs are not supported yet. The install command on the download page picks the right one.',
   },
   {
+    question: 'What happens after the 48-hour free trial?',
+    answer:
+      'MultiGravity becomes read-only: your chats stay there to read and export, but new tasks and messages need MultiGravity Pro. Pro is one payment for a lifetime license key, $20, or $10 with the limited-time launch offer.',
+  },
+  {
+    question: 'How do I add my MultiGravity Pro license key?',
+    answer:
+      'After checkout the key is shown on the thank-you page and emailed to you by Dodo Payments. In MultiGravity, open Settings, choose License, paste the key and choose Activate. The app checks the key online once and then works offline too.',
+  },
+  {
+    question: 'Can I use my license on more than one computer?',
+    answer:
+      'Yes, one key works on up to 3 of your computers. To move it, open Settings → License on the old computer and choose Deactivate, then activate the key on the new one.',
+  },
+  {
     question: 'Is MultiGravity made by Google?',
     answer:
       'No. MultiGravity is an independent project that works with the Antigravity CLI. It is not affiliated with or endorsed by Google.',

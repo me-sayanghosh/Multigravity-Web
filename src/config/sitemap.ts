@@ -32,5 +32,5 @@ export function renderSitemap(
 }
 
 export function renderRobots(origin: string = site.url): string {
-  return `User-agent: *\nAllow: /\nDisallow: /_tokens\nDisallow: /_ui\n\nSitemap: ${origin}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /_tokens\nDisallow: /_ui\nDisallow: /buy\nDisallow: /thanks\n\nSitemap: ${origin}/sitemap.xml\n`;
 }

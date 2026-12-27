@@ -5,7 +5,12 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { securityHeaders } from './src/config/securityHeaders';
-import { render404Html, renderPageHtml } from './src/config/seo';
+import {
+  privatePages,
+  render404Html,
+  renderPageHtml,
+  renderPrivatePageHtml,
+} from './src/config/seo';
 import { renderRobots, renderSitemap, sitemapPaths } from './src/config/sitemap';
 
 /** Writes sitemap.xml and robots.txt into the build from src/config/sitemap.ts. */
@@ -44,6 +49,9 @@ function pageFiles(): Plugin {
         const file = path.join(outDir, `${page}.html`);
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, renderPageHtml(template, page));
+      }
+      for (const [page, title] of Object.entries(privatePages)) {
+        fs.writeFileSync(path.join(outDir, `${page}.html`), renderPrivatePageHtml(template, title));
       }
       fs.writeFileSync(path.join(outDir, '404.html'), render404Html(template));
     },
