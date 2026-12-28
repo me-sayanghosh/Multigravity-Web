@@ -2,18 +2,20 @@ import { useState } from 'react';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { useInstallDialog } from '@/components/InstallDialog';
+import { PurchaseDialog } from '@/components/PurchaseDialog';
 import type { OS } from '@/config/downloads';
-import { checkoutUrl, pricing, proCtaLabel, proPrice } from '@/config/pricing';
+import { checkout, pricing, proCtaLabel, proPrice } from '@/config/pricing';
 import { requirements } from '@/config/requirements';
 import { latestRelease } from '@/config/releases';
+import { useCheckout } from '@/hooks/useCheckout';
 import { usePlatform } from '@/hooks/usePlatform';
 import styles from './DownloadSection.module.css';
 
 /**
  * Plans and download. Where every Download button on the site lands: a Free card
  * (the main download, which opens the install pop-up) and a Pro card.
- * Pro opens Dodo Payments checkout once a product is set in config/pricing.ts;
- * until then its button says checkout is not open yet.
+ * Pro opens Dodo Payments' checkout as a pop-up over this page; when it ends,
+ * a dialog says the key is on its way by email and how to add it.
  */
 export function DownloadSection() {
   const { os: detected } = usePlatform();
@@ -21,7 +23,8 @@ export function DownloadSection() {
   const os: OS = detected ?? 'mac';
   const [notice, setNotice] = useState(false);
   const price = proPrice();
-  const buyUrl = checkoutUrl(window.location.origin);
+  const checkoutOpen = Boolean(checkout.productId);
+  const { buy, busy, outcome, dismiss } = useCheckout('web');
 
   return (
     <section
@@ -101,15 +104,16 @@ export function DownloadSection() {
               ))}
             </ul>
             <div className={styles.actionRow}>
-              {buyUrl ? (
-                <Button size="lg" href={buyUrl} newTab={false} className={styles.proCta}>
-                  {proCtaLabel()}
-                </Button>
-              ) : (
-                <Button size="lg" onClick={() => setNotice(true)} className={styles.proCta}>
-                  {proCtaLabel()}
-                </Button>
-              )}
+              <Button
+                size="lg"
+                aria-haspopup="dialog"
+                aria-busy={busy}
+                disabled={busy}
+                onClick={() => (checkoutOpen ? void buy() : setNotice(true))}
+                className={styles.proCta}
+              >
+                {busy ? 'Opening checkout…' : proCtaLabel()}
+              </Button>
               <p className={styles.requirement}>
                 {notice
                   ? 'Checkout is not open yet. Pro is coming soon.'
@@ -119,6 +123,7 @@ export function DownloadSection() {
           </div>
         </div>
       </div>
+      {outcome && <PurchaseDialog outcome={outcome} onClose={dismiss} onRetry={() => void buy()} />}
     </section>
   );
 }

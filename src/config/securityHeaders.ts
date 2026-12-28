@@ -9,6 +9,7 @@
  *   - same-origin stylesheets only. React sets inline styles through the CSSOM,
  *     which CSP does not restrict, so there is no 'unsafe-inline' anywhere
  *   - self-hosted fonts and images (data: for tiny inlined icons)
+ *   - Dodo Payments' checkout, framed in its pop-up (it pays inside the frame)
  *   - no other network calls. If you switch on download analytics or the newsletter form,
  *     add that endpoint's origin to connect-src.
  */
@@ -22,6 +23,8 @@ const csp = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self' https://cloudflareinsights.com",
+  // Dodo Payments' pop-up checkout is an iframe from this host.
+  'frame-src https://checkout.dodopayments.com',
   "manifest-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -37,7 +40,8 @@ export const securityHeaders: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'DENY',
-  'Cross-Origin-Opener-Policy': 'same-origin',
+  // Checkout may open a bank or UPI window from its frame; it must not be cut off.
+  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
   'Permissions-Policy':
-    'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+    'camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.dodopayments.com"), usb=(), interest-cohort=()',
 };

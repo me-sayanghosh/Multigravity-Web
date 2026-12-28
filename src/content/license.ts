@@ -1,11 +1,11 @@
 /**
- * How a license key gets into the app. Shown on /thanks after checkout; the
- * desktop app shows the same steps on its License page.
+ * How a license key gets into the app. Shown after checkout and on /thanks;
+ * the desktop app shows the same steps on its License page.
  */
 export const activationSteps = [
   {
-    title: 'Copy your license key',
-    body: 'It is on this page and in the receipt email from Dodo Payments.',
+    title: 'Find the email from Dodo Payments',
+    body: "Your license key is in the receipt for MultiGravity Pro. It usually arrives within a few minutes; check spam if you don't see it.",
   },
   {
     title: 'Open MultiGravity',
@@ -19,5 +19,5 @@ export const activationSteps = [
 
 export const licenseFacts = [
   'One key works on up to 3 of your computers. Deactivate it on one in Settings → License to move it.',
-  'Lost the key? It is in the receipt email from Dodo Payments.',
+  'Lost the key? Search your email for the Dodo Payments receipt for MultiGravity Pro.',
 ];

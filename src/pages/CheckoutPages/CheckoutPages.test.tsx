@@ -2,8 +2,12 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkout } from '@/config/pricing';
+import type { startCheckout as Start } from '@/lib/checkout';
 import { BuyPage } from './BuyPage';
 import { ThanksPage } from './ThanksPage';
+
+const startCheckout = vi.hoisted(() => vi.fn<typeof Start>());
+vi.mock('@/lib/checkout', () => ({ startCheckout }));
 
 function at(path: string, page: React.ReactNode) {
   return render(<MemoryRouter initialEntries={[path]}>{page}</MemoryRouter>);
@@ -11,6 +15,7 @@ function at(path: string, page: React.ReactNode) {
 
 afterEach(() => {
   checkout.productId = '';
+  startCheckout.mockReset();
   vi.restoreAllMocks();
 });
 
@@ -48,18 +53,19 @@ describe('/buy', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Checkout is not open yet');
   });
 
-  it('goes on to Dodo checkout once a product is set', () => {
+  it('opens the pop-up checkout straight away, and says where the key went', async () => {
     checkout.productId = 'pdt_123';
-    const replace = vi.fn();
-    vi.spyOn(window, 'location', 'get').mockReturnValue({
-      ...window.location,
-      origin: 'https://multigravity.space',
-      replace,
+    startCheckout.mockImplementation(async (_source, events) => {
+      events.onOutcome({ status: 'succeeded', email: 'buyer@example.com' });
+      return 'opened';
     });
     at('/buy?from=app', <BuyPage />);
-    expect(replace).toHaveBeenCalledWith(
-      expect.stringContaining('https://checkout.dodopayments.com/buy/pdt_123?'),
+    expect(startCheckout).toHaveBeenCalledTimes(1);
+    expect(startCheckout.mock.calls[0]?.[0]).toBe('app');
+    const dialog = await screen.findByRole('dialog', { name: /Thank you/ });
+    expect(dialog).toHaveTextContent(
+      'Dodo Payments is emailing your license key to buyer@example.com',
     );
-    expect(String(replace.mock.calls[0]?.[0])).toContain('metadata_source=app');
+    expect(dialog).toHaveTextContent('Paste the key and choose Activate');
   });
 });

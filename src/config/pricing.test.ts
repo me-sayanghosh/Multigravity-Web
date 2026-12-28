@@ -30,7 +30,8 @@ describe('Pro pricing and checkout', () => {
     expect(url.origin + url.pathname).toBe('https://checkout.dodopayments.com/buy/pdt_123');
     expect(url.searchParams.get('quantity')).toBe('1');
     expect(url.searchParams.get('discountCode')).toBe('LAUNCH50');
-    expect(url.searchParams.get('showDiscounts')).toBe('false');
+    // The buyer can still type another code.
+    expect(url.searchParams.has('showDiscounts')).toBe(false);
     expect(url.searchParams.get('redirect_url')).toBe('https://multigravity.space/thanks');
     expect(url.searchParams.get('metadata_source')).toBe('app');
   });

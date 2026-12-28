@@ -4,8 +4,9 @@
  *
  * MultiGravity Pro is one payment for a lifetime license key. The product is
  * priced at $20 in Dodo; while `launchOffer` is on, every Buy link carries the
- * 50% code, so checkout charges $10. Dodo emails the license key and sends the
- * buyer back to /thanks, which shows it.
+ * 50% code, so checkout charges $10; the buyer can type another code instead.
+ * Checkout opens as a pop-up over the page (lib/checkout.ts), and Dodo emails
+ * the license key.
  *
  * To open checkout, put the product ID from the Dodo dashboard in
  * `checkout.productId`. Until then the button says checkout is not open yet.
@@ -71,7 +72,8 @@ export function proCtaLabel(): string {
 }
 
 /**
- * The Dodo checkout link for Pro, or null while no product is set.
+ * Dodo's hosted checkout page for Pro, or null while no product is set. The
+ * pop-up is the normal way in; this is where it falls back to.
  * `origin` is where the site runs, for the return address.
  */
 export function checkoutUrl(origin: string, source: 'web' | 'app' = 'web'): string | null {
@@ -81,7 +83,6 @@ export function checkoutUrl(origin: string, source: 'web' | 'app' = 'web'): stri
   url.searchParams.set('quantity', '1');
   if (checkout.launchOffer && checkout.discountCode) {
     url.searchParams.set('discountCode', checkout.discountCode);
-    url.searchParams.set('showDiscounts', 'false');
   }
   url.searchParams.set('redirect_url', `${origin.replace(/\/$/, '')}${checkout.returnPath}`);
   url.searchParams.set('metadata_source', source);
