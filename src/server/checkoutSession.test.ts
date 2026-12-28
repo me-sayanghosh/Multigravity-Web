@@ -20,7 +20,7 @@ function dodo(status: number, body: unknown) {
 }
 
 describe('POST /api/checkout', () => {
-  it('makes a session for one Pro with the launch code, and returns its URL', async () => {
+  it('makes a session for one Pro with the code box and no code applied, and returns its URL', async () => {
     const fetchImpl = dodo(200, { session_id: 'cks_x', checkout_url: SESSION });
     const res = await handleCheckout(
       post({ source: 'app' }),
@@ -37,7 +37,6 @@ describe('POST /api/checkout', () => {
     const sent = JSON.parse(String(init.body));
     expect(sent).toEqual({
       product_cart: [{ product_id: checkout.productId, quantity: 1 }],
-      discount_codes: ['LAUNCH50'],
       return_url: `${SITE}/thanks`,
       feature_flags: { allow_discount_code: true },
       metadata: { source: 'app' },

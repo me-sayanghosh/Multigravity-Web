@@ -25,13 +25,10 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-/** The session request Dodo gets: one Pro, the launch code, codes allowed. */
+/** The session request Dodo gets: one Pro at its Dodo price, with the discount-code box. */
 export function sessionRequest(origin: string, source: string) {
   return {
     product_cart: [{ product_id: checkout.productId, quantity: 1 }],
-    ...(checkout.launchOffer && checkout.discountCode
-      ? { discount_codes: [checkout.discountCode] }
-      : {}),
     return_url: `${origin}${checkout.returnPath}`,
     // The buyer can type a different code (a gift or a 100% test code).
     feature_flags: { allow_discount_code: true },

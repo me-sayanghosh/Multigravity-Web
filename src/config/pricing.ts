@@ -2,23 +2,22 @@
  * The plans in the home page download section, and the Dodo Payments
  * checkout behind the Pro button.
  *
- * MultiGravity Pro is one payment for a lifetime license key. The product is
- * priced at $20 in Dodo; while `launchOffer` is on, every Buy link carries the
- * 50% code, so checkout charges $10; the buyer can type another code instead.
- * Checkout opens as a pop-up over the page (lib/checkout.ts), and Dodo emails
- * the license key.
+ * MultiGravity Pro is one payment for a lifetime license key. Dodo charges
+ * $10, the product's price there. The site shows the regular $20 struck
+ * through while `launchOffer` is on; that is display only. Checkout opens as a
+ * pop-up over the page (lib/checkout.ts) with no code applied, so the buyer
+ * can type any discount code made in Dodo. Dodo emails the license key.
  *
  * To open checkout, put the product ID from the Dodo dashboard in
  * `checkout.productId`. Until then the button says checkout is not open yet.
- * To end the offer: expire the code in Dodo and set `launchOffer` to false.
+ * To end the offer: set the price in Dodo to $20 and `launchOffer` to false.
  */
 export const checkout = {
   /** Dodo product ID (starts with `pdt_`). Empty: checkout is not open yet. */
   productId: 'pdt_0Nv2GiPDUwot9TDrBPewa',
   /** Dodo's hosted checkout (live mode). */
   host: 'https://checkout.dodopayments.com',
-  /** The 50% discount code applied to every Buy link while the offer runs. */
-  discountCode: 'LAUNCH50',
+  /** Show the regular price struck through and "Limited-time offer". */
   launchOffer: true,
   /**
    * Where Dodo sends the buyer after paying, with `status` added. The pop-up
@@ -42,9 +41,9 @@ export const pricing = {
   },
   pro: {
     name: 'MultiGravity Pro',
-    /** The regular price, charged once the launch offer ends. */
+    /** The regular price, shown struck through while the offer runs. */
     regular: 20,
-    /** The launch price, while `checkout.launchOffer` is on. */
+    /** What Dodo charges while `checkout.launchOffer` is on. Keep it equal to the price in Dodo. */
     offer: 10,
     per: 'once',
     offerLabel: 'Limited-time offer',
@@ -84,9 +83,6 @@ export function checkoutUrl(origin: string, source: 'web' | 'app' = 'web'): stri
   if (!productId) return null;
   const url = new URL(`/buy/${encodeURIComponent(productId)}`, checkout.host);
   url.searchParams.set('quantity', '1');
-  if (checkout.launchOffer && checkout.discountCode) {
-    url.searchParams.set('discountCode', checkout.discountCode);
-  }
   url.searchParams.set('redirect_url', `${origin.replace(/\/$/, '')}${checkout.returnPath}`);
   url.searchParams.set('metadata_source', source);
   return url.toString();

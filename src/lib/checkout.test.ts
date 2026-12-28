@@ -106,6 +106,6 @@ describe('startCheckout', () => {
     expect(sdk.DodoPayments.Checkout.open).not.toHaveBeenCalled();
     const url = new URL(String(assign.mock.calls[0]?.[0]));
     expect(url.pathname).toMatch(/^\/buy\/pdt_/);
-    expect(url.searchParams.get('discountCode')).toBe('LAUNCH50');
+    expect(url.searchParams.has('discountCode')).toBe(false);
   });
 });
