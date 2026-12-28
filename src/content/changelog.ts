@@ -13,7 +13,8 @@ export type ChangelogEntry = {
 export const changelog: ChangelogEntry[] = [
   {
     version: '0.1.10',
-    highlights: 'A release of fixes, from an audit of the whole app: dark mode, the side panel, the editor, the chat and the agent.',
+    highlights:
+      'A release of fixes, from an audit of the whole app: dark mode, the side panel, the editor, the chat and the agent.',
     added: [],
     changed: [
       'Turbo mode no longer turns the CLI’s permission checks off; the app approves Turbo’s requests itself, after its own safety checks',
