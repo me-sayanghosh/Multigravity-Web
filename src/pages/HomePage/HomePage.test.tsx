@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { InstallDialogProvider } from '@/components/InstallDialog';
 import { describe, expect, it } from 'vitest';
+import { checkout } from '@/config/pricing';
 import { site } from '@/config/site';
 import { faq } from '@/content/faq';
 import { features } from '@/content/features';
@@ -46,10 +47,12 @@ describe('HomePage', () => {
     expect(within(section).queryByRole('group', { name: 'Billing' })).not.toBeInTheDocument();
     expect(within(section).queryByText(/a month/)).not.toBeInTheDocument();
     expect(within(section).getByText('for 48 hours')).toBeInTheDocument();
-    // No Dodo product is set yet, so the button explains instead of opening checkout.
-    const cta = within(section).getByRole('button', { name: 'Get Pro for $10' });
-    await user.click(cta);
-    expect(within(section).getByText(/Checkout is not open yet/)).toBeInTheDocument();
+    // The button goes straight to Dodo's checkout with the launch code applied.
+    const cta = within(section).getByRole('link', { name: 'Get Pro for $10' });
+    const href = new URL(cta.getAttribute('href') ?? '');
+    expect(href.origin + href.pathname).toBe(`${checkout.host}/buy/${checkout.productId}`);
+    expect(href.searchParams.get('discountCode')).toBe('LAUNCH50');
+    expect(href.searchParams.get('redirect_url')).toMatch(/\/thanks$/);
     await user.click(within(section).getByRole('button', { name: 'Download free' }));
     expect(screen.getByRole('dialog', { name: 'Install MultiGravity' })).toBeInTheDocument();
     await user.keyboard('{Escape}');

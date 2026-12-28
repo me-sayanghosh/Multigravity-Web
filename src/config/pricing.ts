@@ -13,8 +13,8 @@
  */
 export const checkout = {
   /** Dodo product ID (starts with `pdt_`). Empty: checkout is not open yet. */
-  productId: '',
-  /** Dodo's hosted checkout. Test-mode products use https://test.checkout.dodopayments.com. */
+  productId: 'pdt_0Nv2GiPDUwot9TDrBPewa',
+  /** Dodo's hosted checkout (live mode). */
   host: 'https://checkout.dodopayments.com',
   /** The 50% discount code applied to every Buy link while the offer runs. */
   discountCode: 'LAUNCH50',
