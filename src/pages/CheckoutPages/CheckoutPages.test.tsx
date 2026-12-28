@@ -20,24 +20,28 @@ afterEach(() => {
 });
 
 describe('/thanks', () => {
-  it('shows the license key and how to add it', () => {
-    at('/thanks?payment_id=pay_1&status=succeeded&license_key=ABCD-1234', <ThanksPage />);
+  it('says the key is on its way by email, and never shows it', () => {
+    at(
+      '/thanks?payment_id=pay_1&status=succeeded&email=a%40b.co&license_key=ABCD-1234',
+      <ThanksPage />,
+    );
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Thank you/);
-    expect(screen.getByText('ABCD-1234')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Copy license key/i })).toBeInTheDocument();
+    expect(screen.getByText(/emailing your license key/)).toBeInTheDocument();
     expect(screen.getByText('Paste the key and choose Activate')).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent('ABCD-1234');
+    expect(document.body).not.toHaveTextContent('a@b.co');
   });
 
-  it('takes the key out of the address bar', () => {
+  it('wipes the key and email from the address bar', () => {
     window.history.pushState({}, '', '/thanks?status=succeeded&license_key=ABCD-1234');
     const replace = vi.spyOn(window.history, 'replaceState');
     at('/thanks?status=succeeded&license_key=ABCD-1234', <ThanksPage />);
     expect(replace).toHaveBeenCalledWith(expect.anything(), '', '/thanks');
   });
 
-  it('shows the first key when Dodo sends several', () => {
-    at('/thanks?status=succeeded&license_key=KEY-ONE%2CKEY-TWO', <ThanksPage />);
-    expect(screen.getByText('KEY-ONE')).toBeInTheDocument();
+  it('says so while the payment is still being confirmed', () => {
+    at('/thanks?status=processing', <ThanksPage />);
+    expect(screen.getByText(/still being confirmed/)).toBeInTheDocument();
   });
 
   it('says so when the payment failed', () => {

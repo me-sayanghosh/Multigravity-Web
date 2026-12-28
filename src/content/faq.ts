@@ -64,7 +64,7 @@ export const faq: FaqItem[] = [
   {
     question: 'How do I add my MultiGravity Pro license key?',
     answer:
-      'After checkout the key is shown on the thank-you page and emailed to you by Dodo Payments. In MultiGravity, open Settings, choose License, paste the key and choose Activate. The app checks the key online once and then works offline too.',
+      'Dodo Payments emails the key to you with your receipt, a few minutes after you pay. In MultiGravity, open Settings, choose License, paste the key and choose Activate. The app checks the key online once and then works offline too.',
   },
   {
     question: 'Can I use my license on more than one computer?',

@@ -20,7 +20,10 @@ export const checkout = {
   /** The 50% discount code applied to every Buy link while the offer runs. */
   discountCode: 'LAUNCH50',
   launchOffer: true,
-  /** Where Dodo sends the buyer after paying; it adds `license_key` and `status`. */
+  /**
+   * Where Dodo sends the buyer after paying, with `status` added. The pop-up
+   * stays on the page instead; the hosted checkout and bank pages come here.
+   */
   returnPath: '/thanks',
 };
 
