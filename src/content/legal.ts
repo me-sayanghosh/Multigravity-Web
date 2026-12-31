@@ -27,6 +27,7 @@ export const privacy: LegalDocument = {
         'Your code, chats, diffs and usage history are stored on your computer. The app keeps a local database of account labels, profile folders, tasks and messages, never passwords or tokens.',
         'Each account signs in through Google’s own sign-in flow inside the Antigravity CLI. MultiGravity does not receive your Google password or tokens.',
         'The app collects no background analytics, and starts the CLI with its telemetry turned off. What Google receives when you use Antigravity is covered by Google’s own terms and privacy policy.',
+        'If you buy MultiGravity Pro, Dodo Payments takes the payment and keeps your email address. To activate your license key and check it about once a day, the app sends this website the key, a scrambled code that stands for your computer, and a label with your system and the first characters of that code. The website passes the key and the label on to Dodo and stores none of it. The app sends nothing about your work.',
       ],
     },
     {

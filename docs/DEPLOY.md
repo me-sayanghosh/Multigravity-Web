@@ -29,3 +29,22 @@ The Get Pro button opens Dodo's pop-up checkout. Its session is made by the Page
 
 Until the secret is set, `/api/checkout` answers 503 and the button falls back to Dodo's hosted
 checkout page. The key never goes in the repo, the site bundle or the desktop app.
+
+## License checks for the app
+
+The desktop app activates and checks license keys at `/api/license` (`functions/api/license.ts`,
+logic in `src/server/license.ts`). The function asks Dodo and signs the answer; the app unlocks
+only with that signature. It needs one secret, and stores nothing:
+
+1. In the app's repository, run `scripts/new-license-key.sh` once. It writes the private key to
+   `~/multigravity-release-keys/LICENSE_SIGNING_KEY.txt` and the public half into the app.
+2. From this folder:
+   `npx wrangler pages secret put LICENSE_SIGNING_KEY --project-name multigravity-web < ~/multigravity-release-keys/LICENSE_SIGNING_KEY.txt`
+3. Redeploy, so the function picks it up. Do this before releasing an app that needs it.
+
+Until the secret is set, `/api/license` answers 503: no key can be activated, and computers that
+are active already lock when their last answer expires (14 days, or 7 for a monthly key). Never
+replace the key: installed apps know only the public half they were built with.
+
+A new Dodo product must be added to `PRODUCTS` in `src/server/license.ts`, or its keys won't
+activate. Never remove one that was sold.

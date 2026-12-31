@@ -11,9 +11,10 @@
  * To open checkout, put the product ID from the Dodo dashboard in
  * `checkout.productId`. Until then the button says checkout is not open yet.
  * To sell a monthly plan too: make a subscription product in Dodo with the same
- * license key entitlement and "Monthly" in its name (the app tells the plans
- * apart by it), then set `checkout.monthlyProductId` and `pricing.monthly.price`.
- * Until then the site does not mention it.
+ * license key entitlement, then set `checkout.monthlyProductId` and
+ * `pricing.monthly.price`. Until then the site does not mention it.
+ * A new product also goes in PRODUCTS in server/license.ts, or its keys won't
+ * activate.
  * To end the offer: set the price in Dodo to $20 and `launchOffer` to false.
  */
 export const checkout = {
