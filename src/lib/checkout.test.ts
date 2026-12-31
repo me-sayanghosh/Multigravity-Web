@@ -96,6 +96,12 @@ describe('startCheckout', () => {
       data: { message: { redirect_to: 'https://bank.example/3ds' } },
     });
     expect(assign).toHaveBeenCalledWith('https://bank.example/3ds');
+    // Never over an open connection, where a payment page could be swapped.
+    sdk.state.onEvent?.({
+      event_type: 'checkout.redirect_requested',
+      data: { message: { redirect_to: 'http://bank.example/3ds' } },
+    });
+    expect(assign).toHaveBeenCalledTimes(1);
   });
 
   it('falls back to the hosted checkout page when no session can be made', async () => {

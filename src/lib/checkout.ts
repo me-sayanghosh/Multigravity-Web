@@ -80,7 +80,7 @@ function handle(event: CheckoutEvent, close: () => void) {
         close();
       } else {
         // A bank or 3-D Secure page: it has to take the whole window.
-        window.location.assign(target);
+        if (target.startsWith('https://')) window.location.assign(target);
       }
       break;
     }
