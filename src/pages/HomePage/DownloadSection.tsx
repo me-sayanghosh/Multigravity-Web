@@ -4,7 +4,7 @@ import { Icon } from '@/components/Icon';
 import { useInstallDialog } from '@/components/InstallDialog';
 import { PurchaseDialog } from '@/components/PurchaseDialog';
 import type { OS } from '@/config/downloads';
-import { checkout, pricing, proCtaLabel, proPrice } from '@/config/pricing';
+import { checkout, monthlyCtaLabel, pricing, proCtaLabel, proPrice } from '@/config/pricing';
 import { requirements } from '@/config/requirements';
 import { latestRelease } from '@/config/releases';
 import { useCheckout } from '@/hooks/useCheckout';
@@ -23,6 +23,7 @@ export function DownloadSection() {
   const os: OS = detected ?? 'mac';
   const [notice, setNotice] = useState(false);
   const price = proPrice();
+  const monthly = monthlyCtaLabel();
   const checkoutOpen = Boolean(checkout.productId);
   const { buy, busy, outcome, dismiss } = useCheckout('web');
 
@@ -109,11 +110,21 @@ export function DownloadSection() {
                 aria-haspopup="dialog"
                 aria-busy={busy}
                 disabled={busy}
-                onClick={() => (checkoutOpen ? void buy() : setNotice(true))}
+                onClick={() => (checkoutOpen ? void buy('lifetime') : setNotice(true))}
                 className={styles.proCta}
               >
                 {busy ? 'Opening checkout…' : proCtaLabel()}
               </Button>
+              {monthly && (
+                <Button
+                  variant="ghost"
+                  aria-haspopup="dialog"
+                  disabled={busy}
+                  onClick={() => void buy('monthly')}
+                >
+                  {monthly}
+                </Button>
+              )}
               <p className={styles.requirement}>
                 {notice
                   ? 'Checkout is not open yet. Pro is coming soon.'

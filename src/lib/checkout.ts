@@ -8,7 +8,7 @@
  * buyer goes to Dodo's hosted checkout page instead, so a sale is never lost.
  */
 import type { DodoPayments } from 'dodopayments-checkout';
-import { checkout, checkoutUrl } from '@/config/pricing';
+import { checkout, checkoutUrl, type Plan } from '@/config/pricing';
 
 export type Source = 'web' | 'app';
 
@@ -103,8 +103,8 @@ function loadSdk(): Promise<Sdk> {
 }
 
 /** The hosted checkout page, for when the pop-up can't open. */
-function hostedCheckout(source: Source): string | null {
-  return checkoutUrl(window.location.origin, source);
+function hostedCheckout(source: Source, plan: Plan): string | null {
+  return checkoutUrl(window.location.origin, source, plan);
 }
 
 /**
@@ -114,6 +114,7 @@ function hostedCheckout(source: Source): string | null {
 export async function startCheckout(
   source: Source,
   events: { onOutcome: (outcome: Outcome) => void; onClosed?: () => void },
+  plan: Plan = 'lifetime',
 ): Promise<'opened' | 'left'> {
   listener = events.onOutcome;
   onClosed = events.onClosed ?? null;
@@ -123,7 +124,7 @@ export async function startCheckout(
       fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source }),
+        body: JSON.stringify({ source, plan }),
       }),
       loadSdk(),
     ]);
@@ -136,7 +137,7 @@ export async function startCheckout(
     });
     return 'opened';
   } catch {
-    const url = hostedCheckout(source);
+    const url = hostedCheckout(source, plan);
     if (url) window.location.assign(url);
     return 'left';
   }

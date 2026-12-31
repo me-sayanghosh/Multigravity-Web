@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkout, checkoutUrl, proCtaLabel, proPrice } from './pricing';
+import { checkout, checkoutUrl, monthlyCtaLabel, pricing, proCtaLabel, proPrice } from './pricing';
 
 const saved = { ...checkout };
+const savedMonthly = pricing.monthly.price;
 
 afterEach(() => {
   Object.assign(checkout, saved);
+  pricing.monthly.price = savedMonthly;
 });
 
 describe('Pro pricing and checkout', () => {
@@ -34,5 +36,15 @@ describe('Pro pricing and checkout', () => {
     expect(url.searchParams.has('showDiscounts')).toBe(false);
     expect(url.searchParams.get('redirect_url')).toBe('https://multigravity.space/thanks');
     expect(url.searchParams.get('metadata_source')).toBe('app');
+  });
+
+  it('offers a monthly plan only once it has a product', () => {
+    checkout.monthlyProductId = '';
+    expect(monthlyCtaLabel()).toBeNull();
+    expect(checkoutUrl('https://multigravity.space', 'web', 'monthly')).toBeNull();
+    checkout.monthlyProductId = 'pdt_month';
+    pricing.monthly.price = 5;
+    expect(monthlyCtaLabel()).toBe('Or $5 a month');
+    expect(checkoutUrl('https://multigravity.space', 'web', 'monthly')).toContain('/buy/pdt_month');
   });
 });

@@ -10,11 +10,17 @@
  *
  * To open checkout, put the product ID from the Dodo dashboard in
  * `checkout.productId`. Until then the button says checkout is not open yet.
+ * To sell a monthly plan too: make a subscription product in Dodo with the same
+ * license key entitlement and "Monthly" in its name (the app tells the plans
+ * apart by it), then set `checkout.monthlyProductId` and `pricing.monthly.price`.
+ * Until then the site does not mention it.
  * To end the offer: set the price in Dodo to $20 and `launchOffer` to false.
  */
 export const checkout = {
   /** Dodo product ID (starts with `pdt_`). Empty: checkout is not open yet. */
   productId: 'pdt_0Nv2GiPDUwot9TDrBPewa',
+  /** Dodo product ID of the monthly subscription. Empty: it is not sold. */
+  monthlyProductId: '',
   /** Dodo's hosted checkout (live mode). */
   host: 'https://checkout.dodopayments.com',
   /** Show the regular price struck through and "Limited-time offer". */
@@ -25,6 +31,13 @@ export const checkout = {
    */
   returnPath: '/thanks',
 };
+
+export type Plan = 'lifetime' | 'monthly';
+
+/** The Dodo product behind a plan; empty when it is not sold. */
+export function productFor(plan: Plan): string {
+  return (plan === 'monthly' ? checkout.monthlyProductId : checkout.productId).trim();
+}
 
 export const pricing = {
   free: {
@@ -57,6 +70,8 @@ export const pricing = {
       'Everything in Free',
     ],
   },
+  /** Shown only while `checkout.monthlyProductId` is set. Keep it equal to the price in Dodo. */
+  monthly: { price: 0 },
 };
 
 /** What Pro costs today: the offer price while it runs, otherwise the regular one. */
@@ -73,13 +88,22 @@ export function proCtaLabel(): string {
   return `Get Pro for $${proPrice().amount}`;
 }
 
+/** "Or $5 a month", or null while no monthly plan is sold. */
+export function monthlyCtaLabel(): string | null {
+  return productFor('monthly') ? `Or $${pricing.monthly.price} a month` : null;
+}
+
 /**
  * Dodo's hosted checkout page for Pro, or null while no product is set. The
  * pop-up is the normal way in; this is where it falls back to.
  * `origin` is where the site runs, for the return address.
  */
-export function checkoutUrl(origin: string, source: 'web' | 'app' = 'web'): string | null {
-  const productId = checkout.productId.trim();
+export function checkoutUrl(
+  origin: string,
+  source: 'web' | 'app' = 'web',
+  plan: Plan = 'lifetime',
+): string | null {
+  const productId = productFor(plan);
   if (!productId) return null;
   const url = new URL(`/buy/${encodeURIComponent(productId)}`, checkout.host);
   url.searchParams.set('quantity', '1');

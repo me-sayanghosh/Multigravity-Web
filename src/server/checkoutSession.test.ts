@@ -54,6 +54,23 @@ describe('POST /api/checkout', () => {
     expect(JSON.parse(String(init.body))).toEqual(sessionRequest(SITE, 'web'));
   });
 
+  it('sells the monthly plan only once it has a product', async () => {
+    const fetchImpl = dodo(200, { checkout_url: SESSION });
+    const ask = () =>
+      handleCheckout(post({ source: 'web', plan: 'monthly' }), { DODO_API_KEY: 'k' }, fetchImpl);
+    const saved = checkout.monthlyProductId;
+    checkout.monthlyProductId = '';
+    expect((await ask()).status).toBe(503);
+    expect(fetchImpl).not.toHaveBeenCalled();
+    checkout.monthlyProductId = 'pdt_month';
+    expect((await ask()).status).toBe(200);
+    checkout.monthlyProductId = saved;
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(String(init.body)).product_cart).toEqual([
+      { product_id: 'pdt_month', quantity: 1 },
+    ]);
+  });
+
   it('refuses other sites, other methods, and works without a key only to say so', async () => {
     const fetchImpl = dodo(200, { checkout_url: SESSION });
     expect(

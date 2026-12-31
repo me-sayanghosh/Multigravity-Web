@@ -4,9 +4,9 @@
  *
  * Runs as a Cloudflare Pages Function (see functions/api/checkout.ts). The Dodo
  * API key is the Pages secret DODO_API_KEY: it never reaches the browser, and
- * nothing the browser sends can change the product, the price or the codes.
+ * the browser can only pick one of our plans, not a product, a price or a code.
  */
-import { checkout } from '../config/pricing';
+import { checkout, productFor, type Plan } from '../config/pricing';
 
 export interface CheckoutEnv {
   /** Secret Dodo API key (live mode). */
@@ -26,9 +26,9 @@ function json(body: unknown, status = 200): Response {
 }
 
 /** The session request Dodo gets: one Pro at its Dodo price, with the discount-code box. */
-export function sessionRequest(origin: string, source: string) {
+export function sessionRequest(origin: string, source: string, plan: Plan = 'lifetime') {
   return {
-    product_cart: [{ product_id: checkout.productId, quantity: 1 }],
+    product_cart: [{ product_id: productFor(plan), quantity: 1 }],
     return_url: `${origin}${checkout.returnPath}`,
     // The buyer can type a different code (a gift or a 100% test code).
     feature_flags: { allow_discount_code: true },
@@ -65,16 +65,18 @@ export async function handleCheckout(
     return json({ error: 'forbidden' }, 403);
   }
   const key = env.DODO_API_KEY?.trim();
-  if (!key || !checkout.productId) {
-    return json({ error: 'not_configured' }, 503);
-  }
 
   let source = 'web';
+  let plan: Plan = 'lifetime';
   try {
-    const body = (await request.json()) as { source?: unknown };
+    const body = (await request.json()) as { source?: unknown; plan?: unknown };
     if (typeof body.source === 'string' && SOURCES.has(body.source)) source = body.source;
+    if (body.plan === 'monthly') plan = 'monthly';
   } catch {
     // No body or not JSON: a purchase from the website.
+  }
+  if (!key || !productFor(plan)) {
+    return json({ error: 'not_configured' }, 503);
   }
 
   let answer: Response;
@@ -82,7 +84,7 @@ export async function handleCheckout(
     answer = await fetchImpl(`${DODO_API}/checkouts`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(sessionRequest(origin, source)),
+      body: JSON.stringify(sessionRequest(origin, source, plan)),
     });
   } catch {
     return json({ error: 'unreachable' }, 502);

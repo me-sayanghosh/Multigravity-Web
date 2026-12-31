@@ -62,7 +62,10 @@ describe('startCheckout', () => {
     expect(await startCheckout('app', { onOutcome })).toBe('opened');
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/checkout',
-      expect.objectContaining({ method: 'POST', body: JSON.stringify({ source: 'app' }) }),
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ source: 'app', plan: 'lifetime' }),
+      }),
     );
     expect(sdk.DodoPayments.Initialize).toHaveBeenCalledWith(
       expect.objectContaining({ mode: 'live', displayType: 'overlay' }),
